@@ -1,0 +1,105 @@
+site_name: QuantumShield User Guide
+site_description: User Guide for QuantumShield PQC Manager — post-quantum cryptography readiness platform by DictaLabs.
+site_author: DictaLabs
+site_url: https://dictalabs.github.io/pqc-guide/
+repo_url: https://github.com/dictalabs/pqc-guide
+repo_name: dictalabs/pqc-guide
+copyright: "&copy; 2026 Dictalabs. All rights reserved."
+
+theme:
+  name: material
+  language: en
+  logo: assets/favicon.png
+  favicon: assets/favicon.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+  features:
+    - navigation.footer
+    - navigation.top
+    - navigation.indexes
+    - navigation.instant
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.tooltips
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      width: 100%
+      zoomable: true
+      draggable: false
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "¶"
+      title: On this page
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+
+extra:
+  generator: false
+
+nav:
+  - Home: index.md
+  - Getting Started: getting_started.md
+  - Dashboard: dashboard.md
+  - Scanner:
+      - Standard Scan: scanner/standard_scan.md
+      - OT-safe Scan: scanner/ot_safe_scan.md
+      - Scan History & Reports: scanner/scan_history.md
+  - DevOps Analysis: devops_analysis.md
+  - PCAP Insights: pcap_insights.md
+  - OT Artifacts: ot_artifacts.md
+  - Reports & Exports: reports.md
+  - Access Management:
+      - Users: access_management/users.md
+      - Roles & Permissions: access_management/roles.md
+  - Settings:
+      - Protocol & Scoring: settings/scoring_profiles.md
+      - Compliance Profiles: settings/compliance_profiles.md
+      - Algorithm: settings/algorithm.md
+      - API Keys: settings/api_keys.md
+  - User Profile: user_profile.md
+  - FAQ: faq.md
+  - Glossary: glossary.md

@@ -1,0 +1,226 @@
+/* ==========================================================================
+   QuantumShield User Guide — brand theme
+   Same layout conventions as the DictaLabs CLM Admin Guide; accent taken
+   from the PQC Manager product UI (cyan #06B6D4 / ink #0F172A).
+   ========================================================================== */
+
+:root {
+  --qs-brand: #06b6d4;
+  --qs-brand-dark: #0891b2;
+  --qs-brand-ink: #0f172a;
+  --qs-radius: 8px;
+}
+
+/* ---- Light scheme -------------------------------------------------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #ffffff;
+  --md-primary-bg-color: var(--qs-brand-ink);
+  --md-primary-bg-color--light: var(--qs-brand-ink);
+
+  --md-accent-fg-color: var(--qs-brand);
+  --md-accent-fg-color--transparent: rgba(6, 182, 212, 0.1);
+  --md-accent-bg-color: #ffffff;
+
+  --md-typeset-a-color: var(--qs-brand-dark);
+  --md-default-bg-color: #ffffff;
+}
+
+/* ---- Dark scheme ----------------------------------------------------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--qs-brand-ink);
+  --md-primary-fg-color--light: #1e293b;
+  --md-primary-fg-color--dark: #0b1220;
+  --md-primary-bg-color: #f8fafc;
+
+  --md-accent-fg-color: #22d3ee;
+  --md-accent-fg-color--transparent: rgba(34, 211, 238, 0.15);
+
+  --md-default-bg-color: #0b1220;
+  --md-default-fg-color: #e2e8f0;
+  --md-typeset-a-color: #22d3ee;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.md-header {
+  border-bottom: 1px solid rgba(6, 182, 212, 0.35);
+  box-shadow: none;
+}
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-header__title,
+[data-md-color-scheme="default"] .md-header__button {
+  color: var(--qs-brand-ink);
+}
+[data-md-color-scheme="slate"] .md-header {
+  border-bottom-color: rgba(34, 211, 238, 0.3);
+}
+.md-header__title { font-weight: 600; }
+
+/* Site title + subtitle, pinned (never swapped for the page title) */
+.md-header__topic:first-child {
+  overflow: visible;
+  top: 50%;
+  transform: translateY(-50%) !important;
+  opacity: 1 !important;
+  z-index: 10;
+  pointer-events: auto !important;
+}
+.md-header__topic:first-child + .md-header__topic { display: none !important; }
+.md-header__topic:first-child .md-ellipsis {
+  overflow: visible;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.md-header__topic:first-child .md-ellipsis::after {
+  content: "Post-Quantum Cryptography Readiness";
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 400;
+  opacity: 0.75;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 2.1rem;
+  width: auto;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Sidebar navigation
+   ========================================================================== */
+.md-nav__item .md-nav__link--active,
+.md-nav__item--active > .md-nav__link {
+  color: var(--qs-brand-dark);
+  font-weight: 600;
+}
+[data-md-color-scheme="slate"] .md-nav__item--active > .md-nav__link {
+  color: var(--md-accent-fg-color);
+}
+.md-nav__link:hover,
+.md-nav__item--nested > .md-nav__link:hover,
+.md-nav__item--nested > .md-nav__link:focus,
+.md-nav__item--nested > .md-nav__link:active {
+  color: var(--qs-brand-dark);
+}
+.md-nav__title { font-weight: 700; }
+
+/* ==========================================================================
+   Content
+   ========================================================================== */
+.md-typeset h1 { font-weight: 700; letter-spacing: -0.01em; }
+.md-typeset h2 { font-weight: 600; letter-spacing: -0.005em; }
+.md-typeset a { text-decoration: none; }
+.md-typeset a:hover { text-decoration: underline; }
+.md-typeset abbr { text-decoration: none; border-bottom: 0; cursor: help; }
+
+.md-typeset table:not([class]) {
+  border-radius: var(--qs-radius);
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset table:not([class]) th {
+  background-color: rgba(6, 182, 212, 0.08);
+  font-weight: 600;
+}
+.md-typeset table:not([class]) tr:hover { background-color: rgba(6, 182, 212, 0.04); }
+
+.md-typeset .admonition,
+.md-typeset details { border-radius: var(--qs-radius); }
+.md-typeset code { border-radius: 4px; }
+
+.md-typeset img {
+  border-radius: var(--qs-radius);
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+[data-md-color-scheme="slate"] .md-typeset img { border-color: rgba(255, 255, 255, 0.12); }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.md-footer { background-color: var(--qs-brand-ink); }
+.md-footer-meta { background-color: #0b1220; }
+.md-footer-meta__inner {
+  justify-content: center;
+  padding: 0.3rem 0.8rem;
+  min-height: 0;
+}
+.md-footer-meta .md-copyright { color: rgba(255, 255, 255, 0.7); font-size: 0.65rem; }
+.md-footer__inner { margin: 0.2rem 0.8rem; }
+.md-footer__link {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto !important;
+  transition: opacity 0.15s ease;
+}
+.md-footer__link:hover { opacity: 0.8; }
+.md-footer__title { padding: 0 0.6rem; margin: 0 !important; max-width: none !important; }
+.md-footer__button { margin: 0 !important; }
+.md-footer__title .md-ellipsis { font-size: 0.7rem !important; line-height: 1.15 !important; }
+.md-footer__direction { font-size: 0.55rem !important; line-height: 1.15 !important; margin-bottom: 0 !important; }
+.md-footer__button svg { height: 0.8rem; width: 0.8rem; }
+
+/* ==========================================================================
+   Scrollbars
+   ========================================================================== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background-color: #94a3b8 !important; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--qs-brand) !important; }
+.md-sidebar, .md-sidebar__inner, .md-nav { scrollbar-color: #94a3b8 transparent; }
+.md-sidebar:hover, .md-sidebar__inner:hover, .md-nav:hover { scrollbar-color: var(--qs-brand) transparent; }
+
+/* ==========================================================================
+   Search box (clean on the white header)
+   ========================================================================== */
+.md-search__form {
+  border-radius: var(--qs-radius);
+  background-color: rgba(15, 23, 42, 0.06);
+  box-shadow: none;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.md-search__form:hover { background-color: rgba(15, 23, 42, 0.10); }
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.35);
+}
+.md-search__input { color: var(--qs-brand-ink); }
+.md-search__input::placeholder { color: rgba(15, 23, 42, 0.5); }
+.md-search__icon { color: var(--qs-brand-ink); }
+.md-search__output {
+  border-radius: 0 0 var(--qs-radius) var(--qs-radius);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+}
+.md-search-result__meta { background-color: rgba(6, 182, 212, 0.06); color: var(--qs-brand-ink); line-height: 1.7rem; }
+
+[data-md-color-scheme="slate"] .md-search__form { background-color: rgba(255, 255, 255, 0.08); }
+[data-md-color-scheme="slate"] .md-search__form:hover { background-color: rgba(255, 255, 255, 0.14); }
+[data-md-color-scheme="slate"] [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background-color: #0b1220;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4);
+}
+[data-md-color-scheme="slate"] .md-search__input,
+[data-md-color-scheme="slate"] .md-search__icon { color: #e2e8f0; }
+[data-md-color-scheme="slate"] .md-search__input::placeholder { color: rgba(226, 232, 240, 0.55); }
+[data-md-color-scheme="slate"] .md-search-result__meta { background-color: rgba(34, 211, 238, 0.10); color: #e2e8f0; }
+
+/* Compact search dropdown at every width (no full-screen overlay) */
+.md-overlay { display: none !important; }
+.md-search__overlay { background: transparent !important; }
+.md-search__output {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  height: auto !important;
+  width: 100% !important;
+  background-color: var(--md-default-bg-color) !important;
+}
+.md-search__scrollwrap { max-height: 55vh; width: 100% !important; }
