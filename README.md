@@ -11,9 +11,9 @@ mkdocs serve          # http://127.0.0.1:8000
 
 ## Publish
 
-Every push to `main` runs `.github/workflows/deploy-docs.yml`, which builds the site with `--strict` and deploys it to GitHub Pages.
+Every push to `main` runs `.github/workflows/deploy-docs.yml`, which builds the site with `--strict` and publishes it to the `gh-pages` branch, which GitHub Pages serves at https://dictalabs.github.io/pqc-guide/.
 
-One-time setup in the GitHub repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Then set `site_url` in `mkdocs.yml` to the Pages URL.
+Pages source: **Settings → Pages → Deploy from a branch → `gh-pages` / root**. To publish manually: `mkdocs gh-deploy --force`.
 
 ## Refresh screenshots
 
