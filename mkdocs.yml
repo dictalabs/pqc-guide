@@ -2,8 +2,6 @@ site_name: QuantumShield User Guide
 site_description: User Guide for QuantumShield PQC Manager — post-quantum cryptography readiness platform by DictaLabs.
 site_author: DictaLabs
 site_url: https://dictalabs.github.io/pqc-guide/
-repo_url: https://github.com/dictalabs/pqc-guide
-repo_name: dictalabs/pqc-guide
 copyright: "&copy; 2026 Dictalabs. All rights reserved."
 
 theme:
