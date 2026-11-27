@@ -167,6 +167,17 @@
 }
 .md-nav__title { font-weight: 700; }
 
+/* Desktop: pinned sections (see javascripts/nav-open.js) stay open, no arrow */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .qs-nav-pinned > .md-nav__link .md-nav__icon {
+    display: none;
+  }
+  .md-sidebar--primary .qs-nav-pinned > label.md-nav__link {
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
 /* ==========================================================================
    Content
    ========================================================================== */

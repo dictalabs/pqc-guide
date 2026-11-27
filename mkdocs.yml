@@ -30,7 +30,6 @@ theme:
   features:
     - navigation.footer
     - navigation.top
-    - navigation.indexes
     - navigation.instant
     - navigation.tracking
     - toc.follow
@@ -41,6 +40,9 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/nav-open.js
 
 plugins:
   - search
@@ -82,7 +84,7 @@ nav:
   - Home: index.md
   - Getting Started: getting_started.md
   - Use Cases:
-      - use_cases/index.md
+      - Overview: use_cases/index.md
       - Every Organization: use_cases/all_organizations.md
       - Government & Public Sector: use_cases/government.md
       - Banking, Payments & Insurance: use_cases/banking.md
