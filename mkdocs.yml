@@ -81,23 +81,42 @@ extra:
 nav:
   - Home: index.md
   - Getting Started: getting_started.md
+  - Use Cases:
+      - use_cases/index.md
+      - Every Organization: use_cases/all_organizations.md
+      - Government & Public Sector: use_cases/government.md
+      - Banking, Payments & Insurance: use_cases/banking.md
+      - Energy, Utilities & Manufacturing: use_cases/critical_infrastructure.md
+      - Software & Technology Vendors: use_cases/software_vendors.md
+      - Consultants & Service Providers: use_cases/consultants.md
   - Dashboard: dashboard.md
-  - Scanner:
-      - Standard Scan: scanner/standard_scan.md
-      - OT-safe Scan: scanner/ot_safe_scan.md
-      - Scan History & Reports: scanner/scan_history.md
-  - DevOps Analysis: devops_analysis.md
-  - PCAP Insights: pcap_insights.md
-  - OT Artifacts: ot_artifacts.md
-  - Reports & Exports: reports.md
-  - Access Management:
-      - Users: access_management/users.md
-      - Roles & Permissions: access_management/roles.md
-  - Settings:
-      - Protocol & Scoring: settings/scoring_profiles.md
-      - Compliance Profiles: settings/compliance_profiles.md
-      - Algorithm: settings/algorithm.md
-      - API Keys: settings/api_keys.md
+  - Scans:
+      - Scanner:
+          - Standard Scan: scanner/standard_scan.md
+          - OT-safe Scan: scanner/ot_safe_scan.md
+          - Scan History & Reports: scanner/scan_history.md
+      - DevOps Analysis: devops_analysis.md
+      - PCAP Insights: pcap_insights.md
+      - Artifacts: artifacts.md
+      - Hosts: hosts.md
+      - Monitoring: monitoring.md
+  - Results:
+      - Assets: assets.md
+      - Findings: findings.md
+      - Remediation: remediation.md
+      - Compliance: compliance.md
+      - Reports & Exports: reports.md
+  - Administration:
+      - Access Management:
+          - Users: access_management/users.md
+          - Roles & Permissions: access_management/roles.md
+      - Integrations: integrations.md
+      - Settings:
+          - Protocol & Scoring: settings/scoring_profiles.md
+          - Compliance Profiles: settings/compliance_profiles.md
+          - Algorithm: settings/algorithm.md
+          - API Keys: settings/api_keys.md
+          - Branding: settings/branding.md
   - User Profile: user_profile.md
   - FAQ: faq.md
   - Glossary: glossary.md

@@ -10,7 +10,7 @@ From the sidebar, select **Scanner**, then under **Scan mode** select **OT-safe*
 - Written approval from the asset owner and a scheduled maintenance window.
 
 !!! danger "Coordinate with the plant operator first"
-    Even read-only traffic can affect fragile industrial equipment. Agree a time window with the plant operator before scanning. For **zero-touch** analysis, upload a traffic capture to [PCAP Insights](../pcap_insights.md) or device files to [OT Artifacts](../ot_artifacts.md) instead.
+    Even read-only traffic can affect fragile industrial equipment. Agree a time window with the plant operator before scanning. For **zero-touch** analysis, upload a traffic capture to [PCAP Insights](../pcap_insights.md) or device files to [Artifacts](../artifacts.md) instead.
 
 ![OT-safe scan configuration](../assets/img/user-guide/scanner--ot-safe.png)
 
@@ -18,7 +18,7 @@ From the sidebar, select **Scanner**, then under **Scan mode** select **OT-safe*
 
 | Method | Touches devices? | Best for |
 |---|---|---|
-| [OT Artifacts](../ot_artifacts.md) | No — offline files | Certificate stores, PKI folders, configs and firmware you can export. |
+| [Artifacts](../artifacts.md) | No — offline files | Certificate stores, PKI folders, configs and firmware you can export. |
 | [PCAP Insights](../pcap_insights.md) | No — captured traffic | Seeing what devices actually negotiate in production. |
 | **OT-safe Scan** | Yes — minimal, read-only | Checking a device's offered policies and certificate directly, in an agreed window. |
 

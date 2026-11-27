@@ -55,8 +55,15 @@ The **Permissions** card lists every permission assigned to your role, such as `
 | `scan.scan` | Start standard and OT-safe scans. |
 | `devops.add_repo` | Connect and remove repositories. |
 | `pcap.upload` | Upload PCAP files. |
-| `artefact.upload` | Upload OT artifacts. |
+| `artefact.upload` | Upload artifacts (executables, packages, certificates, configs, firmware). |
+| `hosts.collect` | Run read-only discovery on servers in Hosts. |
+| `monitoring.manage` | Create and run scan schedules. |
+| `assets.manage` | Edit asset context and import it from CSV. |
+| `findings.update` | Change the status of findings (for example accepted risk). |
+| `remediation.manage` | Create remediation plans and update tasks. |
 | `users.view` / `roles.view` | See Access Management. |
-| `scoring.view` / `compliance.view` / `api_keys.view` | See the matching Settings tabs. |
+| `compliance.view` | See the Compliance page and compliance results in scan reports. |
+| `integrations.view` | See Integrations. |
+| `scoring.view` / `compliance.view` / `api_keys.view` / `branding.update` | See the matching Settings tabs. |
 
 If you can't see a page or button described in this guide, compare this list with the [Permissions reference](access_management/roles.md#permissions-reference) and ask your administrator for the missing permission.

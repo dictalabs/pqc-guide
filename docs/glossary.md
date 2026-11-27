@@ -6,6 +6,12 @@ AEAD
 Algorithm standards
 :   The platform's catalogue of recognised cryptographic items, organised as category → sub-category → item. See [Algorithm standards](settings/algorithm.md).
 
+Assessment package
+:   A ZIP for auditors with the inventory, risk, compliance and remediation reports, open findings and CBOMs, plus checksums. See [Compliance](compliance.md#assessment-package).
+
+Asset
+:   Anything the platform found cryptography on — a network endpoint, a repository, a file or a host. Findings are grouped per asset. See [Assets](assets.md).
+
 CBOM
 :   Cryptographic Bill of Materials — a machine-readable inventory of cryptographic assets, exported in CycloneDX format. See [CBOM](getting_started.md#cryptographic-bill-of-materials-cbom).
 
@@ -15,14 +21,26 @@ CIDR
 Cipher suite
 :   The combination of key exchange, authentication, encryption and hash used by a TLS connection, e.g. `TLS_AES_256_GCM_SHA384`.
 
+Code signature
+:   A digital signature on an executable or package that proves who published it and that it was not changed. Checked offline in [Artifacts](artifacts.md).
+
+Compliance pack
+:   A built-in or imported set of regulatory clauses (for example UAE Category 1 or KSA NCS Advanced) checked against the latest scan of every asset. See [Compliance](compliance.md).
+
 Compliance profile
 :   A set of cryptographic requirements and a target percentage the organisation must meet. See [Compliance profiles](settings/compliance_profiles.md).
 
 Critical Risk
 :   An asset with a PQC Readiness Score below 5.0.
 
+Drift
+:   A change between two scans of the same target — a new weakness, one that came back, or one that was fixed. Shown in [Monitoring](monitoring.md).
+
 ECH
 :   Encrypted Client Hello — a TLS extension that hides which site a client is connecting to.
+
+Finding
+:   One weakness on one asset, from any scan source, with a severity and a status. See [Findings](findings.md).
 
 Forward secrecy
 :   A property of key exchanges (e.g. ECDHE) where a stolen long-term key cannot decrypt past sessions. Suites starting `TLS_RSA_WITH_` lack it.
@@ -63,6 +81,12 @@ PQC Readiness Score
 Quantum-Ready
 :   An asset with a PQC Readiness Score of 8.0 or higher.
 
+Remediation plan
+:   An ordered list of tasks, grouped in waves, built from open findings. See [Remediation](remediation.md).
+
+Risk score
+:   A 0–100 value per asset combining its open findings with business criticality, internet exposure and HNDL exposure. See [Assets](assets.md).
+
 Scoring profile
 :   The rule set that rates each algorithm as Recommended, Strong, Weak or Insecure. See [Scoring profiles](settings/scoring_profiles.md).
 
@@ -71,3 +95,6 @@ StartTLS
 
 Transition-Ready
 :   An asset with a PQC Readiness Score from 5.0 to 7.9.
+
+WinRM
+:   Windows Remote Management, used by [Hosts](hosts.md) to read Windows servers.

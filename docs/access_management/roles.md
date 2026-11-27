@@ -31,7 +31,7 @@ Use **Search & Filter Roles** to search by name and filter by status; **Clear** 
 | **Created At** | When the role was created. |
 | **Actions** | **View**, edit (pencil icon, **Edit Role**) and **Disable** / **Enable**. |
 
-The platform ships with a **default** role that holds all 29 permissions. It is assigned to the initial administrator.
+The platform ships with a **default** role that holds all 46 permissions. It is assigned to the initial administrator.
 
 ## Create a role
 
@@ -53,9 +53,10 @@ The role can now be assigned to users in [Users](users.md).
 
 | Role | Typical permissions | Can do |
 |---|---|---|
-| **Security Analyst** | `scan.*`, `devops.*`, `pcap.*`, `artefact.*`, `scoring.view`, `compliance.view` | Run all scans and uploads, read results, see policies. |
-| **Auditor (read-only)** | `scan.view`, `devops.view`, `pcap.view`, `artefact.view`, `scoring.view`, `compliance.view` | Read every result and policy; change nothing. |
-| **OT Engineer** | `scan.*`, `pcap.*`, `artefact.*` | OT-safe scans, PCAP uploads and artifact analysis. |
+| **Security Analyst** | `scan.*`, `devops.*`, `pcap.*`, `artefact.*`, `hosts.view`, `hosts.collect`, `assets.view`, `findings.*`, `remediation.*`, `scoring.view`, `compliance.view` | Run all scans and uploads, triage findings and work on remediation tasks. |
+| **Auditor (read-only)** | `scan.view`, `devops.view`, `pcap.view`, `artefact.view`, `hosts.view`, `assets.view`, `findings.view`, `remediation.view`, `monitoring.view`, `scoring.view`, `compliance.view` | Read every result and policy; change nothing. |
+| **OT Engineer** | `scan.*`, `pcap.*`, `artefact.*`, `findings.view` | OT-safe scans, PCAP uploads and artifact analysis. |
+| **Infrastructure Owner** | `hosts.*`, `monitoring.*`, `assets.*`, `scan.scan`, `scan.view` | Register servers, schedule rescans and maintain asset context. |
 | **Crypto Policy Owner** | `scoring.*`, `compliance.*`, plus all `*.view` | Maintain scoring, algorithm and compliance policy. |
 | **Platform Administrator** | All permissions | Everything, including users, roles and API keys. |
 
@@ -72,7 +73,7 @@ The role can now be assigned to users in [Users](users.md).
 
 ## Permissions reference
 
-The platform has 29 permissions in 9 groups.
+The platform has 46 permissions in 15 groups.
 
 Permissions follow the pattern `module.action`. A user sees a page only if their role has that module's `view` permission.
 
@@ -98,12 +99,48 @@ Permissions follow the pattern `module.action`. A user sees a page only if their
 | `pcap.view` | View PCAP analysis, packets and exports. |
 | `pcap.upload` | Upload and process PCAP files. |
 
-### OT artifacts
+### Artifacts
 
 | Permission | Allows |
 |---|---|
-| `artefact.view` | View OT artifact analyses and exports. |
-| `artefact.upload` | Upload OT artifacts (certificates, OPC UA PKI, configs, firmware) for offline analysis. |
+| `artefact.view` | View artifact analyses and exports. |
+| `artefact.upload` | Upload artifacts (executables, packages, certificates, OPC UA PKI, configs, firmware) for offline analysis. |
+
+### Hosts
+
+| Permission | Allows |
+|---|---|
+| `hosts.view` | View discovery hosts and their collected inventories, and download their CBOM. |
+| `hosts.manage` | Add, edit and delete hosts and their credentials; install, rotate or reset keys. |
+| `hosts.collect` | Run read-only discovery collections on hosts (also needed for host collection schedules). |
+
+### Monitoring
+
+| Permission | Allows |
+|---|---|
+| `monitoring.view` | View scan schedules, changes, trends and alert rules, and the Monitoring panels on the Dashboard. |
+| `monitoring.manage` | Create, change, pause, run and delete schedules, and save alert rules. Network and OT-safe schedules also need `scan.scan`. |
+
+### Assets
+
+| Permission | Allows |
+|---|---|
+| `assets.view` | View assets, their context, risk score and harvest-now-decrypt-later (HNDL) exposure; export CSV. |
+| `assets.manage` | Edit asset context (criticality, exposure, owner …), import it from CSV and save HNDL assumptions. |
+
+### Findings
+
+| Permission | Allows |
+|---|---|
+| `findings.view` | View findings from every scan source, and the **View findings** links in scan reports. |
+| `findings.update` | Change a finding's status (for example accepted risk or false positive) and notes. |
+
+### Remediation
+
+| Permission | Allows |
+|---|---|
+| `remediation.view` | View remediation plans, tasks and fix guidance. |
+| `remediation.manage` | Create plans, update tasks, request verification and push tickets to Jira. |
 
 ### Scoring
 
@@ -120,7 +157,7 @@ Also controls **Settings → Algorithm**.
 
 | Permission | Allows |
 |---|---|
-| `compliance.view` | View compliance standards and profiles. |
+| `compliance.view` | View the Compliance page, compliance packs and profiles, and the compliance results in scan reports. |
 | `compliance.create` | Create compliance standards and profiles. |
 | `compliance.update` | Update compliance standards and profiles. |
 | `compliance.delete` | Delete compliance standards and profiles. |
@@ -143,6 +180,21 @@ Also controls **Settings → Algorithm**.
 | `roles.update` | Update roles and their permission assignments. |
 | `roles.delete` | Delete roles. |
 
+### Integrations
+
+| Permission | Allows |
+|---|---|
+| `integrations.view` | View integrations and their delivery log. |
+| `integrations.create` | Create integrations. |
+| `integrations.update` | Update, enable or disable, test and retry integrations. |
+| `integrations.delete` | Delete integrations. |
+
+### Branding
+
+| Permission | Allows |
+|---|---|
+| `branding.update` | View and change report branding (name, color, logo) under **Settings → Branding**. |
+
 ### API keys
 
 | Permission | Allows |
@@ -160,10 +212,18 @@ Also controls **Settings → Algorithm**.
 | Scanner | `scan.view` | `scan.scan` |
 | DevOps Analysis | `devops.view` | `devops.add_repo`, `devops.repo_scan` |
 | PCAP Insights | `pcap.view` | `pcap.upload` |
-| OT Artifacts | `artefact.view` | `artefact.upload` |
+| Artifacts | `artefact.view` | `artefact.upload` |
+| Hosts | `hosts.view` | `hosts.manage`, `hosts.collect` |
+| Monitoring | `monitoring.view` | `monitoring.manage` |
+| Assets | `assets.view` | `assets.manage` |
+| Findings | `findings.view` | `findings.update` |
+| Remediation | `remediation.view` | `remediation.manage` |
+| Compliance | `compliance.view` | `compliance.create` (import a pack) |
+| Integrations | `integrations.view` | `integrations.create` / `update` / `delete` |
 | Access Management → Users | `users.view` | `users.create` / `update` / `delete` |
 | Access Management → Roles | `roles.view` | `roles.create` / `update` / `delete` |
 | Settings → Protocol & Scoring, Algorithm | `scoring.view` | `scoring.create` / `update` / `delete` |
 | Settings → Compliance Profiles | `compliance.view` | `compliance.create` / `update` / `delete` |
 | Settings → API Keys | `api_keys.view` | `api_keys.create` / `update` / `delete` |
+| Settings → Branding | `branding.update` | `branding.update` |
 | My Profile | any signed-in user | — |

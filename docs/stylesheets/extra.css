@@ -28,19 +28,77 @@
 }
 
 /* ---- Dark scheme ----------------------------------------------------- */
-[data-md-color-scheme="slate"] {
-  --md-primary-fg-color: var(--qs-brand-ink);
-  --md-primary-fg-color--light: #1e293b;
-  --md-primary-fg-color--dark: #0b1220;
-  --md-primary-bg-color: #f8fafc;
+/* Neutral charcoal (matches the app's own dark UI) with high-contrast text.
+   The doubled attribute selector beats Material's own slate/primary rules. */
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-hue: 215;
+  --md-primary-fg-color: #111827;
+  --md-primary-fg-color--light: #1f2937;
+  --md-primary-fg-color--dark: #0b0f17;
+  --md-primary-bg-color: #f3f4f6;
+  --md-primary-bg-color--light: #e5e7eb;
 
   --md-accent-fg-color: #22d3ee;
-  --md-accent-fg-color--transparent: rgba(34, 211, 238, 0.15);
+  --md-accent-fg-color--transparent: rgba(34, 211, 238, 0.14);
 
-  --md-default-bg-color: #0b1220;
-  --md-default-fg-color: #e2e8f0;
-  --md-typeset-a-color: #22d3ee;
+  --md-default-bg-color: #121417;
+  --md-default-bg-color--light: #1a1d22;
+  --md-default-fg-color: #e6e8eb;
+  --md-default-fg-color--light: #c3c8d0;
+  --md-default-fg-color--lighter: #8b929c;
+  --md-default-fg-color--lightest: #2d333b;
+
+  --md-typeset-color: #e6e8eb;
+  --md-typeset-a-color: #38d5ee;
+  --md-typeset-mark-color: rgba(250, 204, 21, 0.3);
+  --md-typeset-table-color: #2d333b;
+  --md-typeset-table-color--light: rgba(255, 255, 255, 0.03);
+
+  --md-code-bg-color: #1b1f24;
+  --md-code-fg-color: #e6edf3;
+  --md-code-hl-color: rgba(56, 213, 238, 0.15);
+
+  --md-admonition-bg-color: #171a1f;
+  --md-admonition-fg-color: #e6e8eb;
+
+  --md-footer-bg-color: #0d0f12;
+  --md-footer-bg-color--dark: #0a0c0e;
 }
+
+/* Headings bright, body comfortable */
+[data-md-color-scheme="slate"] .md-typeset h1 { color: #f5f7fa; }
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4 { color: #f0f2f5; }
+[data-md-color-scheme="slate"] .md-typeset { color: var(--md-typeset-color); }
+[data-md-color-scheme="slate"] .md-typeset strong { color: #ffffff; }
+[data-md-color-scheme="slate"] .md-typeset code { color: #f0abfc; background-color: var(--md-code-bg-color); }
+[data-md-color-scheme="slate"] .md-typeset pre code { color: var(--md-code-fg-color); }
+
+/* Navigation: section titles and links readable, active item in brand cyan */
+[data-md-color-scheme="slate"] .md-nav__title,
+[data-md-color-scheme="slate"] .md-nav--secondary .md-nav__title { color: #9aa3ad; }
+[data-md-color-scheme="slate"] .md-nav__link { color: #d5d9df; }
+[data-md-color-scheme="slate"] .md-nav__link:hover { color: #38d5ee; }
+[data-md-color-scheme="slate"] .md-sidebar { background-color: transparent; }
+
+/* Tables: visible header and row separators */
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  border-color: #2d333b;
+  background-color: #16191d;
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: #1e2a30;
+  color: #f0f2f5;
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) td { border-top-color: #2a3038; }
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) tr:hover { background-color: rgba(56, 213, 238, 0.06); }
+
+/* Admonitions: solid tinted panels instead of near-black */
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details { background-color: var(--md-admonition-bg-color); }
+[data-md-color-scheme="slate"] .md-typeset .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset summary { color: #f0f2f5; }
 
 /* ==========================================================================
    Header
@@ -143,6 +201,7 @@
    Footer
    ========================================================================== */
 .md-footer { background-color: var(--qs-brand-ink); }
+[data-md-color-scheme="slate"] .md-footer { background-color: var(--md-footer-bg-color); }
 .md-footer-meta { background-color: #0b1220; }
 .md-footer-meta__inner {
   justify-content: center;

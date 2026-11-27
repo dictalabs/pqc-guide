@@ -3,13 +3,13 @@
 ## General
 
 ??? question "Does scanning affect my production systems?"
-    A **standard** scan opens normal TLS / SSH connections, similar to a client connecting — the same load as a few browser visits per cipher tested. For industrial devices use **OT-safe** mode, or use **PCAP Insights** and **OT Artifacts** for zero-touch analysis.
+    A **standard** scan opens normal TLS / SSH connections, similar to a client connecting — the same load as a few browser visits per cipher tested. For industrial devices use **OT-safe** mode, or use **PCAP Insights** and **Artifacts** for zero-touch analysis.
 
 ??? question "Which scan should I use for industrial (OT) networks?"
-    In order of safety: **OT Artifacts** (offline files) → **PCAP Insights** (captured traffic) → **OT-safe scan** (minimal live probing, in an agreed window). Never use a standard scan on OT devices.
+    In order of safety: **Artifacts** (offline files) → **PCAP Insights** (captured traffic) → **OT-safe scan** (minimal live probing, in an agreed window). Never use a standard scan on OT devices.
 
 ??? question "Does the platform store my source code or private keys?"
-    Repository scans analyse the code to produce findings. For OT artifacts, private key material is never stored — only the key type, size and protection status.
+    Repository scans analyse the code to produce findings. For artifacts, private key material is never stored — only the key type, size and protection status.
 
 ??? question "What does a score of 10 mean?"
     The asset uses standardised post-quantum (or hybrid) algorithms and no weak or insecure items were found under your scoring profile.
@@ -21,13 +21,13 @@
     Yes — administrators can edit the [scoring profile](settings/scoring_profiles.md). Changes apply to future scoring.
 
 ??? question "Which compliance frameworks are included?"
-    UAE Cryptographic Regulation Category 1 and Category 2 are built in. Administrators can add more as [compliance profiles](settings/compliance_profiles.md).
+    Four packs are built in: UAE Category 1, UAE Category 2, KSA NCS Moderate (128-bit) and KSA NCS Advanced (256-bit). Further packs can be imported on the [Compliance](compliance.md) page, and administrators can create their own [compliance profiles](settings/compliance_profiles.md).
 
 ??? question "Can I automate scans?"
-    Repositories can be scanned on a schedule or on every pull request. Other systems can integrate using [API keys](settings/api_keys.md).
+    Yes. [Monitoring](monitoring.md) runs network, OT-safe and host scans on a schedule and alerts you when something changes. Repositories can be scanned on a schedule or on every pull request. Other systems can integrate using [API keys](settings/api_keys.md).
 
 ??? question "Which export should I give an auditor?"
-    The **PDF** report for people and the **CBOM** for tools.
+    The **Assessment package** from the [Compliance](compliance.md) page: it bundles the crypto inventory, the quantum risk and action plan, a clause-by-clause report per compliance pack, the remediation plan and, optionally, the open findings and CBOMs in one ZIP with checksums. For a single target, the scan report **PDF** for people and the **CBOM** for tools.
 
 
 ??? question "Can I scan a whole subnet?"
@@ -42,8 +42,17 @@
 ??? question "What is the difference between PCAP Insights and an OT-safe scan?"
     **PCAP Insights** analyses traffic you have already captured — nothing is sent to any device. An **OT-safe scan** connects to the devices you list, one port at a time, with read-only requests. Prefer PCAP Insights when the plant operator does not allow active probing.
 
-??? question "What file types can I upload to OT Artifacts?"
-    ZIP or TAR archives of certificate stores or OPC UA PKI folders, single certificates (PEM, DER, P7B, P12), configuration files (`sshd_config`, nginx, OpenSSL, strongSwan, Mosquitto) and firmware images — up to 100 MB per upload.
+??? question "What file types can I upload to Artifacts?"
+    ZIP or TAR archives of certificate stores or OPC UA PKI folders, single certificates (PEM, DER, P7B, P12), configuration files (`sshd_config`, nginx, OpenSSL, strongSwan, Mosquitto), firmware images, and executables, libraries and packages (EXE, DLL, SYS, SO, DYLIB, JAR, WAR, APK, CLASS, DEX) — up to 100 MB per upload. See [Artifacts → Supported files](artifacts.md#supported-files).
+
+??? question "Can a finding be ignored?"
+    Yes, with `findings.update` you can mark a finding **Accepted risk** or **False positive** on the [Findings](findings.md) page, with a note. It stays on record for auditors.
+
+??? question "How do I know a fix really worked?"
+    In [Remediation](remediation.md), select **Mark fixed and verify** on the task. The platform rescans the asset and closes the task only if the findings are gone.
+
+??? question "Does host discovery install an agent?"
+    No. [Hosts](hosts.md) signs in over read-only SSH (Linux) or WinRM (Windows), reads what it needs and changes nothing. Private keys never leave the host.
 
 ??? question "Why can't I see Access Management or Settings?"
     These pages appear only if your role includes the matching `view` permission (for example `users.view` or `scoring.view`). Check **My Profile → Permissions** and see the [Permissions reference](access_management/roles.md#permissions-reference).
@@ -98,7 +107,7 @@
 ??? question "Protocols show as “Not decoded” or crypto details are missing"
     The capture probably started after the sessions were established. Start capturing **before** clients connect so the handshakes are recorded.
 
-## OT Artifacts
+## Artifacts
 
 ??? question "Upload fails"
     The maximum size is 100 MB. Split large certificate stores or upload configs and firmware separately.

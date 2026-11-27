@@ -22,6 +22,7 @@ From the sidebar, select **Scanner**, then select the **Scan History** tab. The 
 | **Score** | PQC Readiness Score (0–10). `N/A` when no cryptography was observed. |
 | **Issues** | Number of weaknesses found. |
 | **Status** | `Queued` → `Running` → `Completed`, or `Failed` if the target could not be scanned. |
+| **Compliance** | For completed scans, how many applicable compliance profiles the scan passes, for example `2/3 passed`. Hover over it to see which profiles passed and failed. **n/a** means no profile applies to this scan. Shown only if you have `compliance.view`. |
 | **Actions** | **View** opens the scan report. |
 
 ## Open a scan report
@@ -64,10 +65,20 @@ The headline verdict for post-quantum readiness:
 | **Status** | For example *Pqc Safe* when standardised PQC algorithms were negotiated. |
 | **Is PQC Safe** | **Yes** if a post-quantum or hybrid key exchange (for example X25519 + ML-KEM) was detected. |
 | **Message** | Plain-language explanation, for example *Standardized PQC algorithms detected.* |
-| **Passed Compliance Profiles** | The [compliance profiles](../settings/compliance_profiles.md) this target satisfies. |
 
 !!! note "PQC safe does not mean no findings"
     A server can negotiate a hybrid PQC key exchange and still offer legacy cipher suites to older clients. Review the weaknesses below even when the status is *Pqc Safe*.
+
+### Compliance
+
+Directly below the Quantum Assessment, the **Compliance** section shows which compliance profiles and rule packs this scan passes or fails, and why. It is shown only if you have `compliance.view`.
+
+- The verdict line at the top summarises the result, for example *Compliant: passes all 3 applicable profiles.* or *Not compliant: fails 1 of 3 applicable profiles.* It also notes how many profiles do not apply to this scan type.
+- Each profile is listed with a status: **Fail**, **Pass**, **No data** or **Not applicable**. Failed profiles are listed first and open automatically.
+- Expand a profile to see its checks in a table: **Clause**, **Requirement**, **Result** and **Why**. The **Why** column names the evidence, so you know exactly what to change.
+- **View findings** (needs `findings.view`) opens the [Findings](../findings.md) page filtered to this scan. **Compliance PDF** downloads the compliance result of this scan as a PDF.
+
+See [Compliance](../compliance.md) for how profiles and rule packs are evaluated.
 
 ### ECH Details
 
@@ -181,4 +192,5 @@ The complete list of findings for the target. Each finding shows:
 ## Next step
 
 - [Export the report](../reports.md) as PDF, CSV, JSON or CBOM.
+- Open **View findings** to triage the findings of this scan in [Findings](../findings.md) and plan fixes in [Remediation](../remediation.md).
 - Fix the findings and re-scan, then use [CBOM history](../reports.md#cbom-history) to confirm what changed.

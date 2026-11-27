@@ -22,6 +22,7 @@ The page is made of the following panels, from top to bottom:
 | **Top Weak Algorithms** | Which weak algorithms appear most often? |
 | **Recent Scan Results** | What was scanned recently and how did it score? |
 | **Recommendations** | What should we do next? |
+| **Monitoring** | Is our posture improving week by week? |
 
 ## Choose the time range
 
@@ -57,16 +58,26 @@ Select **View Recommendations** to jump to the prioritised actions at the bottom
 
 ## Compliance progress
 
-Each active [compliance profile](settings/compliance_profiles.md) is shown as a progress bar with **current / target** values, for example:
+Each [compliance profile](settings/compliance_profiles.md) and compliance rule pack (for example a UAE or KSA pack) is shown as a progress bar. The value reads **passed/evaluated · current% (target%)**, for example:
 
-> **UAE Category 2 (General / Commercial Entities)** — `83.33/75`
+> **UAE Category 2 (General / Commercial Entities)** — `5/6 · 83.33% (target 75%)`
 
-- **Current** (`83.33`) — the percentage of assessed assets that comply with the profile.
-- **Target** (`75`) — the percentage the profile requires.
+- `5/6` — 5 of the 6 evaluated scans or assets pass.
+- **83.33%** — the current pass rate.
+- **target 75%** — the pass rate the profile requires.
 - **Green** bar — the current value meets or exceeds the target.
 - **Red** bar — the organisation is below the target.
 
-**How compliance is calculated:** an asset complies with a profile when (1) its PQC Readiness Score is at least the profile's minimum PQC score, if one is set, **and** (2) at least one of the profile's required algorithms is found on that asset. The current value is *compliant assets ÷ total assets × 100*.
+Under each bar a short line says exactly what was counted. There are two kinds:
+
+| Kind | What is counted | Passes when |
+|---|---|---|
+| **Compliance profile** (created in Settings) | Every completed scan — network, repository, pull request and PCAP. | The scan contains at least one of the profile's required items **and**, if a minimum PQC score is set, reaches that score. |
+| **Compliance rule pack** (for example UAE, KSA) | Each target once, using its latest network or OT scan. Targets without TLS, SSH or IPsec data are not counted. | The asset meets **every** clause of the pack. |
+
+Rule packs also show a **Clause details** link that opens the [Compliance](compliance.md) page, where you can see which clause failed for which asset. To see why a single scan passes or fails, open the scan report — see [Compliance in the scan report](scanner/scan_history.md#compliance).
+
+If a bar says *Not computed yet; it updates after the next completed scan*, no evaluation has run since the profile was created.
 
 ## Industrial (OT) Devices
 
@@ -121,3 +132,18 @@ Prioritised, plain-language actions generated from your findings. Each recommend
 - a **benefit** — what you gain, for example *Improves SSH security posture and prepares for PQC SSH standards*.
 
 Recommendations are colour-coded by urgency: red for quantum-vulnerable or insecure primitives, amber for hardening actions.
+
+## Monitoring
+
+At the bottom of the Dashboard, two panels summarise [Monitoring](monitoring.md). They appear only if you have `monitoring.view`.
+
+![Monitoring panels on the Dashboard](assets/img/user-guide/dashboard--monitoring.png)
+
+| Panel | What it shows |
+|---|---|
+| **Open findings, last 30 days** | A trend line of open findings per day. A falling line means fixes are landing faster than new issues appear. Select **Monitoring** to open the full page. |
+| **Changes this week** | Three counters for the last 7 days: **New** (new weaknesses), **Came back** (weaknesses that were fixed but reappeared) and **Fixed**. Below them are the latest events, for example *Certificate expiring: …*, with their severity. |
+| **Next run** | The next scheduled scan, its target and when it runs. If none exist you see *No scheduled scans.* with a **Create one** link. |
+
+If a schedule failed on its last run, a red line says how many, for example *1 schedule(s) failed on their last run.* Open [Monitoring](monitoring.md) to see why.
+

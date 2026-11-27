@@ -9,8 +9,11 @@ A large enough quantum computer will break the public-key cryptography that prot
 - **Network scanning** — assess TLS, StartTLS, SSH and IPsec on domains, IPs and subnets, or probe industrial devices safely with OT-safe mode.
 - **Source code analysis** — connect GitHub or GitLab repositories and find weak crypto, hard-coded keys and insecure libraries.
 - **Traffic analysis** — upload PCAP files for zero-touch analysis of TLS, SSH, OPC UA, Modbus and MQTT sessions.
-- **OT artifact audit** — analyse certificate stores, OPC UA PKI folders, device configs and firmware offline.
-- **Scoring & compliance** — every finding is rated against a configurable scoring profile and tracked against compliance profiles such as the UAE Category 1 and 2 cryptographic requirements.
+- **Artifact audit** — analyse executables, packages, certificate stores, OPC UA PKI folders, device configs and firmware offline.
+- **Host discovery** — read the certificate stores, keystores, SSH keys and crypto libraries inside servers over read-only SSH or WinRM, without installing anything.
+- **Continuous monitoring** — schedule rescans, see what changed between runs and get alerted before certificates expire.
+- **Risk and remediation** — rank assets by risk and harvest-now-decrypt-later exposure, triage every finding in one place and turn findings into an ordered remediation plan.
+- **Scoring & compliance** — every finding is rated against a configurable scoring profile and checked clause by clause against UAE and KSA cryptographic requirements, with a ready-made assessment package for auditors.
 
 The platform collects cryptographic evidence from independent sources and combines it into one readiness picture on the **Dashboard**:
 
@@ -20,7 +23,8 @@ The platform collects cryptographic evidence from independent sources and combin
 | Industrial devices | **Scanner → OT-safe** | OPC UA policies and certificates, plaintext OT protocols | Yes — minimal, read-only |
 | Source code | **DevOps Analysis** | Weak crypto functions, insecure libraries, hard-coded keys | No — reads repository |
 | Network traffic | **PCAP Insights** | Protocols and algorithms observed in captured traffic | No — offline file |
-| Device evidence | **OT Artifacts** | Certificate stores, configs, firmware images | No — offline file |
+| Files and software | **Artifacts** | Executables, libraries, packages, certificate stores, configs, firmware images | No — offline file |
+| Servers | **Hosts** | Certificate stores, keystores, SSH keys, crypto libraries and TLS/SSH configuration inside the server | Yes — read-only sign-in over SSH or WinRM |
 
 ## Accessing QuantumShield
 
@@ -56,15 +60,24 @@ The platform rate-limits sign-in attempts; after repeated failures, wait a few m
 
 The sidebar on the left lists the modules you have permission to use. Items you don't have access to are hidden.
 
-| Item | Purpose |
-|---|---|
-| **Dashboard** | Overall PQC readiness, compliance progress, OT summary and recommendations — see [Dashboard](dashboard.md). |
-| **Scanner** | Scan domains, IPs and subnets; OT-safe scanning; scan history — see [Scanner](scanner/standard_scan.md). |
-| **DevOps Analysis** | Connect repositories and scan source code — see [DevOps Analysis](devops_analysis.md). |
-| **PCAP Insights** | Upload and analyse network traffic captures — see [PCAP Insights](pcap_insights.md). |
-| **OT Artifacts** | Offline analysis of certificates, configs and firmware — see [OT Artifacts](ot_artifacts.md). |
-| **Access Management** | Users, roles and permissions — see [Users](access_management/users.md). |
-| **Settings** | Scoring, compliance, algorithm standards and API keys — see [Settings](settings/scoring_profiles.md). |
+It is grouped into sections:
+
+| Section | Item | Purpose |
+|---|---|---|
+| — | **Dashboard** | Overall PQC readiness, compliance progress, OT summary, recommendations and monitoring trend — see [Dashboard](dashboard.md). |
+| **Scans** | **Scanner** | Scan domains, IPs and subnets; OT-safe scanning; scan history — see [Scanner](scanner/standard_scan.md). |
+| | **DevOps Analysis** | Connect repositories and scan source code — see [DevOps Analysis](devops_analysis.md). |
+| | **PCAP Insights** | Upload and analyse network traffic captures — see [PCAP Insights](pcap_insights.md). |
+| | **Artifacts** | Offline analysis of executables, packages, certificates, configs and firmware — see [Artifacts](artifacts.md). |
+| | **Hosts** | Agentless discovery inside servers over read-only SSH or WinRM — see [Hosts](hosts.md). |
+| | **Monitoring** | Scheduled rescans, changes, trends and alert rules — see [Monitoring](monitoring.md). |
+| **Results** | **Assets** | Every scanned asset ranked by risk, with business context — see [Assets](assets.md). |
+| | **Findings** | All weaknesses from every source, with triage — see [Findings](findings.md). |
+| | **Remediation** | Remediation plans and tasks with step-by-step fix guidance — see [Remediation](remediation.md). |
+| | **Compliance** | UAE and KSA requirements checked clause by clause; assessment package — see [Compliance](compliance.md). |
+| **Administration** | **Access Management** | Users, roles and permissions — see [Users](access_management/users.md). |
+| | **Integrations** | Jira, Slack, Email, SIEM, Splunk, ServiceNow and webhooks — see [Integrations](integrations.md). |
+| | **Settings** | Scoring, compliance profiles, algorithm standards, API keys and report branding — see [Settings](settings/scoring_profiles.md). |
 
 At the bottom of the sidebar:
 

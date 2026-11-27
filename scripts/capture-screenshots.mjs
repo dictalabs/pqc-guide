@@ -35,7 +35,15 @@ const PAGES = [
   { name: "scanner", section: "user-guide", route: "/scanner" },
   { name: "devops", section: "user-guide", route: "/devops-analysis" },
   { name: "pcap", section: "user-guide", route: "/pcap-analyzer" },
-  { name: "ot-artifacts", section: "user-guide", route: "/ot-artefacts" },
+  { name: "ot-artifacts", section: "user-guide", route: "/artifacts" },
+  { name: "artifacts", section: "user-guide", route: "/artifacts" },
+  { name: "hosts", section: "user-guide", route: "/hosts" },
+  { name: "monitoring", section: "user-guide", route: "/monitoring" },
+  { name: "assets", section: "user-guide", route: "/", nav: "Assets" },
+  { name: "findings", section: "user-guide", route: "/findings" },
+  { name: "remediation", section: "user-guide", route: "/remediation" },
+  { name: "compliance", section: "user-guide", route: "/compliance" },
+  { name: "integrations", section: "user-guide", route: "/integrations" },
   { name: "my-profile", section: "user-guide", route: "/my-profile" },
   { name: "access-management", section: "admin-guide", route: "/access-management" },
   { name: "settings", section: "admin-guide", route: "/settings" },
@@ -83,7 +91,8 @@ async function shoot(page, section, name) {
   const text = await page.locator("main").innerText().catch(() => page.innerText("body"));
   fs.writeFileSync(path.join(TXT, `${name}.txt`), text);
   await resetViewport(page);
-  await page.reload();
+  // /assets is served as a static folder by the web server, so it can't be reloaded directly.
+  if (!new URL(page.url()).pathname.startsWith("/assets")) await page.reload();
   await settle(page);
   console.log("  ✓", `${section}/${name}`);
 }
@@ -109,6 +118,7 @@ for (const p of PAGES) {
   console.log(p.route);
   await page.goto(BASE + p.route);
   await settle(page);
+  if (p.nav) { await page.getByRole("link", { name: p.nav, exact: true }).first().click(); await settle(page); }
   await shoot(page, p.section, p.name);
 
   // Capture every tab on the page
@@ -134,6 +144,10 @@ for (const p of PAGES) {
 const btn = (name) => (page) => page.getByRole("button", { name, exact: true }).first().click();
 const text = (t) => (page) => page.getByText(t, { exact: true }).first().click();
 
+const ART = process.env.PQC_ARTIFACT || "LocalSend-1.19.0-windows-x86-64.exe";
+const openArt = async (page) => { await text(ART)(page); await settle(page); };
+const scrollTo = (t) => async (page) => { await page.getByText(t).first().scrollIntoViewIfNeeded(); };
+
 const FLOWS = [
   { name: "dashboard--recommendations", section: "user-guide", route: "/", act: btn("View Recommendations") },
   { name: "scanner--ot-safe", section: "user-guide", route: "/scanner", act: text("OT-safe") },
@@ -141,7 +155,7 @@ const FLOWS = [
   { name: "scanner--result", section: "user-guide", route: "/scanner", act: btn("View") },
   { name: "devops--add-repo", section: "user-guide", route: "/devops-analysis", act: btn("Add Repository") },
   { name: "devops--details", section: "user-guide", route: "/devops-analysis", act: btn("See Details") },
-  { name: "ot-artifacts--details", section: "user-guide", route: "/ot-artefacts", act: text("riverside-plant-artefacts.zip") },
+  { name: "ot-artifacts--details", section: "user-guide", route: "/artifacts", act: text(ART) },
   { name: "my-profile--password", section: "user-guide", route: "/my-profile", act: btn("Update Password") },
   { name: "access-management--add-user", section: "admin-guide", route: "/access-management", act: btn("Add User") },
   { name: "access-management--view-user", section: "admin-guide", route: "/access-management", act: btn("View") },
@@ -202,14 +216,37 @@ const FLOWS = [
       await row.scrollIntoViewIfNeeded();
       await row.locator("button").last().click();
     } },
-  { name: "ot-artifacts--findings", section: "user-guide", route: "/ot-artefacts",
-    act: async (page) => { await text("riverside-plant-artefacts.zip")(page); await settle(page); await page.getByText(/^Findings \(/).first().scrollIntoViewIfNeeded(); } },
-  { name: "ot-artifacts--cbom-history", section: "user-guide", route: "/ot-artefacts",
-    act: async (page) => { await text("riverside-plant-artefacts.zip")(page); await settle(page); await page.getByText("CBOM history").first().scrollIntoViewIfNeeded(); } },
+  { name: "ot-artifacts--findings", section: "user-guide", route: "/artifacts",
+    act: async (page) => { await text(ART)(page); await settle(page); await page.getByText(/^Findings \(/).first().scrollIntoViewIfNeeded(); } },
+  { name: "ot-artifacts--cbom-history", section: "user-guide", route: "/artifacts",
+    act: async (page) => { await text(ART)(page); await settle(page); await page.getByText("CBOM history").first().scrollIntoViewIfNeeded(); } },
   { name: "dashboard--ot-heatmap", section: "user-guide", route: "/",
     act: async (page) => { await page.getByText("Crypto Protocol Usage Heatmap").first().scrollIntoViewIfNeeded(); } },
   { name: "dashboard--recent", section: "user-guide", route: "/",
     act: async (page) => { await page.getByText("Recent Scan Results").first().scrollIntoViewIfNeeded(); } },
+  // --- modules added in the November 2026 release ---
+  { name: "artifacts--binary", section: "user-guide", route: "/artifacts",
+    act: async (page) => { await openArt(page); await page.getByText(/^Executables and libraries \(/).first().evaluate((el) => el.scrollIntoView({ block: "start" })); } },
+  { name: "artifacts--signing", section: "user-guide", route: "/artifacts",
+    act: async (page) => { await openArt(page); await page.getByRole("tab", { name: /Signing/ }).or(page.getByRole("button", { name: /^Signing/ })).first().click(); await settle(page); await page.getByText(/^Executables and libraries \(/).first().evaluate((el) => el.scrollIntoView({ block: "start" })); } },
+  { name: "assets--details", section: "user-guide", route: "/", nav: "Assets",
+    act: async (page) => { await text("google.com")(page); await settle(page); await scrollTo(/Open findings/)(page); } },
+  { name: "assets--import", section: "user-guide", route: "/", nav: "Assets", act: btn("Import CSV") },
+  { name: "compliance--assessment-package", section: "user-guide", route: "/compliance", act: btn("Assessment package") },
+  { name: "compliance--scan-report", section: "user-guide", route: "/scanner",
+    act: async (page) => { await btn("View")(page); await settle(page); await page.getByRole("dialog").getByText("Compliance", { exact: true }).first().scrollIntoViewIfNeeded(); } },
+  { name: "dashboard--monitoring", section: "user-guide", route: "/", act: scrollTo("Changes this week") },
+  { name: "findings--detail", section: "user-guide", route: "/findings",
+    act: async (page) => { await page.getByRole("tab", { name: "All findings" }).click(); await settle(page);
+      await page.locator("table tbody tr").first().locator("button, a").first().click(); await settle(page);
+      const h = page.getByRole("button", { name: /How to fix/ }); if (await h.count()) await h.first().click(); } },
+  { name: "hosts--add", section: "user-guide", route: "/hosts", act: btn("Add host") },
+  { name: "integrations--webhook", section: "user-guide", route: "/integrations",
+    act: async (page) => { await scrollTo("Security tools (SIEM, ticketing, webhooks)")(page); await page.getByRole("button", { name: /Webhook/ }).first().click(); } },
+  { name: "monitoring--new-schedule", section: "user-guide", route: "/monitoring", act: btn("New schedule") },
+  { name: "remediation--task", section: "user-guide", route: "/remediation",
+    act: async (page) => { await page.getByText(/^Remove broken/).first().click(); } },
+  { name: "settings--branding", section: "admin-guide", route: "/settings", act: text("Branding") },
 ];
 
 async function shootNoReload(page, section, name, full = true) {
@@ -235,6 +272,7 @@ for (const f of FLOWS) {
   try {
     await page.goto(BASE + f.route);
     await settle(page);
+    if (f.nav) { await page.getByRole("link", { name: f.nav, exact: true }).first().click(); await settle(page); }
     await f.act(page);
     await settle(page);
     await shootNoReload(page, f.section, f.name);

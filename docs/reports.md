@@ -1,21 +1,24 @@
 # Reports & Exports
 
-Every result in the platform can be exported — as a readable report for management and auditors, as data for your own tools, or as a Cryptographic Bill of Materials (CBOM). The CBOM history also lets you compare results over time and prove that weak algorithms were removed.
+Every result in the platform can be exported — as a readable report for management and auditors, as data for your own tools, or as a Cryptographic Bill of Materials (CBOM). Compliance reports and the assessment package bundle results for regulators and clients, and the CBOM history lets you compare results over time and prove that weak algorithms were removed.
 
 ## Accessing Reports & Exports
 
-Reports are exported from the module where the result lives — the **Scanner** scan report, the **DevOps Analysis** repository report, a **PCAP Insights** capture or an **OT Artifacts** analysis.
+Reports are exported from the module where the result lives — the **Scanner** scan report, the **DevOps Analysis** repository report, a **PCAP Insights** capture, an **Artifacts** analysis or a **Hosts** collection. Organization-wide reports and the assessment package are on the [Compliance](compliance.md) page.
 
-- **Required permission:** the `view` permission of that module, for example `scan.view` or `pcap.view`.
+- **Required permission:** the `view` permission of that module, for example `scan.view` or `pcap.view`. Compliance reports require `compliance.view`; the assessment package requires `compliance.view` and `findings.view`.
 
 ## Available formats
 
 | Format | Content | Best for | Available from |
 |---|---|---|---|
-| **PDF** | Formatted report with scores, grades, findings and recommendations. | Management, auditors, regulators. | Scan report, repository report |
+| **PDF** | Formatted report with scores, grades, findings, recommendations and, for network scans, a compliance section. | Management, auditors, regulators. | Scan report, repository report |
 | **CSV** | One row per finding. | Spreadsheets, filtering and pivot tables. | Scan report, repository report |
 | **JSON** | Complete structured result. | Automation, SIEM / GRC import. | Scan report, repository report |
-| **CBOM** (JSON / XML) | CycloneDX inventory of algorithms, certificates, keys and protocols. | Crypto inventory tools, PQC migration programmes. | Scan report, PCAP capture, OT artifact |
+| **CBOM** (JSON / XML) | CycloneDX 1.7 inventory of algorithms, certificates, keys and protocols. | Crypto inventory tools, PQC migration programs. | Scan report, repository report, PCAP capture, artifact, host collection |
+| **Compliance PDF** | Which compliance packs and profiles one scan passes or fails, and why. | Evidence for a single system. | **Compliance** section of each scan report |
+| **Compliance reports** (PDF) | Crypto inventory, quantum risk and action plan, and clause-by-clause results per pack. | Regulators, compliance teams. | [Compliance](compliance.md) page |
+| **Assessment package** (ZIP) | Compliance reports, remediation plan, open findings and CBOMs, with a SHA-256 manifest. | Handover to a client or auditor. | [Compliance](compliance.md) page |
 
 ## Export a scan or repository report
 
@@ -27,10 +30,32 @@ Reports are exported from the module where the result lives — the **Scanner** 
 3. Choose **CSV**, **JSON** or **PDF**. The file downloads to your browser's download folder.
 4. To export a CBOM, select **CBOM**, then choose **JSON** or **XML** in the **Select CBOM Format** dialog.
 
-## Export a CBOM for a PCAP or artifact
+The network scan report PDF includes the scan's compliance results. To export only those, select **Compliance PDF** in the report's **Compliance** section — see [Compliance in each scan report](compliance.md#compliance-in-each-scan-report).
+
+## Export a CBOM for a PCAP, artifact or host
 
 - **PCAP Insights** — on the uploaded file, use the CBOM export and choose **JSON** or **XML**.
-- **OT Artifacts** — open the artifact and select **CBOM JSON** or **CBOM XML**.
+- **Artifacts** — open the artifact and select **CBOM JSON** or **CBOM XML**.
+- **Hosts** — open a completed collection and select **CBOM JSON** or **CBOM XML**.
+
+!!! note "CycloneDX 1.7"
+    New CBOMs follow CycloneDX 1.7. Snapshots saved before the upgrade keep their original CycloneDX 1.6 content when downloaded as JSON; XML downloads are produced in 1.7. Check that your inventory tool accepts CycloneDX 1.7.
+
+## Compliance reports and the assessment package
+
+On the [Compliance](compliance.md) page you can download:
+
+- **Crypto inventory** and **Quantum risk and action plan** — for the latest scan of every asset.
+- **Report (PDF)** — clause-by-clause results for one compliance pack, with the changes required.
+- **Assessment package** — one ZIP with the reports above, the remediation plan (PDF and CSV) and, optionally, open findings (CSV) and the latest CBOM of every scanned subject. Its `manifest.json` lists the SHA-256 checksum of every file, so the recipient can verify that nothing was changed.
+
+![Assessment package dialog](assets/img/user-guide/reports--assessment-package.png)
+
+These reports, the scan **Compliance PDF** and remediation plan PDFs carry your organization's name, accent color, logo and footer. Set them in [Settings → Branding](settings/branding.md).
+
+### Downloads
+
+These reports are generated when you request them, so they always reflect current data. While a file is prepared the button shows **Preparing...** (**Building...** for the assessment package). File names carry the date, for example `crypto-inventory-20261127.pdf` or `assessment-package-20261127.zip`. If a download fails, a message explains why — for example *You don't have permission to perform this action.* or *The scan has not completed yet*.
 
 ## CBOM history
 
@@ -65,8 +90,9 @@ The result lists the algorithms **Added** and **Removed** between the two snapsh
 ## Good practice
 
 !!! warning "Handle exports as sensitive"
-    Reports describe weaknesses in your infrastructure. Store and share them according to your organisation's data-classification policy.
+    Reports describe weaknesses in your infrastructure. Store and share them according to your organization's data-classification policy, and send the assessment package encrypted, to named recipients only.
 
 - Export a **PDF** before and after a remediation project to show progress.
 - Keep **CBOM** snapshots as audit evidence for regulators.
 - Use **CSV** to assign findings to system owners.
+- Set up [Branding](settings/branding.md) before you produce reports for a client.
