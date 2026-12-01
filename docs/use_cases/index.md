@@ -25,14 +25,57 @@ Every use case fits into one or more stages of the same journey:
 
 ## Use cases by industry
 
-| Industry | Use cases |
-|---|---|
-| [**Every organization**](all_organizations.md) | Build your first cryptographic inventory and CBOM · Check internet-facing services for PQC readiness · Remove weak cryptography quickly · Fix, track and verify · Keep the inventory current and catch expiring certificates · Send changes to your SOC and ticketing tools |
-| [**Government & public sector**](government.md) | Protect long-lived sensitive data first · Prove compliance with national cryptographic requirements · Report migration progress to leadership · Discover cryptography inside servers without agents · Assess restricted networks without scanning |
-| [**Banking, payments & insurance**](banking.md) | Identify, classify and prioritize cryptographic assets for the regulator · Run the annual PCI DSS cipher and protocol review · Check the cryptography in third-party software · Give the board a migration plan and progress view |
-| [**Energy, utilities & manufacturing (OT)**](critical_infrastructure.md) | Discover OT cryptography passively from traffic · Audit device PKI, configurations and firmware offline · Assess industrial devices without disrupting production · Track OT findings to the right owners |
-| [**Software & technology vendors**](software_vendors.md) | Stop weak cryptography before it is merged · Check release binaries and code signatures · Deliver a CBOM to your customers |
-| [**Consultants & managed service providers**](consultants.md) | Deliver a branded PQC readiness assessment · Track the client's migration as a managed service |
+<div class="grid cards" markdown>
+
+-   :material-domain:{ .lg .middle } **Every organization**
+
+    ---
+
+    Build an inventory, check internet-facing services, fix weak cryptography and keep track of changes.
+
+    [6 use cases :octicons-arrow-right-24:](all_organizations.md)
+
+-   :material-bank-outline:{ .lg .middle } **Government & public sector**
+
+    ---
+
+    Protect long-lived data, check compliance, report progress and assess restricted networks.
+
+    [5 use cases :octicons-arrow-right-24:](government.md)
+
+-   :material-credit-card-outline:{ .lg .middle } **Banking, payments & insurance**
+
+    ---
+
+    Prepare for regulators, review PCI DSS ciphers, check vendor software and plan for the board.
+
+    [4 use cases :octicons-arrow-right-24:](banking.md)
+
+-   :material-factory:{ .lg .middle } **Energy, utilities & manufacturing (OT)**
+
+    ---
+
+    Find OT cryptography from captured traffic, check device files, run OT-safe scans and track fixes.
+
+    [4 use cases :octicons-arrow-right-24:](critical_infrastructure.md)
+
+-   :material-code-braces:{ .lg .middle } **Software & technology vendors**
+
+    ---
+
+    Find weak cryptography in pull requests, check releases and share CBOMs with customers.
+
+    [3 use cases :octicons-arrow-right-24:](software_vendors.md)
+
+-   :material-account-tie-outline:{ .lg .middle } **Consultants & managed service providers**
+
+    ---
+
+    Deliver branded readiness assessments and track each client's migration.
+
+    [2 use cases :octicons-arrow-right-24:](consultants.md)
+
+</div>
 
 ## How each use case is written
 

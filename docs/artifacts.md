@@ -24,8 +24,8 @@ From the sidebar, under **Scans**, select **Artifacts**.
 
 Executables inside a ZIP or TAR archive are recognised by their content and analysed too.
 
-!!! note "Private keys are never stored"
-    If an archive contains a private key, the platform records only its type, size and whether it is password-protected. The key material itself is discarded.
+!!! note "How private keys are handled"
+    If an archive contains a private key, the platform records only its type, size and whether it is password-protected. The key is read to find these details, but is not kept in the results.
 
 !!! note "Password-protected files"
     Password-protected PKCS#12 (`.p12`) files are not opened. They are listed under **Not analyzed** with the reason *PKCS#12 is password protected (not opened)*.
@@ -109,20 +109,23 @@ The algorithms and settings found in each configuration file, for example:
 
 ![Executables and libraries](assets/img/user-guide/artifacts--binary.png)
 
-When the upload contains executables, libraries, Java classes or Android DEX files, the **Executables and libraries** section appears (*Parsed statically in a sandbox; nothing was executed.*), listing the first files with format, type, architecture and size. It has three tabs:
+When the upload contains executables, libraries, Java classes or Android DEX files, the **Executables and libraries** section appears (*Parsed statically in a sandbox; nothing was executed.*), listing the first files with format, type, architecture and size. It has four tabs:
 
 | Tab | Shows |
 |---|---|
-| **Libraries** | **Library**, **Version**, **Detected by** (*linked …* or *version string*) and **Used by**. End-of-life releases are marked in red, for example *OpenSSL 1.1.1 reached end of life on 2023-09-11*. |
+| **Libraries** | **Library**, **Version**, **Detected by** (*linked …* or *version string*) and **Used by**. End-of-life releases are marked in red, for example *OpenSSL 1.1.1 reached end of life on 2023-09-11*. If the exact OpenSSL version is not found, a series such as *1.0.x* may be shown. The tab can also show C/C++ runtimes, libraries loaded only when needed, and files that pass calls to another library. |
 | **Algorithms** | **Algorithm**, **Binary**, **Confidence** and **Evidence**. Weak algorithms are tagged **weak** and listed first; post-quantum ones are tagged **PQC**. |
+| **Curves** | Named elliptic curves with their size, OID, file and evidence. Curves below 224 bits are marked **weak**. A listed curve may be supported but not used. |
 | **Signing** | Code signatures — see [Code signing](#code-signing). |
 
 Recognised libraries include OpenSSL, LibreSSL, BoringSSL, mbed TLS, wolfSSL, GnuTLS, liboqs, Bouncy Castle, Java JCA and Windows CNG / CryptoAPI.
 
+**PKCS#11 modules** connect software to devices such as smart cards, tokens and HSMs. If one is found, its interface and any mechanisms named in the file appear above the tabs. If it passes calls to another library, upload that library too. If no mechanisms are named, check the device, because they may be available only when it is running.
+
 **Confidence** tells you how strong the evidence is:
 
 - **high** — the binary imports a crypto function for the algorithm (for example *imports EVP_md5*). Imports are read from Windows (PE) and Linux (ELF) files.
-- **medium** — the algorithm name or a well-known constant (for example the *AES S-box*) appears in the file. It may be unused code.
+- **medium** — the algorithm name, a PKCS#11 mechanism name or a well-known constant (for example the *AES S-box*) appears in the file. It may be unused code.
 
 | Tag | Algorithms |
 |---|---|
@@ -194,8 +197,8 @@ Binary and signing findings use these severities:
 |---|---|
 | **CRITICAL** | The file was modified after signing, the signature does not verify, the chain is forged, or an APK's v2/v3 signature was stripped. |
 | **HIGH** | Weak algorithm imported; end-of-life library; corrupt signature, unsigned data added, invalid timestamp or expired signer without timestamp; MD5/SHA-1 digests; signer key below RSA-2048 or DSA. |
-| **MEDIUM** | Weak algorithm in strings or constants only; unsigned file or package; APK with v1 signing only; untrusted root; ad-hoc signature; certificate not issued for code signing. |
-| **LOW** | Only classical public-key cryptography, or a classical signing key that a quantum computer could forge. |
+| **MEDIUM** | Weak algorithm in strings or constants only; weak curve, unless the LOW rule below applies; end-of-life C/C++ runtime; unsigned file or package; APK with v1 signing only; untrusted root; ad-hoc signature; certificate not issued for code signing. |
+| **LOW** | Weak curve in a file that lists six or more curves; only classical public-key cryptography, or a classical signing key that a quantum computer could forge. |
 
 ### Not analyzed
 
@@ -203,7 +206,7 @@ Files that could not be opened or were skipped, with the reason — for example 
 
 ### Compliance
 
-The **Compliance** section shows the result against your compliance packs. See [Compliance → Compliance in each scan report](compliance.md#compliance-in-each-scan-report).
+The **Compliance** section checks the file against your compliance packs and profiles. Pack clauses about live TLS, SSH or IPsec settings show **Not applicable**. See [Compliance → Compliance in each scan report](compliance.md#compliance-in-each-scan-report).
 
 ### CBOM history
 

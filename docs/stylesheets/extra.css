@@ -1,7 +1,7 @@
 /* ==========================================================================
    QuantumShield User Guide — brand theme
    Same layout conventions as the DictaLabs CLM Admin Guide; accent taken
-   from the PQC Manager product UI (cyan #06B6D4 / ink #0F172A).
+   from the QuantumShield product UI (cyan #06B6D4 / ink #0F172A).
    ========================================================================== */
 
 :root {
@@ -140,6 +140,15 @@
   opacity: 0.75;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+/* Phones: keep the name and subtitle clear of the header buttons. */
+@media screen and (max-width: 44.984375em) {
+  .md-header__topic:first-child .md-ellipsis { font-size: 0.72rem; }
+  .md-header__topic:first-child .md-ellipsis::after { font-size: 0.5rem; }
+}
+@media screen and (max-width: 24.25em) {
+  .md-header__topic:first-child .md-ellipsis { font-size: 0.65rem; white-space: normal; }
+  .md-header__topic:first-child .md-ellipsis::after { content: none; }
 }
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
@@ -294,3 +303,19 @@
   background-color: var(--md-default-bg-color) !important;
 }
 .md-search__scrollwrap { max-height: 55vh; width: 100% !important; }
+
+/* ==========================================================================
+   Cards (home page and use cases)
+   ========================================================================== */
+.md-typeset .grid.cards > ul > li {
+  border-radius: var(--qs-radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ul > li:focus-within {
+  border-color: var(--qs-brand);
+}
+.md-typeset .grid.cards > ul > li > p:first-child .twemoji { color: var(--qs-brand-dark); }
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li > p:first-child .twemoji {
+  color: var(--md-accent-fg-color);
+}

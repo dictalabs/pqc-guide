@@ -56,14 +56,15 @@ The **Permissions** card lists every permission assigned to your role, such as `
 | `devops.add_repo` | Connect and remove repositories. |
 | `pcap.upload` | Upload PCAP files. |
 | `artefact.upload` | Upload artifacts (executables, packages, certificates, configs, firmware). |
-| `hosts.collect` | Run read-only discovery on servers in Hosts. |
+| `cbom.view` / `cbom.import` | View imported CBOMs / import and delete them. |
+| `hosts.collect` | Run read-only host collections. |
 | `monitoring.manage` | Create and run scan schedules. |
 | `assets.manage` | Edit asset context and import it from CSV. |
 | `findings.update` | Change the status of findings (for example accepted risk). |
 | `remediation.manage` | Create remediation plans and update tasks. |
 | `users.view` / `roles.view` | See Access Management. |
-| `compliance.view` | See the Compliance page and compliance results in scan reports. |
-| `integrations.view` | See Integrations. |
+| `compliance.view` | See the Compliance page and compliance results in reports. |
+| `integrations.view` | See Integrations and Notifications. |
 | `scoring.view` / `compliance.view` / `api_keys.view` / `branding.update` | See the matching Settings tabs. |
 
 If you can't see a page or button described in this guide, compare this list with the [Permissions reference](access_management/roles.md#permissions-reference) and ask your administrator for the missing permission.

@@ -1,4 +1,6 @@
-# QuantumShield PQC Manager — Documentation
+# QuantumShield — Documentation
+
+**Post-Quantum Cryptography Readiness**
 
 User Guide (single guide covering every module), built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and published to GitHub Pages.
 

@@ -21,7 +21,7 @@ The regulator asks for a documented inventory of cryptographic assets, classifie
 **What you get**
 
 - A complete inventory of network services, servers and their cryptography, with business context on every asset.
-- A classification by criticality, exposure and data lifetime, and a risk score and harvest-now-decrypt-later verdict per asset.
+- A classification by criticality, exposure and data lifetime, and an asset risk score and harvest-now-decrypt-later verdict per asset.
 - CBOMs, a **Crypto inventory** report and a **Quantum risk and action plan** report as evidence for the regulator.
 
 ### Step by step
@@ -36,11 +36,11 @@ The regulator asks for a documented inventory of cryptographic assets, classifie
     ![Import asset context](../assets/img/user-guide/assets--import.png)
 
 3. **Set the assumptions.** Select **HNDL assumptions** and set the quantum threat year and years to migrate agreed by your risk committee.
-4. **Prioritize.** The asset list is now sorted by risk score. Use **HNDL at risk only** to list the systems whose data outlives the threat year — typically customer records, account data and long-term archives.
+4. **Prioritize.** The asset list is now sorted by asset risk score. Use **HNDL at risk only** to list the systems whose data outlives the threat year — typically customer records, account data and long-term archives.
 5. **Map third-party dependencies.** Upload vendor software and appliance certificate stores to [Artifacts](../artifacts.md) — see [use case 3](#3-check-the-cryptography-in-third-party-software).
 6. **Produce the evidence.** On the [Compliance](../compliance.md) page, select **Assessment package**. It contains the crypto inventory, the quantum risk and action plan, the remediation plan, the open findings and the CBOMs.
 
-**Check your result:** every system in scope has an owner, a classification, a risk score and a documented reason for its priority — the basis of the regulator's inventory and risk assessment.
+**Check your result:** every system in scope has an owner, a classification, an asset risk score and a documented reason for its priority — the basis of the regulator's inventory and risk assessment.
 
 ## 2. Run the annual PCI DSS cipher and protocol review
 
@@ -60,7 +60,7 @@ PCI DSS v4.0.1 requires a documented review of every cipher suite and protocol i
 
 - For every service in the cardholder data environment: every protocol version and cipher suite offered, with its rating.
 - CSV and PDF exports that document the review, plus CBOMs for the key and certificate inventory.
-- A compliance profile that turns your cipher policy into a pass/fail check for every future scan.
+- A compliance profile that checks for at least one approved item and a minimum PQC Readiness Score. You still need to review the full cipher list.
 
 ### Step by step
 
@@ -68,7 +68,7 @@ PCI DSS v4.0.1 requires a documented review of every cipher suite and protocol i
     - **Permissions:** `scan.scan`, `scan.view`, `hosts.collect`, `compliance.create`, `monitoring.manage`.
     - The list of systems in your cardholder data environment (CDE) and your approved cipher policy.
 
-1. **Define your policy.** In [Compliance Profiles](../settings/compliance_profiles.md#create-a-compliance-profile), create a profile such as *PCI cipher policy* with the approved protocols and algorithms — for example TLS 1.3 and AES-256-GCM — and a minimum PQC score.
+1. **Define your policy.** In [Compliance Profiles](../settings/compliance_profiles.md#create-a-compliance-profile), create a profile such as *PCI cipher policy* with the approved protocols and algorithms — for example TLS 1.3 and AES-256-GCM — and a minimum PQC Readiness Score. If you list several required items, the profile needs to find only **one** of them. It does not check that all of them are used or that weak ones are missing, so review the full cipher list as well.
 2. **Scan the CDE.** In [Scanner](../scanner/standard_scan.md), run a **Standard** scan of every CDE address range. Add the CDE servers to [Hosts](../hosts.md) and collect, to include SCHANNEL settings, crypto libraries, keystores and certificates.
 3. **Review each system.** Open each scan report. **SSL TLS Protocols** shows the versions offered; **Cipher Details** lists every suite labeled **RECOMMENDED**, **WEAK** or **UNSPECIFIED**; the **Compliance** section shows whether the scan meets your *PCI cipher policy*.
 
@@ -114,7 +114,7 @@ Banks run hundreds of vendor products: core banking, card management, HSM client
     ![Executables and libraries](../assets/img/user-guide/artifacts--binary.png)
 
 4. Open the **Signing** tab to check that the package is signed by the expected vendor and has not been changed.
-5. Download the **CBOM JSON** and attach it to the vendor record in your third-party risk system.
+5. Download the **CBOM JSON** and attach it to the vendor record in your third-party risk system. If the vendor gives you its own CycloneDX CBOM, add it in [CBOM Import](../cbom_import.md) (needs `cbom.view` and `cbom.import`). Use the same **System** name for each complete update from that product.
 6. Raise the findings with the vendor and ask for their PQC roadmap.
 
 **Check your result:** each vendor product has a recorded cryptographic profile, and products with end-of-life libraries or weak algorithms are visible in [Findings](../findings.md).
@@ -138,7 +138,7 @@ The board must approve the quantum migration plan and oversee its progress. It n
 
 - A remediation plan in five waves, ordered by risk, as PDF and CSV.
 - The **Quantum risk and action plan** report.
-- A dashboard view of readiness, compliance and trend for each board meeting.
+- A Dashboard view of the PQC Readiness Score for network and OT scans, compliance progress and open findings for each board meeting.
 
 ### Step by step
 

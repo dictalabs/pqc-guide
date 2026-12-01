@@ -1,6 +1,6 @@
 # Monitoring
 
-Monitoring keeps your cryptographic inventory current. Schedule network, OT-safe and host scans to run on their own, see what changed between scans — new weaknesses, weaknesses that came back, weaknesses fixed — get warned before certificates expire, and follow the trend of open findings over time. Use it once your first scans are done and you want to know when something gets worse.
+Monitoring keeps your cryptographic inventory current. Schedule network scans, OT-safe scans and host collections, see what changed between results — new weaknesses, weaknesses that came back, weaknesses fixed — get warned before certificates expire, and follow the trend of open findings over time. Use it once your first scans are done and you want to know when something gets worse.
 
 ## Accessing Monitoring
 
@@ -18,7 +18,7 @@ The page has four tabs:
 | **Schedules** | Recurring scans and the result of their last run. |
 | **Changes** | Every change found between scans, newest first. |
 | **Trends** | Open findings per day by severity. |
-| **Alert rules** | Which changes send an alert to Slack or email. |
+| **Alert rules** | Which changes can send alerts. Choose the Slack and email channels in [Notifications](notifications.md). |
 
 ## Schedules
 
@@ -74,7 +74,7 @@ When no schedules exist you see *No schedules yet*.
 
 ## Changes
 
-The **Changes** tab lists what changed between scans of the same targets. Filter by **Change**, **Severity** and **Period** (**7 days**, **30 days**, **90 days** or **1 year**).
+The **Changes** tab lists what changed between results for the same targets. Filter by **Change**, **Severity** and **Period** (**7 days**, **30 days**, **90 days** or **1 year**).
 
 ![Changes tab](assets/img/user-guide/monitoring--changes.png)
 
@@ -87,7 +87,7 @@ The **Changes** tab lists what changed between scans of the same targets. Filter
 | **Certificate expiring** | A certificate is close to its expiry date (see below). |
 | **Scheduled run failed** | A schedule's run failed or did not finish. |
 
-Each entry shows its severity, the asset (select it to open [Findings](findings.md) for that asset), the time, and *alert sent* if an alert went out. Changes are tracked for re-scannable targets — network, OT-safe, host and repository scans — whether the scan was scheduled or started by hand. Uploaded PCAP files, artifacts and pull-request scans are not tracked. Changes older than one year are deleted.
+Each entry shows its severity, the asset (select it to open [Findings](findings.md) for that asset), the time, and *alert sent* if an alert went out. Changes are tracked for re-scannable targets — network, OT-safe and repository scans, and host collections — whether they were scheduled or started by hand. Uploaded PCAP files, artifacts and pull-request scans are not tracked. Changes older than one year are deleted.
 
 ### Certificate expiry
 
@@ -101,7 +101,7 @@ The [Dashboard](dashboard.md) shows the same chart for the last 30 days, with th
 
 ## Alert rules
 
-Alerts go to the Slack and email integrations that include **Monitoring alerts** on the [Integrations](integrations.md) page — one message per scan or check. Every change is listed under **Changes** either way.
+In [Notifications](notifications.md), choose which Slack and email channels receive each type of change. Each channel gets one message per scan or check, with the changes selected for it. The **Alert rules** tab may still mention **Monitoring alerts** in Integrations, but channels are now chosen in **Notifications**. Every change is listed under **Changes** either way.
 
 ![Alert rules tab](assets/img/user-guide/monitoring--alert-rules.png)
 
@@ -113,7 +113,7 @@ Alerts go to the Slack and email integrations that include **Monitoring alerts**
 | **Certificates expiring within** *n* **days (and again 7 days before)** — 1 to 365 days | On, 30 days |
 | **Scheduled runs that fail** | On |
 
-Change the rules and select **Save rules**. The rules apply to the whole platform. SIEM, Splunk, ServiceNow and webhook integrations also receive monitoring changes, using their own filters.
+Change the rules and select **Save rules**. The rules apply to the whole platform. Notifications uses the same on/off, severity and day settings, so a change on either page applies to both. SIEM, Splunk, ServiceNow and webhook integrations also receive monitoring changes, using their own filters.
 
 ## Good practice
 

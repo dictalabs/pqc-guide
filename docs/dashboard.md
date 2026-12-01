@@ -1,12 +1,12 @@
 # Dashboard
 
-The Dashboard summarises your organisation's post-quantum readiness across every scan, repository, traffic capture and artifact. It is the best place to answer three questions: *How ready are we?*, *Are we compliant?* and *What should we fix first?*
+The Dashboard brings together scan scores, compliance progress, OT information, weak algorithms and recommended next steps. Its **PQC Readiness Score** uses only network and OT scans and is not a measure of your organization's overall [PQC readiness](getting_started.md#pqc-readiness-and-asset-risk). To decide which asset to fix first, use the asset risk score in [Assets](assets.md).
 
 ## Accessing Dashboard
 
 From the sidebar, select **Dashboard**. It is also the page that opens after you sign in.
 
-- The Dashboard shows data only after at least one scan, PCAP upload or artifact analysis has completed. If it is empty, start with [Getting Started → Your first scan](getting_started.md#your-first-scan).
+- If there are no completed network or OT scans in the selected period, you see *No completed scans*, and the scan figures, including the score, stay at zero. This zero is **not** a rating. Other panels, such as **Monitoring**, can still show data. To run a scan, start with [Getting Started → Your first scan](getting_started.md#your-first-scan).
 
 ![Dashboard](assets/img/user-guide/dashboard-full.png)
 
@@ -15,7 +15,7 @@ The page is made of the following panels, from top to bottom:
 | Panel | Answers the question |
 |---|---|
 | **Dashboard Insights** (time range) | Which period am I looking at? |
-| **PQC Readiness Score** | How ready is the organisation overall? |
+| **PQC Readiness Score** | What is the average score of our network and OT scans? |
 | **Compliance progress** | Are we meeting our regulatory targets? |
 | **Industrial (OT) Devices** | How exposed are our industrial systems? |
 | **Crypto Protocol Usage Heatmap** | Which protocol versions are used, and where? |
@@ -26,7 +26,7 @@ The page is made of the following panels, from top to bottom:
 
 ## Choose the time range
 
-Use the time range selector in the top-right corner (default **Last 7 days**) to change the period covered by trend-based widgets — the readiness score, heatmap, weak algorithms and recent scans.
+Use the time range selector in the top-right corner (default **Last 7 days**) to change the period covered by trend-based widgets — the PQC Readiness Score, heatmap, weak algorithms and recent scans.
 
 !!! note "Compliance is not time-filtered"
     Compliance progress always reflects the latest compliance evaluation. Changing the time range does not change it. A banner on the page — *Compliance data is independent of the time filter* — reminds you of this.
@@ -35,49 +35,49 @@ Use the time range selector in the top-right corner (default **Last 7 days**) to
 
 ## PQC Readiness Score
 
-The large gauge shows the organisation's average **PQC Readiness Score** out of 10 across all scored assets in the selected period. Select the **ⓘ** icon next to the title for a short explanation.
+The large gauge shows the average **PQC Readiness Score** out of 10 for all completed network and OT scans with a score in the selected period. Repeat scans count each time. See [How scores are calculated](scores.md#dashboard-score). Select the **ⓘ** icon next to the title for a short explanation.
 
 Below the gauge:
 
 | Metric | Meaning | Example |
 |---|---|---|
-| **Total assets** | Number of scanned assets included in the score. | `3` — three targets were scored in the period. |
-| **Weak protocols** | Share of assets using weak or deprecated protocols. | |
-| **Compliant assets** | Share of assets that meet the active compliance profiles. | |
-| **Quantum-Ready** | Share of assets scoring **8.0 or higher**. | |
-| **Transition-Ready** | Share of assets scoring **5.0 – 7.9**. | |
-| **Critical Risk** | Share of assets scoring **below 5.0**. | |
+| **Total assets** | Number of completed network and OT scans in the period, including repeat scans and scans without a score. | `3` — three scans were completed in the period. |
+| **Weak protocols** | Number of completed network and OT scans with an old main TLS version or reported weaknesses. | |
+| **Compliant assets** | A summary count. It does not show compliance pack or profile results. For those, use **Compliance progress**. | |
+| **Quantum-Ready** | Share of completed scans scoring **8.0 or higher**. | |
+| **Transition-Ready** | Share of completed scans scoring **5.0 to below 8.0**. | |
+| **Critical Risk** | Share of completed scans scoring **below 5.0**. This is a score band, not an asset risk score. | |
 
 **How to read it**
 
-- A score of **8 or more** means most of your estate already uses post-quantum or hybrid algorithms.
-- A score between **5 and 8** is typical for well-configured classical systems (TLS 1.3, ECDHE): secure today, but quantum-vulnerable.
-- A score **below 5** means weak or insecure algorithms are still in use (for example RSA key exchange, SHA-1, 3DES). Start there.
+- A score of **8 or more** means the items found have high ratings on average. It does not prove that post-quantum algorithms are in use.
+- A score **from 5 to below 8** means the average rating is in the middle range. Review the algorithms and findings to see what needs to change.
+- A score **below 5** means the average rating is low. Review these scans first, but check the findings for every score because an average can hide a serious weakness.
 
 Select **View Recommendations** to jump to the prioritised actions at the bottom of the page.
 
 ## Compliance progress
 
-Each [compliance profile](settings/compliance_profiles.md) and compliance rule pack (for example a UAE or KSA pack) is shown as a progress bar. The value reads **passed/evaluated · current% (target%)**, for example:
+Each [compliance pack and compliance profile](getting_started.md#compliance-packs-and-profiles) is shown as a progress bar. The value reads **passed/evaluated · current% (target%)**, for example:
 
 > **UAE Category 2 (General / Commercial Entities)** — `5/6 · 83.33% (target 75%)`
 
 - `5/6` — 5 of the 6 evaluated scans or assets pass.
 - **83.33%** — the current pass rate.
-- **target 75%** — the pass rate the profile requires.
+- **target 75%** — the pass rate set for the pack or profile.
 - **Green** bar — the current value meets or exceeds the target.
-- **Red** bar — the organisation is below the target.
+- **Red** bar — the current value is below the target.
 
 Under each bar a short line says exactly what was counted. There are two kinds:
 
 | Kind | What is counted | Passes when |
 |---|---|---|
-| **Compliance profile** (created in Settings) | Every completed scan — network, repository, pull request and PCAP. | The scan contains at least one of the profile's required items **and**, if a minimum PQC score is set, reaches that score. |
-| **Compliance rule pack** (for example UAE, KSA) | Each target once, using its latest network or OT scan. Targets without TLS, SSH or IPsec data are not counted. | The asset meets **every** clause of the pack. |
+| **Compliance profile** (created in Settings) | Every completed network, repository and pull request scan, and every completed PCAP analysis. | The result contains at least one of the profile's required items **and**, if a minimum PQC Readiness Score is set, reaches that score. |
+| **Compliance pack** (for example, UAE or KSA) | Each target once, using its latest network or OT scan. Targets without TLS, SSH or IPsec data are not counted. | The asset meets **every** clause of the pack. |
 
-Rule packs also show a **Clause details** link that opens the [Compliance](compliance.md) page, where you can see which clause failed for which asset. To see why a single scan passes or fails, open the scan report — see [Compliance in the scan report](scanner/scan_history.md#compliance).
+Compliance packs also show a **Clause details** link that opens the [Compliance](compliance.md) page, where you can see which clause failed for which asset. To see why a single scan passes or fails, open the scan report — see [Compliance in the scan report](scanner/scan_history.md#compliance).
 
-If a bar says *Not computed yet; it updates after the next completed scan*, no evaluation has run since the profile was created.
+If a bar says *Not computed yet; it updates after the next completed scan*, no evaluation has run since the pack or profile was added.
 
 ## Industrial (OT) Devices
 
@@ -107,7 +107,7 @@ Use the heatmap to spot outdated protocol versions in a particular part of your 
 
 Lists the weak or quantum-vulnerable algorithms found most often, with the protocol they were found in and how many times — for example *ECDH (all curves) classified as insecure* or *Diffie-Hellman classified as insecure*. Each entry names the scoring profile rule that flagged it.
 
-Fixing the top entries usually raises the organisation score the most.
+Fixing these can improve the PQC Readiness Scores of later scans. To decide which asset to fix first, use [Assets](assets.md).
 
 ## Recent Scan Results
 

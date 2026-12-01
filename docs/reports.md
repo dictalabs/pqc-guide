@@ -16,6 +16,7 @@ Reports are exported from the module where the result lives — the **Scanner** 
 | **CSV** | One row per finding. | Spreadsheets, filtering and pivot tables. | Scan report, repository report |
 | **JSON** | Complete structured result. | Automation, SIEM / GRC import. | Scan report, repository report |
 | **CBOM** (JSON / XML) | CycloneDX 1.7 inventory of algorithms, certificates, keys and protocols. | Crypto inventory tools, PQC migration programs. | Scan report, repository report, PCAP capture, artifact, host collection |
+| **Combined inventory** (JSON / XML) | The latest CBOM of each scanned or imported system, for the sources you can view. | One inventory for tools and migration planning. | [CBOM Import](cbom_import.md#download-the-combined-inventory) |
 | **Compliance PDF** | Which compliance packs and profiles one scan passes or fails, and why. | Evidence for a single system. | **Compliance** section of each scan report |
 | **Compliance reports** (PDF) | Crypto inventory, quantum risk and action plan, and clause-by-clause results per pack. | Regulators, compliance teams. | [Compliance](compliance.md) page |
 | **Assessment package** (ZIP) | Compliance reports, remediation plan, open findings and CBOMs, with a SHA-256 manifest. | Handover to a client or auditor. | [Compliance](compliance.md) page |
@@ -61,7 +62,7 @@ These reports are generated when you request them, so they always reflect curren
 
 ![CBOM history](assets/img/user-guide/scanner--result-cbom.png)
 
-Every scan of the same target (and every analysis of the same capture or artifact) is saved as a CBOM snapshot, so you can see how its cryptography changes over time. The CBOM dialog shows the history in a table:
+Each completed scan or host collection of the same target, and each completed analysis of the same capture or artifact, is saved as a CBOM snapshot, so you can see how its cryptography changes over time. The CBOM dialog shows the history in a table:
 
 | Column | Meaning |
 |---|---|

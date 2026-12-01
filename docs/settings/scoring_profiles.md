@@ -23,7 +23,7 @@ A profile contains one **rule** for each item in the [algorithm catalogue](algor
 | **Severity** | The rating: **Recommended**, **Strong**, **Weak** or **Insecure**. |
 | **Score** (weight) | A value from 0 to 10 used in the score calculation. |
 
-When a scan finds an item, the platform looks up its rule and uses the score; the PQC Readiness Score of the asset combines the scores of everything found. Items rated **Weak** or **Insecure** also produce findings — **HIGH** and **CRITICAL** severity respectively.
+When a scan finds an item, the platform looks up its rule and uses the score; the PQC Readiness Score is based on the average of the matching rules. See [How scores are calculated](../scores.md). Items rated **Weak** or **Insecure** also produce findings — **HIGH** and **CRITICAL** severity respectively.
 
 ## The default profile
 

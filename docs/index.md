@@ -1,21 +1,78 @@
 # QuantumShield User Guide
 
+**Post-Quantum Cryptography Readiness**
+
+Find, assess and improve the cryptography your organisation uses, and prepare for post-quantum cryptography.
+
+<div class="grid cards" markdown>
+
+-   :material-rocket-launch:{ .lg .middle } **Start here**
+
+    ---
+
+    Learn the basics and run your first scan.
+
+    [Getting Started :octicons-arrow-right-24:](getting_started.md)
+
+-   :material-briefcase-outline:{ .lg .middle } **Use cases**
+
+    ---
+
+    Find step-by-step guides for your industry.
+
+    [Browse use cases :octicons-arrow-right-24:](use_cases/index.md)
+
+-   :material-radar:{ .lg .middle } **Run a scan**
+
+    ---
+
+    Check the cryptography on your websites, servers and networks.
+
+    [Standard Scan :octicons-arrow-right-24:](scanner/standard_scan.md)
+
+-   :material-chart-box-outline:{ .lg .middle } **Review your results**
+
+    ---
+
+    See what was found and what to fix first.
+
+    [Findings :octicons-arrow-right-24:](findings.md)
+
+-   :material-calculator-variant-outline:{ .lg .middle } **Understand the scores**
+
+    ---
+
+    See how PQC Readiness Scores, asset risk scores and HNDL results are calculated.
+
+    [How scores are calculated :octicons-arrow-right-24:](scores.md)
+
+-   :material-shield-lock-outline:{ .lg .middle } **Security and data**
+
+    ---
+
+    See what the platform accesses, keeps and protects.
+
+    [Security & data handling :octicons-arrow-right-24:](security.md)
+
+</div>
+
 ## Overview
 
-**QuantumShield PQC Manager** (the PQC Scanner) builds an inventory of the cryptography your organisation relies on, scores how ready it is for the post-quantum era, and checks it against your compliance targets.
+**QuantumShield** helps your organisation find the cryptography it uses, rate what it finds, check compliance and plan its move to post-quantum cryptography.
 
 A large enough quantum computer will break the public-key cryptography that protects almost all digital communication today. Preparing takes years — so it starts with knowing where that cryptography is. QuantumShield addresses this by offering:
 
 - **Network scanning** — assess TLS, StartTLS, SSH and IPsec on domains, IPs and subnets, or probe industrial devices safely with OT-safe mode.
-- **Source code analysis** — connect GitHub or GitLab repositories and find weak crypto, hard-coded keys and insecure libraries.
+- **Source code scanning** — connect GitHub or GitLab repositories and find weak crypto, hard-coded keys and insecure libraries.
 - **Traffic analysis** — upload PCAP files for zero-touch analysis of TLS, SSH, OPC UA, Modbus and MQTT sessions.
-- **Artifact audit** — analyse executables, packages, certificate stores, OPC UA PKI folders, device configs and firmware offline.
-- **Host discovery** — read the certificate stores, keystores, SSH keys and crypto libraries inside servers over read-only SSH or WinRM, without installing anything.
+- **Artifact analysis** — analyse executables, packages, certificate stores, OPC UA PKI folders, device configs and firmware offline.
+- **Host collection** — read the certificate stores, keystores, SSH keys and crypto libraries inside servers over read-only SSH or WinRM, without installing anything.
+- **CBOM import** — add CBOMs from other tools and suppliers, and download one combined inventory.
 - **Continuous monitoring** — schedule rescans, see what changed between runs and get alerted before certificates expire.
 - **Risk and remediation** — rank assets by risk and harvest-now-decrypt-later exposure, triage every finding in one place and turn findings into an ordered remediation plan.
-- **Scoring & compliance** — every finding is rated against a configurable scoring profile and checked clause by clause against UAE and KSA cryptographic requirements, with a ready-made assessment package for auditors.
+- **Scoring & compliance** — rate cryptography with a scoring profile, check requirements with compliance packs and profiles, and prepare an assessment package for auditors.
 
-The platform collects cryptographic evidence from independent sources and combines it into one readiness picture on the **Dashboard**:
+The platform collects cryptographic evidence from independent sources to help you understand your PQC readiness. **Findings** shows the weaknesses found. The **PQC Readiness Score** on the **Dashboard** uses only network and OT scans:
 
 | Source | Module | What it inspects | Touches live systems? |
 |---|---|---|---|
@@ -24,6 +81,7 @@ The platform collects cryptographic evidence from independent sources and combin
 | Source code | **DevOps Analysis** | Weak crypto functions, insecure libraries, hard-coded keys | No — reads repository |
 | Network traffic | **PCAP Insights** | Protocols and algorithms observed in captured traffic | No — offline file |
 | Files and software | **Artifacts** | Executables, libraries, packages, certificate stores, configs, firmware images | No — offline file |
+| Other tools and suppliers | **CBOM Import** | CycloneDX CBOMs | No — uploaded file |
 | Servers | **Hosts** | Certificate stores, keystores, SSH keys, crypto libraries and TLS/SSH configuration inside the server | Yes — read-only sign-in over SSH or WinRM |
 
 ## Accessing QuantumShield
@@ -64,19 +122,21 @@ It is grouped into sections:
 
 | Section | Item | Purpose |
 |---|---|---|
-| — | **Dashboard** | Overall PQC readiness, compliance progress, OT summary, recommendations and monitoring trend — see [Dashboard](dashboard.md). |
+| — | **Dashboard** | PQC Readiness Score for network and OT scans, compliance progress, OT summary, recommendations and monitoring trend — see [Dashboard](dashboard.md). |
 | **Scans** | **Scanner** | Scan domains, IPs and subnets; OT-safe scanning; scan history — see [Scanner](scanner/standard_scan.md). |
 | | **DevOps Analysis** | Connect repositories and scan source code — see [DevOps Analysis](devops_analysis.md). |
 | | **PCAP Insights** | Upload and analyse network traffic captures — see [PCAP Insights](pcap_insights.md). |
 | | **Artifacts** | Offline analysis of executables, packages, certificates, configs and firmware — see [Artifacts](artifacts.md). |
 | | **Hosts** | Agentless discovery inside servers over read-only SSH or WinRM — see [Hosts](hosts.md). |
 | | **Monitoring** | Scheduled rescans, changes, trends and alert rules — see [Monitoring](monitoring.md). |
-| **Results** | **Assets** | Every scanned asset ranked by risk, with business context — see [Assets](assets.md). |
+| **Results** | **Assets** | Assets ranked by their asset risk score, with business context — see [Assets](assets.md). |
+| | **CBOM Import** | CBOMs from other tools and suppliers, and one combined inventory — see [CBOM Import](cbom_import.md). |
 | | **Findings** | All weaknesses from every source, with triage — see [Findings](findings.md). |
 | | **Remediation** | Remediation plans and tasks with step-by-step fix guidance — see [Remediation](remediation.md). |
 | | **Compliance** | UAE and KSA requirements checked clause by clause; assessment package — see [Compliance](compliance.md). |
 | **Administration** | **Access Management** | Users, roles and permissions — see [Users](access_management/users.md). |
-| | **Integrations** | Jira, Slack, Email, SIEM, Splunk, ServiceNow and webhooks — see [Integrations](integrations.md). |
+| | **Integrations** | Jira, Slack, Email, AI model, SIEM, Splunk, ServiceNow and webhooks — see [Integrations](integrations.md). |
+| | **Notifications** | Which events go to each Slack and email channel — see [Notifications](notifications.md). |
 | | **Settings** | Scoring, compliance profiles, algorithm standards, API keys and report branding — see [Settings](settings/scoring_profiles.md). |
 
 At the bottom of the sidebar:

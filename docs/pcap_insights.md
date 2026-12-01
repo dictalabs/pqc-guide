@@ -35,7 +35,7 @@ Each uploaded file shows:
 |---|---|
 | **File name** | For example `water-plant-20261118.pcap`. |
 | **Status** | `Processing`, `Completed` or `Failed`. |
-| **Score** | PQC readiness of the capture, out of **8**. |
+| **Score** | PQC Readiness Score for the capture, out of **8**. |
 | **Packets** | Number of packets analysed. |
 | **Uploaded** | Upload date and time (UTC). |
 | **Protocols** | Protocols detected, for example TLS, SSH, OPC UA, Modbus, MQTT, SMTP, FTP. |
@@ -49,7 +49,7 @@ Select a file to show its analysis below the list. From the file you can also ex
 | **Protocol Summary** | Share of traffic per protocol, for example *OPC UA 62.5 %*. | See which protocols dominate the capture. |
 | **Connection Timeline (UTC)** | Number of connections per protocol over time. | Spot bursts, reconnect storms or unexpected protocols at certain times. |
 | **Cryptographic Strength Heatmap** | Strength of the crypto used per protocol (rows) and host IP (columns). | Find the hosts responsible for weak sessions. |
-| **Quantum Resistance Scores** | A score per protocol and the overall **PQC Readiness** for the capture. | Compare protocols — for example TLS 6.77 vs. Modbus TCP 0.80. |
+| **Quantum Resistance Scores** | A score for each protocol and an overall score labeled **PQC Readiness**. These scores do not measure your organization's overall PQC readiness. | Compare protocols — for example TLS 6.77 vs. Modbus TCP 0.80. |
 
 ## Industrial (OT) Protocols
 

@@ -1,5 +1,5 @@
 site_name: QuantumShield User Guide
-site_description: User Guide for QuantumShield PQC Manager — post-quantum cryptography readiness platform by DictaLabs.
+site_description: QuantumShield User Guide. Post-Quantum Cryptography Readiness, by DictaLabs.
 site_author: DictaLabs
 site_url: https://dictalabs.github.io/pqc-guide/
 copyright: "&copy; 2026 Dictalabs. All rights reserved."
@@ -66,6 +66,9 @@ markdown_extensions:
       title: On this page
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.tasklist:
@@ -104,21 +107,25 @@ nav:
       - Monitoring: monitoring.md
   - Results:
       - Assets: assets.md
+      - CBOM Import: cbom_import.md
       - Findings: findings.md
       - Remediation: remediation.md
       - Compliance: compliance.md
       - Reports & Exports: reports.md
+      - How Scores Are Calculated: scores.md
   - Administration:
       - Access Management:
           - Users: access_management/users.md
           - Roles & Permissions: access_management/roles.md
       - Integrations: integrations.md
+      - Notifications: notifications.md
       - Settings:
           - Protocol & Scoring: settings/scoring_profiles.md
           - Compliance Profiles: settings/compliance_profiles.md
           - Algorithm: settings/algorithm.md
           - API Keys: settings/api_keys.md
           - Branding: settings/branding.md
+  - Security & Data Handling: security.md
   - User Profile: user_profile.md
   - FAQ: faq.md
   - Glossary: glossary.md

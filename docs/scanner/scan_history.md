@@ -22,7 +22,7 @@ From the sidebar, select **Scanner**, then select the **Scan History** tab. The 
 | **Score** | PQC Readiness Score (0–10). `N/A` when no cryptography was observed. |
 | **Issues** | Number of weaknesses found. |
 | **Status** | `Queued` → `Running` → `Completed`, or `Failed` if the target could not be scanned. |
-| **Compliance** | For completed scans, how many applicable compliance profiles the scan passes, for example `2/3 passed`. Hover over it to see which profiles passed and failed. **n/a** means no profile applies to this scan. Shown only if you have `compliance.view`. |
+| **Compliance** | For completed scans, how many applicable compliance packs and profiles the scan passes, for example `2/3 passed`. The platform may use **profiles** to mean both. Hover over the result to see which ones passed or failed. **n/a** means that none apply to this scan. Shown only if you have `compliance.view`. |
 | **Actions** | **View** opens the scan report. |
 
 ## Open a scan report
@@ -44,8 +44,8 @@ The top of the report shows:
 
 | Grade | Score | Meaning |
 |---|---|---|
-| **A+** | 9.0 – 10 | Excellent PQC readiness |
-| **A** | 8.0 – 8.9 | Strong PQC readiness |
+| **A+** | 9.0 – 10 | Very high score |
+| **A** | 8.0 – 8.9 | High score |
 | **B** | 7.0 – 7.9 | Good — some upgrades recommended |
 | **C** | 6.0 – 6.9 | Moderate — improvements needed |
 | **D** | 4.0 – 5.9 | Poor — urgent upgrades required |
@@ -58,7 +58,7 @@ The top of the report shows:
 
 ### Quantum Assessment
 
-The headline verdict for post-quantum readiness:
+Shows whether post-quantum cryptography was detected. It does not measure your organization's overall PQC readiness:
 
 | Field | Meaning |
 |---|---|
@@ -71,14 +71,14 @@ The headline verdict for post-quantum readiness:
 
 ### Compliance
 
-Directly below the Quantum Assessment, the **Compliance** section shows which compliance profiles and rule packs this scan passes or fails, and why. It is shown only if you have `compliance.view`.
+Directly below the Quantum Assessment, the **Compliance** section shows which compliance packs and profiles this scan passes or fails, and why. The totals may use **profiles** to mean both. It is shown only if you have `compliance.view`.
 
-- The verdict line at the top summarises the result, for example *Compliant: passes all 3 applicable profiles.* or *Not compliant: fails 1 of 3 applicable profiles.* It also notes how many profiles do not apply to this scan type.
-- Each profile is listed with a status: **Fail**, **Pass**, **No data** or **Not applicable**. Failed profiles are listed first and open automatically.
-- Expand a profile to see its checks in a table: **Clause**, **Requirement**, **Result** and **Why**. The **Why** column names the evidence, so you know exactly what to change.
+- The verdict line at the top summarises the result, for example *Compliant: passes all 3 applicable profiles.* or *Not compliant: fails 1 of 3 applicable profiles.* It also shows how many packs and profiles do not apply to this type of scan.
+- Each pack or profile is listed with a status: **Fail**, **Pass**, **No data** or **Not applicable**. Failed packs and profiles are listed first and open automatically.
+- Expand a pack or profile to see its checks in a table: **Clause**, **Requirement**, **Result** and **Why**. The **Why** column names the evidence, so you know exactly what to change.
 - **View findings** (needs `findings.view`) opens the [Findings](../findings.md) page filtered to this scan. **Compliance PDF** downloads the compliance result of this scan as a PDF.
 
-See [Compliance](../compliance.md) for how profiles and rule packs are evaluated.
+See [Compliance](../compliance.md) for how compliance packs and profiles are checked.
 
 ### ECH Details
 

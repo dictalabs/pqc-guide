@@ -1,6 +1,6 @@
 # Standard Scan
 
-A standard scan connects to websites, servers and VPN gateways to identify the protocols, cipher suites, key exchanges and certificates they use — and how quantum-ready they are. Use it for any IT system: public websites, internal web applications, APIs, mail servers, SSH servers and VPN gateways.
+A standard scan connects to websites, servers and VPN gateways to identify the protocols, cipher suites, key exchanges and certificates they use. The results include a PQC Readiness Score when there is something to score. Use it for any IT system: public websites, internal web applications, APIs, mail servers, SSH servers and VPN gateways.
 
 ## Accessing Standard Scan
 
@@ -33,7 +33,7 @@ The page has four areas:
 | **IPsec / VPN** | Probes IKE on UDP 500 and 4500. | Encryption, hash, DH groups and authentication used by the VPN. |
 | **ECH** | Checks Encrypted Client Hello support. | Whether the server hides which site a client visits. |
 | **JARM fingerprint** | Computes the server's TLS fingerprint. | Helps identify the server stack and spot identical configurations. |
-| **Quantum readiness scoring** | Rates every algorithm against the active [scoring profile](../settings/scoring_profiles.md). | The PQC Readiness Score and grade. |
+| **PQC Readiness Score** | Rates items that match a rule in the default [scoring profile](../settings/scoring_profiles.md). | How the cryptography rates, with a score and grade. |
 
 ## Start a scan
 

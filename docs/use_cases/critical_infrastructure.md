@@ -138,7 +138,7 @@ OT fixes are slow: they depend on maintenance windows, device vendors and safety
 
 - OT assets with their zone, owner and criticality.
 - OT and vendor-dependent changes in their own wave of the remediation plan, separate from quick IT fixes.
-- Verification by an OT-safe rescan, only after explicit confirmation.
+- Confirmation before verification starts an OT-safe scan. Findings from uploaded files or PCAP files need a new upload or manual review.
 
 ### Step by step
 
@@ -146,14 +146,14 @@ OT fixes are slow: they depend on maintenance windows, device vendors and safety
     **Permissions:** `assets.manage`, `remediation.manage`, `scan.scan`.
 
 1. In [Assets](../assets.md), open each OT asset and select **Edit context**. Set **OT zone** (for example *Level 1 cell A*), **Owner** and **Business criticality**. Use **Import CSV** for a whole site.
-2. In [Remediation](../remediation.md), create a plan with **Asset contains (optional)** set to the plant's address range or name, to keep the plan to one site.
+2. In [Remediation](../remediation.md), select the site's assets under **Assets (optional, all when empty)** before you create the plan. Check the selection, because leaving it empty includes **all** assets.
 3. Wave 5, **OT and vendor-dependent changes**, holds actions such as *require signed and encrypted OPC UA*, *protect plaintext industrial protocols* and *move firmware signing to quantum-safe signatures*. Assign them to the owners with due dates that match the maintenance windows.
 
     ![Remediation task](../assets/img/user-guide/remediation--task.png)
 
-4. After the change, select **Mark fixed and verify**. For OT findings, confirm *I confirm an OT-safe scan of this device may run now* and select **Mark fixed and verify** again — at the time agreed with the operator.
+4. After the change, use **Verify now** at the time agreed with the operator. For findings from an OT-safe scan, tick the confirmation when it appears, then select **Verify now** again. Do not use **Mark fixed** with the default batched setting unless the approved time also covers a delayed scan. If a finding came from an uploaded file, upload it again. Findings from PCAP files need manual review. See [Verify a fix](../remediation.md#verify-a-fix).
 
-**Check your result:** each site sees only its own plan, and each OT fix is closed only after a verified rescan.
+**Check your result:** the plan includes only the assets you selected. Each finding from an OT-safe scan is **Fixed** after a new scan no longer finds it. This plan does not control who can see other sites' plans.
 
 ## Next step
 

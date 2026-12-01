@@ -1,14 +1,20 @@
 # Compliance
 
-The Compliance page checks your estate against regulatory cryptography requirements clause by clause. Each requirement set is a **compliance pack**: the platform ships packs for the UAE Cryptographic Regulation and the Saudi NCA National Cryptographic Standards (NCS-2:2025), and you can import additional packs. Use this page to see which assets fail which clause and why, to download regulator-ready reports, and to build the complete assessment package for a client or auditor.
+The Compliance page checks your estate against regulatory cryptography requirements clause by clause. Each requirement set is a **compliance pack**: the platform ships packs for the UAE Cryptographic Regulation and the Saudi NCA National Cryptographic Standards (NCS-2:2025), and you can import more packs or create one from a regulation. Use this page to see which assets fail which clause and why, to download regulator-ready reports, and to build the complete assessment package for a client or auditor.
 
 ## Accessing Compliance
 
 From the sidebar, under **Results**, select **Compliance**.
 
-- **Required permission:** `compliance.view`. Importing a pack also requires `compliance.create`; the **Assessment package** requires `compliance.view` and `findings.view`.
+- **Required permission:** `compliance.view`. Importing a pack, or creating and publishing one from a document, also requires `compliance.create`. Deleting a draft requires `compliance.delete`; the **Assessment package** requires `compliance.view` and `findings.view`.
 
 ![Compliance](assets/img/user-guide/compliance.png)
+
+## Compliance packs and profiles
+
+A **compliance pack** checks a regulation or standard clause by clause. A **compliance profile** is your own simpler check, based on required items, a minimum PQC Readiness Score, or both. They are separate, and neither contains the other.
+
+The results on this page are for **packs**. For profile results, use the Dashboard or the report. Create profiles in [Settings](settings/compliance_profiles.md), where the list includes both packs and profiles. See the [full comparison](getting_started.md#compliance-packs-and-profiles).
 
 ## Built-in compliance packs
 
@@ -22,7 +28,9 @@ From the sidebar, under **Results**, select **Compliance**.
 Clauses cover TLS versions and cipher suites, key sizes, forbidden algorithms, certificates, SSH and post-quantum (hybrid) key exchange — for example *RSA keys at least 3072 bits* (UAE Category 1) or *Only TLS_AES_256_GCM_SHA384 for TLS 1.3* (KSA NCS Advanced).
 
 !!! note "What is evaluated"
-    Packs check network services — TLS, SSH and IPsec endpoints. They use the **latest completed network or OT scan of every target**. Repositories, PCAP captures and artifacts are evaluated against your own [compliance profiles](settings/compliance_profiles.md) instead.
+    The percentages and asset lists on this page use the **latest completed network or OT scan of every target**. They do not include artifacts, hosts or imported CBOMs, which show pack results in [their own reports](#compliance-in-each-scan-report).
+
+    Packs do not apply to repository, pull request or PCAP results. Use your own [compliance profiles](settings/compliance_profiles.md) for these.
 
 ## Pack cards
 
@@ -107,21 +115,66 @@ The assessment package is one ZIP with everything an assessment hands over.
 
 Importing a pack with the same key and a **newer** version upgrades it (*Pack upgraded*). The import is refused when the version is not newer than the installed one, when the pack name is already used by another profile, or when it would replace a built-in pack. To remove an imported pack, delete it in [Compliance Profiles](settings/compliance_profiles.md) (requires `compliance.delete`).
 
-## Compliance in each scan report
+## Create a pack from a document
 
-Every completed scan report — **Scanner**, **DevOps Analysis**, **PCAP Insights**, **Artifacts** and **Hosts** — has a **Compliance** section (with `compliance.view`). It opens with a verdict, for example *Not compliant: fails 1 of 3 applicable profiles.*, and lists every pack and profile with **Pass**, **Fail**, **No data** or **Not applicable** and a one-line reason:
+**Packs from documents** finds possible rules in a regulation or standard. Review them, then publish the correct ones as a pack. You can do this with or without AI.
+
+### Create a draft
+
+1. On the Compliance page, select **Packs from documents**.
+2. Enter a **Pack name** and **Regulator**.
+3. Select **Choose PDF or text file**. You can use a `.pdf`, `.txt` or `.md` file of up to **30 MB**. A scanned PDF must contain readable text. If it does not, use OCR first. Text files must use UTF-8.
+4. Decide whether to use AI. Clear **Also read it with AI** if you do not want to send the document text to the AI model.
+5. Select **Create draft**.
+
+The platform looks for common requirements by matching known wording. If you use AI, these rules appear first, and the page updates when AI finishes. Very long documents may not be read in full. The limits are 800 PDF pages and 3 million characters. Text files without page breaks can be cut off earlier.
+
+!!! warning "The document text is sent without redaction"
+    If you use AI, the draft name and the text read from the document are sent to the [AI model](integrations.md#ai-model). If the model is ready and you can view integrations, **Also read it with AI** is **selected by default**. **Read with AI** and **Run AI again** on the draft page also send them. Check that you are allowed to share the document first.
+
+### Review and publish
+
+1. Open the draft and compare each rule with the quoted text and the original document. Check the requirement, clause and severity.
+2. **Clear Accept for every rule that is wrong or that you have not checked.** Correct any details you want to keep.
+3. Review **Requirements to check by hand**, if shown. These are listed only when AI is used, and they are **not** included in the pack. Also check the original document for anything that was missed.
+4. If **Set aside from the AI answer** appears, review the rejected items and the reasons.
+5. Select **Save review**, then **Publish pack**.
+6. Enter the **Pack key**, **Version** and **Target (%)**, then select **Publish**.
+
+The pack then appears on the Compliance page. Its source shows the document, how the rules were found, who published it and the date. You cannot edit a published draft. To make a new version, upload the document again, review the rules, then publish with the same key and a higher version. The document's text stays in the draft until you delete the draft. Deleting it does not delete the published pack.
+
+!!! danger "Suggested rules are already accepted"
+    Every new rule found by text matching or AI starts with **Accept** selected. **If you publish without reviewing the rules, wrong rules can become part of the pack.**
+
+    For each AI rule, the platform checks that the quote appears in the document. This does not prove that the rule, value or meaning is correct. Ask someone who knows the regulation to review every rule.
+
+    **Run AI again** can replace AI rules and their edits. Select **Save review** first so that saved changes to rules found only by text matching are kept. Afterwards, check every rule again, including **Accept**, because new AI rules start accepted. A pack covers only the rules it contains, so passing it does not prove compliance with the whole regulation.
+
+## Compliance in each report { #compliance-in-each-scan-report }
+
+Reports from **Scanner**, **DevOps Analysis**, **PCAP Insights**, **Artifacts**, **Hosts** and **CBOM Import** have a **Compliance** section (with `compliance.view`). It opens with a verdict, for example *Not compliant: fails 1 of 3 applicable profiles.*, and lists each compliance pack and profile. The verdict may use **profiles** to mean both. Each one shows **Pass**, **Fail**, **No data** or **Not applicable** and a one-line reason:
 
 > **KSA NCS Moderate (128-bit)** — Fail — Fails 1 of 13 clauses: 4-2-1, 4-2-2 TLS 1.2 or later only
 
-Expand a row to see each **Requirement**, its **Result** and **Why**. Packs show as **Not applicable** for repositories, captures, artifacts and hosts because they check network services only. **Compliance PDF** downloads this section as a report, and **View findings** opens the scan's findings.
+Expand a row to see each **Requirement**, its **Result** and **Why**. How packs apply depends on the source:
 
-The **Scanner** scan history, **DevOps Analysis** repository list and **PCAP Insights** file list show the same result as a badge — for example `2/3 passed`, or `n/a` when no profile applies. Hover over it to see which profiles passed and failed.
+| Source | How packs are checked |
+|---|---|
+| **Network and OT-safe scans** | All clauses that have enough data |
+| **Artifacts and hosts** | Clauses about the certificates, keys, algorithms and open findings. Clauses about live TLS, SSH or IPsec settings are **Not applicable**. |
+| **Imported CBOMs** | The same as artifacts and hosts. If the CBOM contains supported protocol details, such as TLS, clauses that use those details can also be checked. |
+| **Repositories, pull requests and PCAP files** | **Not applicable** |
+
+**Not applicable** does not mean **Pass**. A pack can pass even if some clauses are not applicable or have no data, so check them before you use the result as evidence. **Compliance PDF** downloads this section as a report, and **View findings** opens the findings from that result.
+
+The **Scanner** scan history, **DevOps Analysis** repository list and **PCAP Insights** file list show the same result as a badge — for example `2/3 passed`, or `n/a` when no pack or profile applies. Hover over it to see which ones passed or failed.
 
 ![Scan compliance section](assets/img/user-guide/compliance--scan-report.png)
 
 ## Good practice
 
 - Choose the pack that matches the entity: UAE Category 1 or 2; KSA Moderate or Advanced by data sensitivity.
+- Ask someone who knows the regulation to check each pack you create from a document.
 - Review **No data** results before handover, and rescan after remediation — results reflect the latest scan of each target.
 - Send the assessment package encrypted, to named recipients only.
 

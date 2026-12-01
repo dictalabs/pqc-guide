@@ -113,7 +113,7 @@ Totals by category — use it to see what kind of problem dominates:
 | **Non-Random IVs** | Static or predictable initialisation vectors. | Generate a fresh random IV / nonce per message. |
 | **Command Injection** | Unsanitised system command execution. | Validate input and avoid shell execution. |
 
-**Languages & Libraries (n)** shows the number of issues per language, and **PQC Code Readiness** gives the repository a score out of 10 with a short verdict, for example *Good - no urgent action needed*.
+**Languages & Libraries (n)** shows the number of issues per language, and **PQC Code Readiness** shows the repository's PQC Readiness Score out of 10 with a short verdict, for example *Good - no urgent action needed*.
 
 !!! tip "Many “Hardcoded Keys” in test data?"
     Test fixtures and sample files often contain example keys. Review the paths: findings in test data can usually be accepted, but any real secret must be rotated, because it remains in the Git history.

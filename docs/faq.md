@@ -5,14 +5,14 @@
 ??? question "Does scanning affect my production systems?"
     A **standard** scan opens normal TLS / SSH connections, similar to a client connecting — the same load as a few browser visits per cipher tested. For industrial devices use **OT-safe** mode, or use **PCAP Insights** and **Artifacts** for zero-touch analysis.
 
-??? question "Which scan should I use for industrial (OT) networks?"
+??? question "Which option should I use for industrial (OT) networks?"
     In order of safety: **Artifacts** (offline files) → **PCAP Insights** (captured traffic) → **OT-safe scan** (minimal live probing, in an agreed window). Never use a standard scan on OT devices.
 
-??? question "Does the platform store my source code or private keys?"
-    Repository scans analyse the code to produce findings. For artifacts, private key material is never stored — only the key type, size and protection status.
+??? question "Does the platform store my source code?"
+    The repository is copied temporarily for analysis, and the copy is normally deleted afterwards. The findings stay in the platform and can include file paths and short code extracts. Detected secrets are masked, but some may be missed. See [Security and data](#security-and-data).
 
 ??? question "What does a score of 10 mean?"
-    The asset uses standardised post-quantum (or hybrid) algorithms and no weak or insecure items were found under your scoring profile.
+    Everything that was scored received the highest rating in your scoring profile. It does not prove that the whole system has moved to post-quantum cryptography, because some items may not have been scanned or scored.
 
 ??? question "Why does my TLS 1.3 site score below 8?"
     TLS 1.3 with classical key exchange (ECDHE / X25519) is secure today but quantum-vulnerable. Enabling hybrid ML-KEM key exchange and removing legacy cipher suites raises the score.
@@ -21,10 +21,10 @@
     Yes — administrators can edit the [scoring profile](settings/scoring_profiles.md). Changes apply to future scoring.
 
 ??? question "Which compliance frameworks are included?"
-    Four packs are built in: UAE Category 1, UAE Category 2, KSA NCS Moderate (128-bit) and KSA NCS Advanced (256-bit). Further packs can be imported on the [Compliance](compliance.md) page, and administrators can create their own [compliance profiles](settings/compliance_profiles.md).
+    Four packs are built in: UAE Category 1, UAE Category 2, KSA NCS Moderate (128-bit) and KSA NCS Advanced (256-bit). On the [Compliance](compliance.md) page, you can import more packs or [create one from a regulation](compliance.md#create-a-pack-from-a-document), and administrators can create their own [compliance profiles](settings/compliance_profiles.md).
 
 ??? question "Can I automate scans?"
-    Yes. [Monitoring](monitoring.md) runs network, OT-safe and host scans on a schedule and alerts you when something changes. Repositories can be scanned on a schedule or on every pull request. Other systems can integrate using [API keys](settings/api_keys.md).
+    Yes. [Monitoring](monitoring.md) runs network scans, OT-safe scans and host collections on a schedule and alerts you when something changes. Repositories can be scanned on a schedule or on every pull request. Other systems can integrate using [API keys](settings/api_keys.md).
 
 ??? question "Which export should I give an auditor?"
     The **Assessment package** from the [Compliance](compliance.md) page: it bundles the crypto inventory, the quantum risk and action plan, a clause-by-clause report per compliance pack, the remediation plan and, optionally, the open findings and CBOMs in one ZIP with checksums. For a single target, the scan report **PDF** for people and the **CBOM** for tools.
@@ -45,20 +45,103 @@
 ??? question "What file types can I upload to Artifacts?"
     ZIP or TAR archives of certificate stores or OPC UA PKI folders, single certificates (PEM, DER, P7B, P12), configuration files (`sshd_config`, nginx, OpenSSL, strongSwan, Mosquitto), firmware images, and executables, libraries and packages (EXE, DLL, SYS, SO, DYLIB, JAR, WAR, APK, CLASS, DEX) — up to 100 MB per upload. See [Artifacts → Supported files](artifacts.md#supported-files).
 
-??? question "Can a finding be ignored?"
-    Yes, with `findings.update` you can mark a finding **Accepted risk** or **False positive** on the [Findings](findings.md) page, with a note. It stays on record for auditors.
-
 ??? question "How do I know a fix really worked?"
-    In [Remediation](remediation.md), select **Mark fixed and verify** on the task. The platform rescans the asset and closes the task only if the findings are gone.
+    After you apply the fix, select **Mark fixed** on the task in [Remediation](remediation.md). Your verification setting decides when it is checked. To start checking it now, select **Verify now**. Some findings need a new upload or manual review instead of a rescan.
 
-??? question "Does host discovery install an agent?"
-    No. [Hosts](hosts.md) signs in over read-only SSH (Linux) or WinRM (Windows), reads what it needs and changes nothing. Private keys never leave the host.
+    **Done** means that all findings in the task are resolved. They can be fixed, accepted risks or false positives. Check the findings if you need proof of a fix.
+
+??? question "Does a host collection install an agent?"
+    No. [Hosts](hosts.md) signs in over read-only SSH (Linux) or WinRM (Windows), and a collection changes nothing on the host. Installing or rotating a scanner key does update the account's `authorized_keys` file. See [Security and data](#security-and-data) for how private keys are handled.
 
 ??? question "Why can't I see Access Management or Settings?"
     These pages appear only if your role includes the matching `view` permission (for example `users.view` or `scoring.view`). Check **My Profile → Permissions** and see the [Permissions reference](access_management/roles.md#permissions-reference).
 
 ??? question "Who can see the API keys I create?"
     API keys are personal — each user sees and manages only the keys they created.
+
+??? question "What is the difference between a PQC Readiness Score and actual PQC migration?"
+    The **score** rates the cryptography that was found. **Migration** is the work of replacing quantum-vulnerable cryptography and checking that the replacement works. A score of 8/10 does **not** mean that 80% of the migration is complete.
+
+    | | PQC Readiness Score | Actual PQC migration |
+    |---|---|---|
+    | **Question** | How does the cryptography we found rate against our scoring profile? | Have our systems moved to approved post-quantum cryptography? |
+    | **Covers** | On the Dashboard: scored network and OT scans in the selected period, including repeat scans. Not hosts, source code, PCAP files or artifacts. | All systems in scope, including applications, certificates, keys, devices and suppliers |
+    | **Changes when** | Scans, the selected period or the scoring profile change | Systems are upgraded, tested and verified |
+    | **Evidence** | Scan results and scores | Algorithms in use, test results, rescans, CBOMs and owner approval |
+
+    The score also includes the strength of today's classical cryptography, so it can improve without any move to PQC. **Quantum-Ready** on the Dashboard is a score range (8 or higher), not proof of migration or a certification. If there are no completed scans, the Dashboard shows a notice and a score of zero. This zero is not a rating.
+
+    A remediation plan's percentage shows **closed tasks**, and **Won't fix** also counts as closed. Accepted risks and false positives can close tasks too. To confirm migration, define the systems in scope, then check the algorithms and evidence for each one.
+
+## Security and data
+
+For the full details, see [Security & Data Handling](security.md).
+
+??? question "Does QuantumShield modify customer systems?"
+    Scanning and analysis do not change the configuration of your systems. What each module does:
+
+    | Module | What happens on your systems |
+    |---|---|
+    | **Standard scan** | Connects to network services and tests them. This is active testing: it creates traffic and log entries and can trigger security alerts. Agree a time with the system owner. |
+    | **OT-safe scan** | Checks only the ports you list. It sends no write or control commands. |
+    | **Hosts** | Signs in and reads information. A collection writes nothing to the host. |
+    | **DevOps Analysis** | Makes a temporary copy of the repository and does not change the code. |
+    | **PCAP Insights**, **Artifacts**, **CBOM Import** | Analyze uploaded files only. Nothing is sent to the source systems, and uploaded programs are not run. |
+
+    Some features make a change because you set them up:
+
+    - **Install key** and **Rotate key** in Hosts update the service account's `~/.ssh/authorized_keys` file. You can add the line yourself instead. Deleting a host from the platform does not remove this line, so remove it on the server.
+    - PR-triggered scans can add a pull-request webhook to a GitHub repository.
+    - Integrations such as Jira and ServiceNow create or update records in those systems.
+
+??? question "Does it collect private keys?"
+    The platform does not need your private keys, but some files it analyzes can contain them:
+
+    - **Windows hosts:** only whether a certificate has a private key is recorded. Keys are not exported.
+    - **Linux hosts:** `.key`, `.p12` and `.pfx` files are not copied. Other text-format (PEM) private keys that are detected are skipped, or removed on the host before the file is read. **Java keystores** (`.jks`, `.keystore`, `.jceks`, `.bks`) are not copied by default. If **Read keystore certificates** is on for a host, readable files within the collection limits are copied in full, including any private keys. Private keys are not kept in the results.
+    - **Artifacts:** an uploaded key is read to find its type, size and protection. The key itself is not kept in the results.
+    - **Source code:** detected secrets are masked in the results, but some may be missed. Limit who has `devops.view`, and replace any real secret that is found.
+    - **PCAP files:** sign-in details in recognized IMAP, SMTP and FTP commands are hidden. Other sensitive details can remain, so limit who has `pcap.view`.
+
+    See [Private keys and sensitive files](hosts.md#private-keys-and-sensitive-files) for how each file type is handled. If any file must not leave a server, do not give the service account permission to read it.
+
+??? question "Where are results stored?"
+    In the platform's own database.
+
+    Uploaded PCAP files and artifacts are kept in temporary storage and normally deleted after processing. If processing stops unexpectedly, a file can remain. Data also leaves the platform when you export it, send it through an integration or notification, or use an AI model on another server.
+
+??? question "Does the platform send data to an AI provider?"
+    Not unless someone adds an AI model and turns it on. The model can be a cloud service or run on your own server.
+
+    - **Packs from documents:** the draft name and document text are sent **without redaction** when you use AI. If the AI model is ready and you can view integrations, **Also read it with AI** is selected by default. Clear it if you do not want to send the document.
+    - **Remediation:** selected finding details can be sent when someone asks AI for a fix. Unless **Use built-in playbooks only** is selected, some requests can also happen **automatically**. The platform tries to remove host names, IP addresses and file paths, but may miss some. OT findings are not sent for AI remediation.
+
+    **Use built-in playbooks only** stops automatic requests, but people can still ask for AI remediation. To stop new requests from all AI features, turn off the AI model in [Integrations](integrations.md#ai-model). Requests already in progress may still finish. See [AI features](security.md#ai-features).
+
+??? question "How are credentials protected?"
+    | Credential | Protection |
+    |---|---|
+    | User passwords | Stored as Argon2 hashes, not as readable text. |
+    | Host credentials, repository tokens and integration settings | Encrypted in the database. The encryption key is kept outside the database. |
+    | API keys | Stored as an Argon2 hash and an encrypted copy. The owner can show the key again if their role has `api_keys.view`. |
+    | One-time password for **Install key** | Used once and not stored. |
+
+    Saved integration passwords, tokens, Slack webhook URLs and AI model API keys are encrypted. They are not shown when you edit the settings. Leave a secret field empty to keep its saved value. If you change the AI provider, enter its API key if it needs one.
+
+    This protects these credentials, not the whole database. Users with `integrations.view` can still see other settings, such as server addresses and email recipients. Use accounts and tokens with the minimum access and, for Windows hosts, WinRM over HTTPS with certificate checking on.
+
+??? question "How are historical reports retained?"
+    The platform keeps the **data** used to create reports, not a copy of every report you download. Save the PDF, CSV and ZIP files you need for audits in your own records system.
+
+    | Data | How long it is kept |
+    |---|---|
+    | Scan results, findings and CBOMs | No automatic age limit, but data can be replaced or deleted |
+    | Monitoring events | 365 days |
+
+    - **Repository rescans:** a rescan can replace earlier results and the earlier CBOM. Export them first if you need a record of each version.
+    - **Deletion:** deleting a host also deletes its collections, CBOMs and findings. For other items, some related records can remain, so do not use deletion in the platform as proof that all data was erased.
+
+    There is no setting for how long scan results are kept. If you must keep or delete data for a fixed period, agree a process with your administrator and provider.
 
 ## Sign-in and access
 
@@ -89,6 +172,41 @@
 
 ??? question "A scan takes a long time"
     Targets that support many legacy cipher suites take longer to enumerate (several minutes is normal). Large CIDR ranges scan every live host.
+
+??? question "What happens if a scan, collection or analysis is interrupted?"
+    It does not continue from where it stopped. What to do depends on the type:
+
+    | Type | What happens | What to do |
+    |---|---|---|
+    | **Network and OT-safe scans** | Not retried automatically. Most scan errors mark the scan **Failed**. By default, a scan still **Queued** or **Running** after 4 hours is also marked **Failed** at the next check, **even if it is slow or still waiting**. Checks run every 10 minutes, and your administrator can change the 4-hour limit. | Check the system and the cause, then scan again. For large targets, use smaller ranges. For OT devices, agree a new time with the plant operator. |
+    | **Host collections and artifact analyses** | Not retried automatically. A stuck job is marked failed after about 20 minutes, when its status is next checked. | Collect or upload again. |
+    | **PCAP analyses and repository scans** | Some processing errors are retried automatically. An unexpected failure can still leave the job unfinished. | If it fails or stays unfinished, contact your administrator, then upload or scan again. |
+
+    For host collections, see [Partial and failed collections](hosts.md#partial-and-failed-collections).
+
+    You can select **Stop** for a network or OT-safe scan. It may not stop immediately: a step already in progress can finish, and the scan can still complete. For OT devices, do not rely on **Stop** as a safety control. Scheduled runs that were missed are not run later.
+
+??? question "How does it handle false positives?"
+    A user with `findings.update` can review the evidence on the [Findings](findings.md#triage-a-finding) page, set the status to **False positive** and add a note. Always add the reason, because the note is optional.
+
+    - The status is kept when the same finding appears in a later scan.
+    - It applies to that finding only, not to every similar one.
+    - It does not change the original scan report or its score.
+    - Use **Accepted risk** when the finding is correct but your organization has decided to accept it.
+
+    Accepted risks do not expire automatically, so review them regularly.
+
+??? question "Can it scan systems without internet access?"
+    Yes, the systems being scanned do not need internet access. The platform only needs to reach them over your network. If it cannot, use [PCAP Insights](pcap_insights.md) or [Artifacts](artifacts.md) with files transferred through your approved process.
+
+    Some features of the platform use internet access or connect to other services:
+
+    - **DevOps Analysis:** uses code-scanning rules from an online registry and needs access to your Git provider.
+    - **TLS scans, including OT-safe:** can contact the certificate's OCSP and CRL addresses to check revocation. Without access, the revocation result may be unavailable.
+    - **Integrations:** need access to the connected service.
+    - **AI model:** optional. A cloud model needs internet access, but a model on your own network may not.
+
+    Code signatures are checked offline, without a revocation check.
 
 ## DevOps analysis
 

@@ -75,11 +75,11 @@ After the assessment, the client wants ongoing support: regular rescans, alerts 
 ### Step by step
 
 !!! abstract "Before you start"
-    **Permissions:** `monitoring.manage`, `scan.scan`, `hosts.collect`, `integrations.create`, `remediation.manage`.
+    **Permissions:** `monitoring.manage`, `scan.scan`, `hosts.collect`, `integrations.view`, `integrations.create`, `integrations.update`, `remediation.manage`.
 
 1. In [Monitoring](../monitoring.md), create schedules for the client's networks and servers — see [Keep the inventory current](all_organizations.md#5-keep-the-inventory-current-and-catch-expiring-certificates).
-2. In [Integrations](../integrations.md), connect your SOC tool (SIEM, Splunk or webhook) or the client's ServiceNow, and Slack or email for monitoring alerts.
-3. Work the remediation plan with the client's teams; use **Push to Jira** and **Mark fixed and verify** — see [Fix, track and verify](all_organizations.md#4-fix-track-and-verify).
+2. In [Integrations](../integrations.md), connect your SOC tool (SIEM, Splunk or webhook) or the client's ServiceNow, and Slack or email. Then choose the Slack and email alerts in [Notifications](../notifications.md).
+3. Work the remediation plan with the client's teams; use **Push to Jira**, then **Mark fixed** or **Verify now** after each fix — see [Fix, track and verify](all_organizations.md#4-fix-track-and-verify).
 4. Each month, record the **Dashboard** measures and send the client the **Quantum risk and action plan** report and the plan's progress.
 
     ![Monitoring changes](../assets/img/user-guide/monitoring--changes.png)

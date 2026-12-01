@@ -21,7 +21,7 @@ An adversary can record encrypted government traffic today and decrypt it once a
 **What you get**
 
 - A harvest-now-decrypt-later (HNDL) verdict for every network and OT asset, with the reason and the calculation.
-- A risk score per asset that combines weaknesses, business criticality, exposure and HNDL.
+- An asset risk score that combines weaknesses, business criticality, exposure and HNDL.
 - A remediation plan that puts the most exposed systems first.
 
 ### Step by step
@@ -36,7 +36,7 @@ An adversary can record encrypted government traffic today and decrypt it once a
 
     ![Asset details with HNDL verdict](../assets/img/user-guide/assets--details.png)
 
-3. The asset list is sorted by risk score, highest first. Select **HNDL at risk only** to see the assets with the purple **HNDL** badge: they use classical key exchange, and their data must stay confidential beyond the threat year. The details panel names each endpoint and shows the calculation, for example *Data must stay confidential 25 year(s) + 2 year(s) to migrate > 4 year(s) until 2030*.
+3. The asset list is sorted by asset risk score, highest first. Select **HNDL at risk only** to see the assets with the purple **HNDL** badge: they use classical key exchange, and their data must stay confidential beyond the threat year. The details panel names each endpoint and shows the calculation, for example *Data must stay confidential 25 year(s) + 2 year(s) to migrate > 4 year(s) until 2030*.
 4. In [Remediation](../remediation.md), create a plan. Tasks on critical, internet-facing and HNDL-exposed assets get a higher priority, and wave 2, **Post-quantum key exchange**, enables hybrid key exchange where it matters most.
 
 **Check your result:** the high-risk systems are at the top of the asset list and the plan, each with a documented reason that you can show to the data owners and auditors.
@@ -78,7 +78,7 @@ National cybersecurity authorities define which algorithms, key sizes and protoc
     ![Compliance pack results](../assets/img/user-guide/compliance.png)
 
 4. Check every asset with **No data** — it may mean the scan did not reach the right ports. Rescan if needed.
-5. For a requirement without a built-in pack — for example the Qatar standard, CNSA 2.0 or an internal policy — create a [compliance profile](../settings/compliance_profiles.md#create-a-compliance-profile) with the required algorithms and a minimum PQC score, or **Import pack** if you have one in YAML or JSON.
+5. For a requirement without a built-in pack — for example the Qatar standard, CNSA 2.0 or an internal policy — create a [compliance profile](../settings/compliance_profiles.md#create-a-compliance-profile) with the required algorithms and a minimum PQC Readiness Score, or **Import pack** if you have one in YAML or JSON.
 6. Select **Report (PDF)** for the clause-by-clause report, or **Assessment package** for the complete handover to the auditor.
 
 **Check your result:** the auditor receives one package, and the `manifest.json` checksums let them verify that nothing was changed after it was built.
@@ -100,8 +100,8 @@ Ministers, agency heads and oversight bodies ask simple questions: "How ready ar
 
 **What you get**
 
-- One PQC Readiness Score out of 10 for the whole organization, with the share of assets that are quantum-ready, transition-ready or at critical risk.
-- Compliance progress per profile and pack against its target.
+- The average PQC Readiness Score of your network and OT scans, and the share of scans in each readiness band. These figures cover only these scans and do not measure the whole organization's readiness.
+- Progress towards the target for each compliance pack and profile.
 - A trend of open findings and the changes of the week.
 - Two management PDFs: **Crypto inventory** and **Quantum risk and action plan**.
 
@@ -111,7 +111,7 @@ Ministers, agency heads and oversight bodies ask simple questions: "How ready ar
     **Permissions:** `scan.view`, `compliance.view`, `monitoring.view`.
 
 1. Open the [Dashboard](../dashboard.md). Choose a time range with the selector in the top-right corner, for example **Last 30 days**.
-2. Use the **PQC Readiness Score** for the headline: the score, and the share of **Quantum-Ready**, **Transition-Ready** and **Critical Risk** assets.
+2. Report the **PQC Readiness Score** as the average for network and OT scans. Include the share of scans in the **Quantum-Ready**, **Transition-Ready** and **Critical Risk** bands, and list what is not covered. Use migration plans and checked fixes to show overall PQC readiness.
 
     ![Dashboard](../assets/img/user-guide/dashboard.png)
 
@@ -119,7 +119,7 @@ Ministers, agency heads and oversight bodies ask simple questions: "How ready ar
 4. Use the **Monitoring** panel to show the trend: open findings for the last 30 days and **New**, **Came back** and **Fixed** this week.
 5. On the [Compliance](../compliance.md#download-reports) page, download **Crypto inventory** and **Quantum risk and action plan** and attach them to the leadership report.
 
-**Check your result:** repeat the same steps every month or quarter. The difference in score, compliance and open findings is your progress.
+**Check your result:** repeat the same steps every month or quarter. Compare the same scope and settings each time. Report scores, compliance, open findings and completed migration work separately.
 
 ## 4. Discover cryptography inside servers without agents
 
@@ -138,7 +138,7 @@ A network scan sees only what a server offers on the wire. It does not see the c
 
 **What you get**
 
-- For Linux: crypto libraries with versions and end-of-life status, OpenSSL and OpenSSH versions, certificates, keystores, SSH keys and the files that hold private keys (path, owner and permissions only).
+- For Linux: crypto libraries with versions and end-of-life status, OpenSSL and OpenSSH versions, certificates, the location of Java keystores (their certificates are optional), SSH keys and the files that hold private keys (path, owner and permissions only).
 - For Windows: certificate stores, SCHANNEL protocol settings, cipher suite order and the .NET strong-crypto setting.
 - Findings such as out-of-support libraries, private key files readable by other users and legacy protocols, and a CBOM per collection.
 
@@ -157,7 +157,7 @@ A network scan sees only what a server offers on the wire. It does not see the c
 4. Open the host and review **Host inventory**, the **Crypto packages** table (look for libraries that are not **Post-quantum ready** or are out of support) and **Findings**.
 5. In [Monitoring](../monitoring.md), create a **Host collection** schedule so the inventory stays current.
 
-**Check your result:** the server appears in [Assets](../assets.md) and its weaknesses in [Findings](../findings.md). Nothing was installed on the server, and private keys were never copied.
+**Check your result:** the server appears in [Assets](../assets.md) and its weaknesses in [Findings](../findings.md). No agent was installed on the server. Check [how private keys and keystores are handled](../hosts.md#what-is-collected) before you collect from sensitive servers.
 
 ## 5. Assess restricted networks without scanning
 
@@ -176,7 +176,7 @@ In classified, air-gapped or highly sensitive networks, active scanning is often
 **What you get**
 
 - The protocols, versions, cipher suites and key exchange actually negotiated in the captured traffic, per host.
-- A PQC readiness score for the capture and a CBOM, without sending a single packet to the network.
+- A PQC Readiness Score for the capture, if it can be scored, and a CBOM, without sending a single packet to the network.
 
 ### Step by step
 

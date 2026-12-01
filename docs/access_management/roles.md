@@ -31,7 +31,7 @@ Use **Search & Filter Roles** to search by name and filter by status; **Clear** 
 | **Created At** | When the role was created. |
 | **Actions** | **View**, edit (pencil icon, **Edit Role**) and **Disable** / **Enable**. |
 
-The platform ships with a **default** role that holds all 46 permissions. It is assigned to the initial administrator.
+The platform ships with a **default** role that holds all permissions. It is assigned to the initial administrator.
 
 ## Create a role
 
@@ -73,9 +73,7 @@ The role can now be assigned to users in [Users](users.md).
 
 ## Permissions reference
 
-The platform has 46 permissions in 15 groups.
-
-Permissions follow the pattern `module.action`. A user sees a page only if their role has that module's `view` permission.
+Permissions are grouped by module below. They follow the pattern `module.action`. A user sees a page only if their role has that module's `view` permission.
 
 ### Network scanning
 
@@ -106,13 +104,20 @@ Permissions follow the pattern `module.action`. A user sees a page only if their
 | `artefact.view` | View artifact analyses and exports. |
 | `artefact.upload` | Upload artifacts (executables, packages, certificates, OPC UA PKI, configs, firmware) for offline analysis. |
 
+### CBOM Import
+
+| Permission | Allows |
+|---|---|
+| `cbom.view` | View imported CBOMs and download the combined inventory for the sources you can view. |
+| `cbom.import` | Import CBOMs from other tools and suppliers, and delete imports. |
+
 ### Hosts
 
 | Permission | Allows |
 |---|---|
-| `hosts.view` | View discovery hosts and their collected inventories, and download their CBOM. |
+| `hosts.view` | View hosts and their collection results, and download their CBOM. |
 | `hosts.manage` | Add, edit and delete hosts and their credentials; install, rotate or reset keys. |
-| `hosts.collect` | Run read-only discovery collections on hosts (also needed for host collection schedules). |
+| `hosts.collect` | Run read-only host collections (also needed for host collection schedules). |
 
 ### Monitoring
 
@@ -125,7 +130,7 @@ Permissions follow the pattern `module.action`. A user sees a page only if their
 
 | Permission | Allows |
 |---|---|
-| `assets.view` | View assets, their context, risk score and harvest-now-decrypt-later (HNDL) exposure; export CSV. |
+| `assets.view` | View assets, their context, asset risk score and harvest-now-decrypt-later (HNDL) exposure; export CSV. |
 | `assets.manage` | Edit asset context (criticality, exposure, owner …), import it from CSV and save HNDL assumptions. |
 
 ### Findings
@@ -140,7 +145,7 @@ Permissions follow the pattern `module.action`. A user sees a page only if their
 | Permission | Allows |
 |---|---|
 | `remediation.view` | View remediation plans, tasks and fix guidance. |
-| `remediation.manage` | Create plans, update tasks, request verification and push tickets to Jira. |
+| `remediation.manage` | Create and delete plans, update and verify tasks, push tickets to Jira, change remediation settings, and request and review AI-written playbooks. Verification that starts a scan also needs the permission for that scan. |
 
 ### Scoring
 
@@ -157,10 +162,10 @@ Also controls **Settings → Algorithm**.
 
 | Permission | Allows |
 |---|---|
-| `compliance.view` | View the Compliance page, compliance packs and profiles, and the compliance results in scan reports. |
-| `compliance.create` | Create compliance standards and profiles. |
-| `compliance.update` | Update compliance standards and profiles. |
-| `compliance.delete` | Delete compliance standards and profiles. |
+| `compliance.view` | View the Compliance page, compliance packs and profiles, and compliance results in reports. |
+| `compliance.create` | Create compliance profiles, import compliance packs, and create, review and publish packs from documents, including with AI. |
+| `compliance.update` | Update compliance profiles. |
+| `compliance.delete` | Delete compliance profiles, imported or published packs, and drafts created from documents. Built-in packs cannot be deleted. |
 
 ### Users
 
@@ -184,10 +189,10 @@ Also controls **Settings → Algorithm**.
 
 | Permission | Allows |
 |---|---|
-| `integrations.view` | View integrations and their delivery log. |
-| `integrations.create` | Create integrations. |
-| `integrations.update` | Update, enable or disable, test and retry integrations. |
-| `integrations.delete` | Delete integrations. |
+| `integrations.view` | View integrations, the delivery log, the AI model settings and the Notifications page. Saved passwords, tokens, API keys and Slack webhook URLs are not shown. |
+| `integrations.create` | Create integrations. To add an AI model, you also need `integrations.update`. |
+| `integrations.update` | Update, enable or disable, test and retry integrations. Change the AI model and notification settings. |
+| `integrations.delete` | Delete integrations, including the AI model. |
 
 ### Branding
 
@@ -216,10 +221,12 @@ Also controls **Settings → Algorithm**.
 | Hosts | `hosts.view` | `hosts.manage`, `hosts.collect` |
 | Monitoring | `monitoring.view` | `monitoring.manage` |
 | Assets | `assets.view` | `assets.manage` |
+| CBOM Import | `cbom.view` | `cbom.import` |
 | Findings | `findings.view` | `findings.update` |
 | Remediation | `remediation.view` | `remediation.manage` |
-| Compliance | `compliance.view` | `compliance.create` (import a pack) |
+| Compliance | `compliance.view` | `compliance.create` (import or create a pack), `compliance.delete` (delete a draft) |
 | Integrations | `integrations.view` | `integrations.create` / `update` / `delete` |
+| Notifications | `integrations.view` | `integrations.update` |
 | Access Management → Users | `users.view` | `users.create` / `update` / `delete` |
 | Access Management → Roles | `roles.view` | `roles.create` / `update` / `delete` |
 | Settings → Protocol & Scoring, Algorithm | `scoring.view` | `scoring.create` / `update` / `delete` |

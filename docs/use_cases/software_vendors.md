@@ -20,7 +20,7 @@ Every week, developers add code that uses MD5, SHA-1, DES, static IVs or a hard-
 **What you get**
 
 - A scan of every new pull request, with weak functions, weak crypto libraries, hard-coded keys and non-random IVs, down to the file and line.
-- A PQC Code Readiness score for each repository and a scheduled scan of the main branch.
+- A PQC Readiness Score for each repository, shown as **PQC Code Readiness**, and a scheduled scan of the main branch.
 
 ### Step by step
 

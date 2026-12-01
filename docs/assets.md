@@ -1,34 +1,34 @@
 # Assets
 
-Assets lists everything your scans have found: network targets, OT devices, hosts, repositories, capture endpoints and files. Each asset gets a **risk score** that weighs its open weaknesses by business context (how critical it is, whether it faces the internet, and whether its traffic is exposed to *harvest now, decrypt later*), so the list is ranked by what to fix first. Use this page to add that context, by hand or imported from your CMDB, and to see which assets face a quantum threat to the data they carry today.
+Assets lists what was found by scans, host collections, analyses and CBOM imports. It can also include assets you add from a CSV file. Examples include network targets, OT devices, hosts, repositories, capture endpoints, files and imported systems. Each assessed asset gets an **asset risk score** that weighs its open weaknesses by business context (how critical it is, whether it faces the internet, and whether its traffic is exposed to *harvest now, decrypt later*), so the list is ranked by what to fix first. Use this page to add that context, by hand or imported from your CMDB, and to see which assets face a quantum threat to the data they carry today.
 
 ## Accessing Assets
 
 From the sidebar, under **Results**, select **Assets**.
 
-- **Required permissions:** `assets.view` to see assets, their risk score and HNDL exposure, and to export them; `assets.manage` to edit asset context, import a CSV and change the HNDL assumptions. See [Roles & Permissions](access_management/roles.md#permissions-reference).
+- **Required permissions:** `assets.view` to see assets, their asset risk score and HNDL exposure, and to export them; `assets.manage` to edit asset context, import a CSV and change the HNDL assumptions. See [Roles & Permissions](access_management/roles.md#permissions-reference).
 
 ![Assets](assets/img/user-guide/assets.png)
 
-Assets are created automatically by every scan, host collection or upload, and by CSV import. A target scanned with no findings is still an asset, with a risk score of 0. If the list is empty, you see *No assets*.
+Assets are created automatically by every scan, host collection or upload, and by CSV import. A target scanned with no findings is still an asset, with an asset risk score of 0. If the list is empty, you see *No assets*.
 
 ## Totals
 
 | Tile | Meaning |
 |---|---|
 | **Assets** | Number of assets. |
-| **High risk (70+)** | Assets with a risk score of 70 or more. |
+| **High risk (70+)** | Assets with an asset risk score of 70 or more. |
 | **HNDL at risk** | Assets whose traffic could be recorded now and decrypted later by a quantum computer. |
 | **Internet facing** | Assets marked as internet facing. |
 
 ## Asset list
 
-The list is sorted by risk score, highest first, and shows 50 assets per page (**Previous** / **Next**).
+The list is sorted by asset risk score, highest first, and shows 50 assets per page (**Previous** / **Next**).
 
 | Column | Description |
 |---|---|
-| **Asset** | Name and type: **Network**, **OT**, **Host**, **Repository**, **Pull request**, **Capture endpoint** or **File**. *imported* marks an asset added by CSV that no scan has seen yet. |
-| **Risk** | Risk score from 0 to 100, plus a purple **HNDL** badge when the asset is at risk of harvest now, decrypt later. `--` means not scored yet. |
+| **Asset** | Name and type: **Network**, **OT**, **Host**, **Repository**, **Pull request**, **Capture endpoint**, **File** or **Imported CBOM**. *imported* marks an asset added by CSV that has no scan, collection, analysis or CBOM import results yet. |
+| **Risk** | Asset risk score from 0 to 100, plus a purple **HNDL** badge when the asset is at risk of harvest now, decrypt later. `--` means not scored yet. |
 | **Criticality** | Business criticality: **low**, **medium**, **high** or **critical**. New assets start at **medium**. |
 | **Exposure** | **Internet**, **Internal** or **Unknown**. |
 | **Data lifetime** | How long the data must stay confidential, for example *7 years*, or **Unknown**. |
@@ -47,9 +47,11 @@ Select an asset's name to open its details below the list: criticality, exposure
 
 ![Asset details](assets/img/user-guide/assets--details.png)
 
-## How the risk score is calculated
+## How the asset risk score is calculated { #how-the-risk-score-is-calculated }
 
-The score is recalculated automatically after every scan and whenever you change an asset's context. Only findings with status **Open** or **In progress** count; fixed, accepted-risk and false-positive findings do not.
+The **asset risk score** helps you decide what to fix first. The **PQC Readiness Score** rates the cryptography that was found. They use different scales, so do not compare them directly. See [Key terms](getting_started.md#pqc-readiness-and-asset-risk).
+
+The score is updated after new results are processed and whenever you change an asset's context. Only findings with status **Open** or **In progress** count; fixed, accepted-risk and false-positive findings do not.
 
 **Step 1 — Findings part.** Two values are added together:
 
@@ -86,7 +88,7 @@ Because volume is capped at 30, many low findings can never outrank a single cri
     - Volume points: 1 × 10 + 2 × 6 + 5 × 1 = 27, so volume = 30 × (1 − e<sup>−0.27</sup>) ≈ **7.1**.
     - Findings part: 40 + 7.1 = **47.1**.
     - Context: criticality **high** (×1.3), **internet facing** (×1.25), **HNDL at risk** (×1.2) = **×1.95**.
-    - Risk score: 47.1 × 1.95 ≈ **92** — red.
+    - Asset risk score: 47.1 × 1.95 ≈ **92** — red.
 
     The same findings on an internal test server with criticality **low**, exposure **Internal only** and no HNDL exposure give 47.1 × 0.6 ≈ **28** — yellow.
 

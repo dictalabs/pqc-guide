@@ -1,6 +1,6 @@
 # Findings
 
-Findings brings every weakness found by the platform into one list: network and OT-safe scans, PCAP captures, Artifacts, host discovery, repositories and pull requests. The same weakness seen again by a later scan updates the existing finding instead of creating a duplicate, so the list shows *what is wrong now* across your whole estate. Use it to see which assets are most at risk, to triage findings (in progress, accepted risk, false positive) and to read step-by-step guidance on how to fix each one.
+Findings brings every weakness found by the platform into one list: network and OT-safe scans, host collections, PCAP and artifact analyses, repository and pull request scans, and imported CBOMs. The same weakness seen again by a later scan updates the existing finding instead of creating a duplicate, so the list shows *what is wrong now* across your whole estate. Use it to see which assets are most at risk, to triage findings (in progress, accepted risk, false positive) and to read step-by-step guidance on how to fix each one.
 
 ## Accessing Findings
 
@@ -54,7 +54,7 @@ Select a row in **By asset** or **By weakness** to open the matching findings in
 | **Sources** | Where the findings came from, for example *Network scan, PCAP*. |
 | **Last seen** | When a scan last reported a finding on this asset. |
 
-Assets are sorted by risk score, then by the number of critical, high, medium, low and info findings.
+Assets are sorted by asset risk score, then by the number of critical, high, medium, low and info findings.
 
 ### By weakness
 
@@ -69,7 +69,7 @@ The same severity, **Total** and **Last seen** columns, plus the **Weakness** (a
 | **Severity** | **critical**, **high**, **medium**, **low** or **info**. |
 | **Finding** | The title, with the category and algorithm below it, for example *TLS · TLS_RSA_WITH_3DES_EDE_CBC_SHA*. Select the title to open its details. |
 | **Asset** | The affected asset, for example `app.example.com:443`. |
-| **Source** | **Network scan**, **OT scan**, **PCAP**, **Artifact**, **Host discovery**, **Repository** or **Pull request**. |
+| **Source** | **Network scan**, **OT scan**, **PCAP**, **Artifact**, **Host discovery**, **Repository**, **Pull request** or **Imported CBOM**. **Host discovery** means a host collection. |
 | **Status** | See [Finding statuses](#finding-statuses). |
 | **Last seen** | When the finding was last reported. |
 
@@ -82,7 +82,7 @@ Lists show 25 rows per page; use **Previous** and **Next** to page through.
 | **Search** | Free text matched against the asset, title, description, algorithm and weakness identifier — for example `SHA-1` or `vpn.example.com`. |
 | **Severity** | **All severities** or one severity. |
 | **Status** | **Open + in progress** (default), **All statuses**, or one status. |
-| **Category** | **TLS**, **SSH**, **IPsec**, **Certificates**, **Keys**, **OT**, **Configuration**, **Firmware**, **Source code**, **Secrets**, **Vulnerabilities** or **Binaries**. |
+| **Category** | **TLS**, **SSH**, **IPsec**, **Certificates**, **Keys**, **OT**, **Configuration**, **Firmware**, **Source code**, **Secrets**, **Vulnerabilities**, **Binaries** or **Imported inventory**. |
 | **Source** | **All sources** or one source. |
 
 Select **Reset** to clear all filters and return to open and in-progress findings.
@@ -105,13 +105,27 @@ Select a finding's title to open the details panel.
 | **Asset**, **Source**, **Category**, **Algorithm**, **Protocol**, **Platform** | Where the finding is and what was detected. |
 | **First seen**, **Last seen**, **Fixed** | When it first appeared, was last reported and was resolved. |
 | **Compliance** | Related compliance references, when available. |
+| **Imported from** | For an imported CBOM, the available source, tool, supplier and file details. |
 | Evidence | Extra details recorded by the scan, such as port or file location. |
 
 Select **×** (**Close details**) to close the panel.
 
 ### How to fix
 
-Expand **How to fix** to see guidance from the built-in remediation playbook that matches the finding:
+Expand **How to fix** to see the remediation playbook for the finding. A label shows where the guidance came from:
+
+| Label | Meaning |
+|---|---|
+| **Built-in playbook** | Included with the platform for this kind of finding. |
+| **General playbook** | General guidance. There is no specific playbook for this kind of finding yet. |
+| **AI-written playbook, not reviewed yet** | Written by AI. Check it before use. |
+| **AI-written playbook, approved** | Written by AI and approved by a user. Still test it before use. |
+
+If an AI model is ready, users with `remediation.manage` can select **Remediation from AI** or **Ask the AI again**. This sends finding details to the model and replaces any saved AI-written playbook for that type of finding.
+
+If only a general playbook is available, opening **How to fix** can also **send a request automatically**, unless **Use built-in playbooks only** is selected. See [AI remediation](remediation.md#ai-remediation). AI is not used for OT findings.
+
+The guidance includes:
 
 - **Wave**, label and **effort** — where the fix sits in a [remediation plan](remediation.md#how-plans-are-built), for example *Wave 1 · Configuration changes · effort low*.
 - **Platform** — the guidance is tailored to the detected server or language, marked *(detected)*, for example *nginx (detected)*. Choose another platform such as **Apache httpd**, **Microsoft IIS / SCHANNEL**, **OpenSSH** or **Any platform** if the detection is wrong.
@@ -121,7 +135,7 @@ Expand **How to fix** to see guidance from the built-in remediation playbook tha
 - **References** — related standards, for example *NIST SP 800-52r2*.
 
 !!! warning "Review before applying"
-    Guidance is generic for the selected platform. Test configuration changes in a non-production environment and follow your change-management process.
+    Guidance is generic for the selected platform, and AI-written guidance can be wrong. Test configuration changes in a non-production environment and follow your change-management process.
 
 ## Triage a finding
 
@@ -145,11 +159,11 @@ Without `findings.update`, the status and note are read-only.
 Findings with **Accepted risk** or **False positive** no longer count toward the asset's risk score. You cannot set a **Fixed** finding back to **Open** or **In progress** — it reopens by itself if a scan reports it again.
 
 !!! note "When findings close automatically"
-    Rescanning the same network target, OT-safe target, repository branch, host or Artifact marks findings it no longer reports as **Fixed**. PCAP captures and pull-request scans never close findings, because a capture only shows the traffic it happened to record. If part of a scan returned no data (for example SSH was unreachable), findings of that part are not closed.
+    Rescanning the same network target, OT-safe target, repository branch or host marks findings it no longer reports as **Fixed**. The same happens when you upload the same Artifact again, or import a new CBOM with the same **System** name. PCAP captures and pull-request scans never close findings, because a capture only shows the traffic it happened to record. If part of a network scan returned no data (for example SSH was unreachable), findings of that part are not closed.
 
 ## Good practice
 
-- Start with **By asset**: fix the top assets first, because the risk score already weighs severity and business context.
+- Start with **By asset**: fix the top assets first, because the asset risk score already weighs severity and business context.
 - Use **By weakness** to fix one misconfiguration across all assets in a single change.
 - Always add a **Note** with the reason and owner when you set **Accepted risk** or **False positive**, so auditors can follow the decision.
 - Rescan after a fix instead of closing findings by hand — a finding becomes **Fixed** only when the platform confirms it.
@@ -158,4 +172,4 @@ Findings with **Accepted risk** or **False positive** no longer count toward the
 
 - Turn open findings into an ordered plan in [Remediation](remediation.md).
 - Review asset risk and business context in [Assets](assets.md).
-- Check how findings affect your profiles in [Compliance](compliance.md).
+- Review compliance pack results in [Compliance](compliance.md).
