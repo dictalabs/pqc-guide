@@ -319,3 +319,20 @@
 [data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li > p:first-child .twemoji {
   color: var(--md-accent-fg-color);
 }
+
+/* ==========================================================================
+   Wide desktop layout (76.25em and wider): use the space at both sides.
+   Phones and tablets are not changed.
+   ========================================================================== */
+@media screen and (min-width: 76.25em) {
+  .md-grid { max-width: min(82rem, 100% - 2rem); }
+  .md-sidebar { width: 12.6rem; }
+  /* Keep main text lines readable. Tables, cards and images can be wider. */
+  .md-content__inner > p,
+  .md-content__inner > ul:not(.task-list),
+  .md-content__inner > ol,
+  .tabbed-block > p,
+  .tabbed-block > ul,
+  .tabbed-block > ol { max-width: 46rem; }
+  .md-footer__inner { margin: 0.2rem auto; }
+}
