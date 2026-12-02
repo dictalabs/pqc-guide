@@ -1,6 +1,6 @@
 # Security & Data Handling
 
-This page explains what QuantumShield connects to, what data it reads and keeps, and how to protect that data. Use it for your security review before you run a scan or host collection, or upload a file.
+This page explains what Quantosys connects to, what data it reads and keeps, and how to protect that data. Use it for your security review before you run a scan or host collection, or upload a file.
 
 ## At a glance
 
@@ -35,7 +35,7 @@ Get approval from the system owner before a scan or host collection. For OT devi
 | **PR-triggered scans** | Can add a pull-request webhook to a GitHub repository. |
 | **Jira and ServiceNow integrations** | Create or update records in those systems. |
 
-Deleting a host in QuantumShield does **not** remove its key from the server. Remove that line from `authorized_keys` yourself.
+Deleting a host in Quantosys does **not** remove its key from the server. Remove that line from `authorized_keys` yourself.
 
 ### Other connections
 
@@ -47,25 +47,22 @@ Deleting a host in QuantumShield does **not** remove its key from the server. Re
 
 ## AI features
 
-AI is off until someone adds an [AI model](integrations.md#ai-model) and turns it on. Scans and scores do not need it.
+AI is off until someone adds an [AI model](integrations/ai.md) and turns it on. Scans and scores do not need it.
 
 | Feature | What is sent | When it is sent |
 |---|---|---|
-| **Packs from documents** | The draft name and the text read from the document, **without redaction**. Long documents are sent in parts. | When you create a draft with **Also read it with AI** selected, or select **Read with AI** or **Run AI again**. If the model is ready and you can view integrations, **Also read it with AI** is **selected by default**. |
-| **Remediation** | Finding type, category, source, severity, algorithm, protocol, platform or product, programming language, title and description. | When someone asks AI for a fix. It can also happen **automatically** in two cases, explained below. |
+| **Packs from documents** | The draft name and the text read from the document. Before sending the text, the platform tries to replace email addresses, IPv4 addresses and PEM key or certificate blocks. **Other confidential text can still be sent.** Long documents are sent in parts. | When you create a draft with **Also read it with AI** selected, or select **Read with AI** or **Run AI again**. **Also read it with AI** is off by default. |
+| **Remediation** | Finding type, category, source, severity, algorithm, protocol, platform or product, programming language, title and description. | Only if an **Allow AI remediation** option is selected in Remediation. Then it is sent when someone selects **Remediation from AI**, and **automatically** after a plan is created. |
 | **Fetch models** and **Test** | Your API key, if you use one. **Test** also sends a short test message. | When you select the button. |
 
-Unless **Use built-in playbooks only** is selected, a ready AI model can be used automatically when there is no specific built-in or usable AI-written playbook:
+Remediation sends nothing to the AI by default. The default setting is **Use built-in playbooks only (nothing is sent to the AI)**. With either **Allow AI remediation** option, creating a plan sends requests **automatically** for up to 20 types of finding that have no built-in or AI-written playbook yet. Opening **How to fix** does not send anything by itself.
 
-- **When someone with `remediation.manage` opens How to fix** for a finding.
-- **After a remediation plan is created**, for up to 20 types of finding that have never had an AI-written playbook.
-
-Before finding details are sent, the platform tries to replace host names, IP addresses and file paths in the platform, title and description. This is automatic and **may miss some details**, such as internal names or text in other fields. OT findings and findings from OT-safe scans are not sent for AI remediation. This does not apply to the documents you upload.
+Before finding details are sent, the platform tries to replace host names, IP addresses and file paths in the platform, title and description. This is automatic and **may miss some details**, such as internal names or text in other fields. OT findings and findings from OT-safe scans are not sent for AI remediation. AI-written playbooks are used for other findings only after someone approves them.
 
 !!! warning "Before you turn on AI"
     - Get approval for the provider, its location, and how it keeps and uses your data. To keep requests on your network, use an approved model on your own server. Check where it runs and whether it sends data anywhere else.
-    - Clear **Also read it with AI** for confidential documents, and do not select **Read with AI** later.
-    - **Use built-in playbooks only** stops automatic requests, but people can still select **Remediation from AI**. To stop new requests from all AI features, select **Turn off** for the AI model in [Integrations](integrations.md#ai-model). Requests already in progress may still finish.
+    - Leave **Also read it with AI** off for confidential documents, and do not select **Read with AI** later.
+    - Check the setting in Remediation before you turn on a model. **Use built-in playbooks only** stops all AI remediation requests, including **Remediation from AI**, but not document reading. To stop new requests from all AI features, select **Turn off** for the AI model in [Integrations](integrations/ai.md). Requests already in progress may still finish.
     - AI can be wrong. Check every rule, command and setting before you use it.
 
 ## Data that is kept
@@ -130,7 +127,7 @@ Access depends on the permissions in each user's role. Give these permissions on
 | `integrations.view` | Can show integration settings, such as server addresses and email recipients. Saved passwords, tokens and Slack webhook URLs are hidden. |
 | `integrations.update` | Can change where data is sent, including the AI provider, and choose Slack and email events. |
 | `compliance.create` | Can upload regulations, send their text to a ready AI model and publish packs. |
-| `remediation.manage` | Can ask AI for fixes, change AI settings and review AI-written playbooks. Opening **How to fix** or creating a plan can also send AI requests. |
+| `remediation.manage` | Can allow AI remediation, ask AI for fixes and approve AI-written playbooks. If AI remediation is allowed, creating a plan can also send AI requests. |
 | `cbom.view` | Can show imported CBOMs and download a combined inventory of the sources the user can view. |
 | `hosts.manage` | Can change host connections and credentials, install keys and delete hosts. |
 | `hosts.collect` | Can start a collection that reads files from a host. |

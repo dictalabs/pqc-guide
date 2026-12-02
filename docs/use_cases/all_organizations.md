@@ -123,7 +123,7 @@ Finding problems is the easy part. The hard part is to turn hundreds of findings
 
 - **Who:** Security engineers, IT operations, PQC program lead
 - **Stage:** Remediate
-- **Modules:** [Remediation](../remediation.md), [Findings](../findings.md), [Integrations](../integrations.md)
+- **Modules:** [Remediation](../remediation.md), [Findings](../findings.md), [Integrations](../integrations/index.md)
 
 !!! info "Relevant regulations"
     - **USA** — OMB M-26-15: agency migration plans with priorities.
@@ -140,7 +140,7 @@ Finding problems is the easy part. The hard part is to turn hundreds of findings
 
 !!! abstract "Before you start"
     - **Permissions:** `remediation.manage`, `findings.view`; `integrations.create` to set up Jira.
-    - Optional — a Jira integration set up in [Integrations](../integrations.md).
+    - Optional — a Jira integration set up in [Integrations](../integrations/jira.md).
 
 1. In [Remediation](../remediation.md), enter a **Plan name**, for example *Q1 PQC migration*, choose the **Findings** to include and select **Create plan**.
 2. Open the plan. Tasks are ordered by wave and priority — severity, number of findings, regulatory weight and the asset's criticality, exposure and harvest-now-decrypt-later risk.
@@ -185,7 +185,7 @@ An inventory is out of date as soon as someone deploys a new server or changes a
 
 2. Create one schedule for each important network range and host.
 3. On the **Alert rules** tab, keep the defaults or adjust them — for example, warn about certificates **30** days before expiry — and select **Save rules**.
-4. Add a Slack or email integration in [Integrations](../integrations.md) if you do not have one. Then, in [Notifications](../notifications.md), choose the channels for each event under **Monitoring** and send a test message.
+4. Add a Slack or email integration in [Integrations](../integrations/slack_email.md) if you do not have one. Then, in [Notifications](../notifications.md), choose the channels for each event under **Monitoring** and send a test message.
 5. Each week, review the **Changes** tab and the **Trends** tab.
 
 **Check your result:** the **Monitoring** panel on the [Dashboard](../dashboard.md) shows open findings for the last 30 days, this week's changes and the next scheduled run.
@@ -198,7 +198,7 @@ Security operations teams work in their SIEM and ticketing tools, not in another
 
 - **Who:** SOC, ITSM owner, security engineering
 - **Stage:** Monitor
-- **Modules:** [Integrations](../integrations.md), [Monitoring](../monitoring.md)
+- **Modules:** [Integrations](../integrations/index.md), [Monitoring](../monitoring.md)
 
 !!! info "Relevant regulations"
     - **USA** — OMB M-26-15: automation for policy enforcement and compliance reporting.
@@ -215,14 +215,14 @@ Security operations teams work in their SIEM and ticketing tools, not in another
     - **Permissions:** `integrations.create`, `integrations.view`.
     - Connection details for your tool, for example the Splunk HEC URL and token or the ServiceNow instance.
 
-1. Open [Integrations](../integrations.md) and, under **Security tools (SIEM, ticketing, webhooks)**, select **+ Syslog / SIEM (CEF)**, **+ Splunk HEC**, **+ Webhook** or **+ ServiceNow**.
+1. Open [Integrations](../integrations/security_tools.md) and, under **Security tools (SIEM, ticketing, webhooks)**, select **+ Syslog / SIEM (CEF)**, **+ Splunk HEC**, **+ Webhook** or **+ ServiceNow**.
 2. Enter a **Name** and the connection fields.
 3. Under **Events**, choose the events to send — for example **New weakness**, **Weakness came back** and **Certificate expiring** — and the **Minimum severity**.
 
     ![Webhook integration](../assets/img/user-guide/integrations--webhook.png)
 
 4. Save, then select **Send test** on the new card and confirm the test event arrives.
-5. For webhooks, verify the signature of each delivery on the receiving side — see [Verify webhook signatures](../integrations.md#verify-webhook-signatures).
+5. For webhooks, verify the signature of each delivery on the receiving side — see [Verify webhook signatures](../integrations/security_tools.md#verify-webhook-signatures).
 
 **Check your result:** the next scheduled rescan that finds a change creates an event in your tool.
 

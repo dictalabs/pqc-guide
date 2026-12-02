@@ -2,7 +2,7 @@
 
 Use Notifications to choose which events are sent to each Slack and email channel. Events include completed and failed scans, host collections and analyses, as well as CBOM imports, monitoring changes and remediation updates.
 
-Jira is not set up here. Its ticket settings are in [Integrations](integrations.md). SIEM, Splunk, ServiceNow and webhook integrations also have their own event settings.
+Jira is not set up here. Its ticket settings are in [Jira](integrations/jira.md). SIEM, Splunk, ServiceNow and webhook integrations also have their own event settings.
 
 ## Accessing Notifications
 
@@ -13,7 +13,9 @@ From the sidebar, under **Administration**, select **Notifications**.
 | `integrations.view` | View the notification settings. |
 | `integrations.update` | Change the settings and send test messages. |
 
-Add at least one Slack or email integration in [Integrations](integrations.md) first. Until then, you see *No Slack or email channel yet*.
+Add at least one Slack or email integration in [Integrations](integrations/slack_email.md) first. Until then, you see *No Slack or email channel yet*.
+
+![Notifications before a channel is added](assets/img/admin-guide/notifications.png)
 
 ## Choose what to send
 
@@ -30,7 +32,7 @@ A message is sent only if the event is **On**, at least one channel is selected 
     - **Before the first save on this page or in Monitoring's Alert rules**, selections come from the integrations' scan settings and the monitoring alert settings. Some events may already be selected.
     - **After that first save**, a new channel receives nothing until you select its events here.
 
-    Slack and email cards in Integrations can still show **Scan Types** and **On complete** or **On failure**. After the first save, use this page to see what is sent.
+    The Slack and email cards in Integrations link to this page. Choose their events here.
 
 ## Events
 

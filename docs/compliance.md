@@ -124,18 +124,18 @@ Importing a pack with the same key and a **newer** version upgrades it (*Pack up
 1. On the Compliance page, select **Packs from documents**.
 2. Enter a **Pack name** and **Regulator**.
 3. Select **Choose PDF or text file**. You can use a `.pdf`, `.txt` or `.md` file of up to **30 MB**. A scanned PDF must contain readable text. If it does not, use OCR first. Text files must use UTF-8.
-4. Decide whether to use AI. Clear **Also read it with AI** if you do not want to send the document text to the AI model.
+4. Decide whether to use AI. **Also read it with AI** is off by default. Select it only if you want to send the document text to the AI model.
 5. Select **Create draft**.
 
 The platform looks for common requirements by matching known wording. If you use AI, these rules appear first, and the page updates when AI finishes. Very long documents may not be read in full. The limits are 800 PDF pages and 3 million characters. Text files without page breaks can be cut off earlier.
 
-!!! warning "The document text is sent without redaction"
-    If you use AI, the draft name and the text read from the document are sent to the [AI model](integrations.md#ai-model). If the model is ready and you can view integrations, **Also read it with AI** is **selected by default**. **Read with AI** and **Run AI again** on the draft page also send them. Check that you are allowed to share the document first.
+!!! warning "The document text is sent to the AI model"
+    If you use AI, the draft name and the text read from the document are sent to the [AI model](integrations/ai.md). Before sending the text, the platform tries to replace email addresses, IPv4 addresses and PEM key or certificate blocks. Other confidential text, such as names, internal addresses or anything in the draft name, can still be sent. **Read with AI** and **Run AI again** on the draft page also send the text. Check that you are allowed to share the document first.
 
 ### Review and publish
 
 1. Open the draft and compare each rule with the quoted text and the original document. Check the requirement, clause and severity.
-2. **Clear Accept for every rule that is wrong or that you have not checked.** Correct any details you want to keep.
+2. **Select Accept only for rules that are correct.** Correct any details you want to keep.
 3. Review **Requirements to check by hand**, if shown. These are listed only when AI is used, and they are **not** included in the pack. Also check the original document for anything that was missed.
 4. If **Set aside from the AI answer** appears, review the rejected items and the reasons.
 5. Select **Save review**, then **Publish pack**.
@@ -143,12 +143,12 @@ The platform looks for common requirements by matching known wording. If you use
 
 The pack then appears on the Compliance page. Its source shows the document, how the rules were found, who published it and the date. You cannot edit a published draft. To make a new version, upload the document again, review the rules, then publish with the same key and a higher version. The document's text stays in the draft until you delete the draft. Deleting it does not delete the published pack.
 
-!!! danger "Suggested rules are already accepted"
-    Every new rule found by text matching or AI starts with **Accept** selected. **If you publish without reviewing the rules, wrong rules can become part of the pack.**
+!!! warning "Check every rule before you accept it"
+    Every new rule found by text matching or AI starts with **Accept** cleared. Only accepted rules are published. **If you accept a rule without checking it, a wrong rule can become part of the pack.**
 
     For each AI rule, the platform checks that the quote appears in the document. This does not prove that the rule, value or meaning is correct. Ask someone who knows the regulation to review every rule.
 
-    **Run AI again** can replace AI rules and their edits. Select **Save review** first so that saved changes to rules found only by text matching are kept. Afterwards, check every rule again, including **Accept**, because new AI rules start accepted. A pack covers only the rules it contains, so passing it does not prove compliance with the whole regulation.
+    **Run AI again** can replace AI rules and their edits. Select **Save review** first so that saved changes to rules found only by text matching are kept. Afterwards, check every rule again. New AI rules start with **Accept** cleared. A pack covers only the rules it contains, so passing it does not prove compliance with the whole regulation.
 
 ## Compliance in each report { #compliance-in-each-scan-report }
 

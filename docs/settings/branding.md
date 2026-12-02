@@ -21,8 +21,8 @@ Branding is a single setting for the whole installation, not per user. It applie
 
 | Field | Example / notes |
 |---|---|
-| **Organisation name** | *Acme Security Consulting* — up to 120 characters. Shown in the report subtitle and footer. |
-| **Accent colour** | `#0b3954` (the default). Use the color picker or type a six-digit hex value. Colors the report title and header line. |
+| **Organization name** | *Acme Security Consulting* — up to 120 characters. Shown in the report subtitle and footer. |
+| **Accent color** | `#0b3954` (the default). Use the color picker or type a six-digit hex value. Colors the report title and header line. |
 | **Footer text** | *Confidential – prepared for Example Bank* — up to 200 characters. Printed at the bottom of every page. |
 | **Logo (PNG or JPEG, max 512 KB)** | Shown at the top right of the report title. SVG and other formats are not accepted. |
 
@@ -30,8 +30,8 @@ The **Report header preview** on the right shows how the title, accent color, lo
 
 ## Set up branding
 
-1. Enter the **Organisation name**.
-2. Pick the **Accent colour**, or type it, for example `#1f6f43`.
+1. Enter the **Organization name**.
+2. Pick the **Accent color**, or type it, for example `#1f6f43`.
 3. Enter the **Footer text**.
 4. Under **Logo**, choose a PNG or JPEG file. The preview updates immediately.
 5. Select **Save branding**.
@@ -42,7 +42,7 @@ The message *Branding saved — New reports use it from now on.* confirms the ch
     The logo must be a PNG or JPEG of at most 512 KB, and between 8 and 4096 pixels wide and high. Files that cannot be read as an image are rejected with a message explaining why.
 
 !!! warning "Invalid color"
-    The color must be a hex value such as `#0b3954`. Otherwise saving is refused with *The colour must look like #0b3954.*
+    The color must be a hex value such as `#0b3954`. Otherwise saving is refused with *The color must look like #0b3954.*
 
 ## Remove the logo
 

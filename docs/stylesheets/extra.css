@@ -1,7 +1,7 @@
 /* ==========================================================================
-   QuantumShield User Guide — brand theme
+   Quantosys User Guide — brand theme
    Same layout conventions as the DictaLabs CLM Admin Guide; accent taken
-   from the QuantumShield product UI (cyan #06B6D4 / ink #0F172A).
+   from the Quantosys product UI (cyan #06B6D4 / ink #0F172A).
    ========================================================================== */
 
 :root {
@@ -154,7 +154,20 @@
 .md-header__button.md-logo svg {
   height: 2.1rem;
   width: auto;
-  border-radius: 6px;
+}
+/* The first letter of the site name uses a one-letter colour font: the Quantosys Q (ring in the text colour,
+   cyan tail). It is drawn like normal text, so it stays sharp. */
+@font-face {
+  font-family: "Quantosys Q";
+  src: url("../assets/quantosys-q.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0051;
+}
+.md-header__topic:first-child .md-ellipsis { display: block; }
+.md-header__topic:first-child .md-ellipsis::first-letter {
+  font-family: "Quantosys Q", var(--md-text-font-family);
+  font-synthesis: none;
 }
 
 /* ==========================================================================

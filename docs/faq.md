@@ -77,7 +77,7 @@
 
 For the full details, see [Security & Data Handling](security.md).
 
-??? question "Does QuantumShield modify customer systems?"
+??? question "Does Quantosys modify customer systems?"
     Scanning and analysis do not change the configuration of your systems. What each module does:
 
     | Module | What happens on your systems |
@@ -113,10 +113,10 @@ For the full details, see [Security & Data Handling](security.md).
 ??? question "Does the platform send data to an AI provider?"
     Not unless someone adds an AI model and turns it on. The model can be a cloud service or run on your own server.
 
-    - **Packs from documents:** the draft name and document text are sent **without redaction** when you use AI. If the AI model is ready and you can view integrations, **Also read it with AI** is selected by default. Clear it if you do not want to send the document.
-    - **Remediation:** selected finding details can be sent when someone asks AI for a fix. Unless **Use built-in playbooks only** is selected, some requests can also happen **automatically**. The platform tries to remove host names, IP addresses and file paths, but may miss some. OT findings are not sent for AI remediation.
+    - **Packs from documents:** the draft name and document text are sent when you use AI. **Also read it with AI** is off by default. The platform tries to replace email addresses, IPv4 addresses and key or certificate blocks first, but other confidential text can still be sent.
+    - **Remediation:** nothing is sent by default. If an **Allow AI remediation** option is selected in Remediation, finding details are sent when someone selects **Remediation from AI**, and **automatically** after a plan is created. The platform tries to remove host names, IP addresses and file paths, but may miss some. OT findings are not sent for AI remediation.
 
-    **Use built-in playbooks only** stops automatic requests, but people can still ask for AI remediation. To stop new requests from all AI features, turn off the AI model in [Integrations](integrations.md#ai-model). Requests already in progress may still finish. See [AI features](security.md#ai-features).
+    **Use built-in playbooks only** in Remediation stops all AI remediation requests. To stop new requests from all AI features, turn off the AI model in [Integrations](integrations/ai.md). Requests already in progress may still finish. See [AI features](security.md#ai-features).
 
 ??? question "How are credentials protected?"
     | Credential | Protection |

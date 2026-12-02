@@ -1,6 +1,6 @@
 # Use Cases
 
-This section shows how organizations use QuantumShield to prepare for post-quantum cryptography (PQC). The use cases are grouped by industry. Each one starts with the problem, shows the regulations that apply, describes what you will have at the end, and finishes with a step-by-step walkthrough you can follow in the platform.
+This section shows how organizations use Quantosys to prepare for post-quantum cryptography (PQC). The use cases are grouped by industry. Each one starts with the problem, shows the regulations that apply, describes what you will have at the end, and finishes with a step-by-step walkthrough you can follow in the platform.
 
 ## Why act now
 
@@ -20,7 +20,7 @@ Every use case fits into one or more stages of the same journey:
 | **1. Discover** | Where is our cryptography? | [Scanner](../scanner/standard_scan.md), [Hosts](../hosts.md), [DevOps Analysis](../devops_analysis.md), [PCAP Insights](../pcap_insights.md), [Artifacts](../artifacts.md) |
 | **2. Prioritize** | What is most at risk, and what do we fix first? | [Assets](../assets.md), [Findings](../findings.md), [Dashboard](../dashboard.md) |
 | **3. Comply and report** | Do we meet our regulator's requirements, and can we prove it? | [Compliance](../compliance.md), [Reports & Exports](../reports.md) |
-| **4. Remediate** | How do we fix it, and how do we know it is fixed? | [Remediation](../remediation.md), [Integrations](../integrations.md) |
+| **4. Remediate** | How do we fix it, and how do we know it is fixed? | [Remediation](../remediation.md), [Integrations](../integrations/index.md) |
 | **5. Monitor** | Is it getting better or worse? | [Monitoring](../monitoring.md), [Dashboard](../dashboard.md) |
 
 ## Use cases by industry

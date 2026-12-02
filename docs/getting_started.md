@@ -1,6 +1,6 @@
 # Getting Started
 
-This page explains the key concepts behind QuantumShield and walks you from a fresh login to your first scan report.
+This page explains the key concepts behind Quantosys and walks you from a fresh login to your first scan report.
 
 ## Key terms
 
@@ -192,7 +192,7 @@ The **Scan Report Details** dialog shows the overall **Score** (0–10), a lette
 
 ## Recommended setup order
 
-If you're setting up QuantumShield for the first time, this order gets you from a fresh login to useful results about your PQC readiness:
+If you're setting up Quantosys for the first time, this order gets you from a fresh login to useful results about your PQC readiness:
 
 1. **[User Profile](user_profile.md)** — change the default administrator password.
 2. **[Protocol & Scoring](settings/scoring_profiles.md)** — review the default scoring profile and adjust it to your policy.
@@ -208,7 +208,7 @@ If you're setting up QuantumShield for the first time, this order gets you from 
 ### Optional
 
 - **[API Keys](settings/api_keys.md)** — only if other systems need programmatic access to the platform.
-- **[Integrations](integrations.md)** — connect Jira, Slack, Email, your SIEM, Splunk, ServiceNow, a webhook or an AI model.
+- **[Integrations](integrations/index.md)** — connect Jira, Slack, Email, your SIEM, Splunk, ServiceNow, a webhook or an AI model.
 - **[Notifications](notifications.md)** — choose which events go to each Slack and email channel.
 - **[Branding](settings/branding.md)** — put your organization's name and logo on reports.
 - **[OT-safe Scan](scanner/ot_safe_scan.md)** — only if you assess industrial devices.

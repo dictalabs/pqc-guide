@@ -11,6 +11,8 @@ From the sidebar, under **Results**, select **CBOM Import**.
 | `cbom.view` | View imported CBOMs and download the combined inventory. |
 | `cbom.import` | Import CBOMs and delete imports. You also need `cbom.view` to open the page. |
 
+![CBOM Import](assets/img/user-guide/cbom-import.png)
+
 ## Supported files
 
 | Item | Supported |

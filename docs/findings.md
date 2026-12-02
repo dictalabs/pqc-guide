@@ -117,13 +117,13 @@ Expand **How to fix** to see the remediation playbook for the finding. A label s
 | Label | Meaning |
 |---|---|
 | **Built-in playbook** | Included with the platform for this kind of finding. |
-| **General playbook** | General guidance. There is no specific playbook for this kind of finding yet. |
-| **AI-written playbook, not reviewed yet** | Written by AI. Check it before use. |
+| **General playbook** | General guidance. There is no specific playbook for this kind of finding yet. The label also says if an AI-written playbook for it is waiting for review or was rejected. |
+| **AI answer, not reviewed** | Shown after you select **Remediation from AI**. Check it before use. It is used for other findings only after someone approves it. |
 | **AI-written playbook, approved** | Written by AI and approved by a user. Still test it before use. |
 
-If an AI model is ready, users with `remediation.manage` can select **Remediation from AI** or **Ask the AI again**. This sends finding details to the model and replaces any saved AI-written playbook for that type of finding.
+If an **Allow AI remediation** option is selected in [Remediation](remediation.md#choose-how-ai-is-used) and an AI model is ready, users with `remediation.manage` can select **Remediation from AI** or **Ask the AI again**. This sends finding details to the model and replaces any saved AI-written playbook for that type of finding. The button is not shown if the AI-written playbook for that type was rejected.
 
-If only a general playbook is available, opening **How to fix** can also **send a request automatically**, unless **Use built-in playbooks only** is selected. See [AI remediation](remediation.md#ai-remediation). AI is not used for OT findings.
+Opening **How to fix** does not send anything to the AI by itself. AI is not used for OT findings.
 
 The guidance includes:
 

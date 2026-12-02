@@ -1,4 +1,4 @@
-# QuantumShield User Guide
+# Quantosys User Guide
 
 **Post-Quantum Cryptography Readiness**
 
@@ -58,9 +58,9 @@ Find, assess and improve the cryptography your organisation uses, and prepare fo
 
 ## Overview
 
-**QuantumShield** helps your organisation find the cryptography it uses, rate what it finds, check compliance and plan its move to post-quantum cryptography.
+**Quantosys** helps your organisation find the cryptography it uses, rate what it finds, check compliance and plan its move to post-quantum cryptography.
 
-A large enough quantum computer will break the public-key cryptography that protects almost all digital communication today. Preparing takes years — so it starts with knowing where that cryptography is. QuantumShield addresses this by offering:
+A large enough quantum computer will break the public-key cryptography that protects almost all digital communication today. Preparing takes years — so it starts with knowing where that cryptography is. Quantosys addresses this by offering:
 
 - **Network scanning** — assess TLS, StartTLS, SSH and IPsec on domains, IPs and subnets, or probe industrial devices safely with OT-safe mode.
 - **Source code scanning** — connect GitHub or GitLab repositories and find weak crypto, hard-coded keys and insecure libraries.
@@ -84,12 +84,12 @@ The platform collects cryptographic evidence from independent sources to help yo
 | Other tools and suppliers | **CBOM Import** | CycloneDX CBOMs | No — uploaded file |
 | Servers | **Hosts** | Certificate stores, keystores, SSH keys, crypto libraries and TLS/SSH configuration inside the server | Yes — read-only sign-in over SSH or WinRM |
 
-## Accessing QuantumShield
+## Accessing Quantosys
 
 Access the platform through a standard web browser, at the URL provided by your organisation.
 
 - **Supported browsers:** current versions of Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari.
-- **Network requirements:** your device needs HTTPS access to the QuantumShield server; make sure any VPN or firewall rules allow this.
+- **Network requirements:** your device needs HTTPS access to the Quantosys server; make sure any VPN or firewall rules allow this.
 
 ## Login
 
@@ -135,7 +135,7 @@ It is grouped into sections:
 | | **Remediation** | Remediation plans and tasks with step-by-step fix guidance — see [Remediation](remediation.md). |
 | | **Compliance** | UAE and KSA requirements checked clause by clause; assessment package — see [Compliance](compliance.md). |
 | **Administration** | **Access Management** | Users, roles and permissions — see [Users](access_management/users.md). |
-| | **Integrations** | Jira, Slack, Email, AI model, SIEM, Splunk, ServiceNow and webhooks — see [Integrations](integrations.md). |
+| | **Integrations** | Jira, Slack, Email, AI model, SIEM, Splunk, ServiceNow and webhooks — see [Integrations](integrations/index.md). |
 | | **Notifications** | Which events go to each Slack and email channel — see [Notifications](notifications.md). |
 | | **Settings** | Scoring, compliance profiles, algorithm standards, API keys and report branding — see [Settings](settings/scoring_profiles.md). |
 

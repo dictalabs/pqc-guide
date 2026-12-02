@@ -1,6 +1,6 @@
 # How Scores Are Calculated
 
-QuantumShield uses two main scores and one check. Each answers a different question, so do not compare them with each other.
+Quantosys uses two main scores and one check. Each answers a different question, so do not compare them with each other.
 
 | Measure | Question it answers | Scale | Better when |
 |---|---|---|---|

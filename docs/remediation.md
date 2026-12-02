@@ -49,7 +49,7 @@ Only **Open** and **In progress** findings are included; findings marked **Fixed
 
 ## Plans
 
-Each plan is shown as a card with its name, creation date, progress (%) and number of actions. Select a card to open the plan. If an AI model is ready, creating a plan can also **send AI requests automatically**. See [AI remediation](#ai-remediation). When there are no plans you see *No plans yet — Create a plan from the open findings.*
+Each plan is shown as a card with its name, creation date, progress (%) and number of actions. Select a card to open the plan. If AI remediation is allowed and an AI model is ready, creating a plan can also **send AI requests automatically**. See [AI remediation](#ai-remediation). When there are no plans you see *No plans yet — Create a plan from the open findings.*
 
 The open plan shows:
 
@@ -149,46 +149,45 @@ Tasks for the same network target, OT-safe target, repository branch or host sha
 
 ## AI remediation
 
-You can use an AI model to write playbooks. First, add one in [Integrations](integrations.md#ai-model) and turn it on. Read [AI features](security.md#ai-features) to see what can be sent to the model. AI is not used for OT findings.
+You can use an AI model to write playbooks. This helps most for types of finding that have no specific built-in playbook. First, add a model in [Integrations](integrations/ai.md) and turn it on. Read [AI features](security.md#ai-features) to see what can be sent to the model. AI is not used for OT findings.
 
 ### Choose how AI is used
 
 With `remediation.manage`, go to **Settings** and choose an option under **When a finding has no playbook**:
 
-| Option | Which playbook is used | Automatic AI requests |
+| Option | Which playbook is used | AI requests |
 |---|---|---|
-| **Ask the AI (built-in playbooks first)** (default) | A specific built-in playbook. If there isn't one, a saved AI-written playbook. If neither exists, the general playbook until AI writes one. | Yes, when there is no specific built-in or usable AI-written playbook |
-| **Prefer AI-written playbooks** | A saved AI-written playbook, even if a specific built-in one exists. If there isn't one, the matching built-in or general playbook. | Yes, when there is no specific built-in or usable AI-written playbook |
-| **Use built-in playbooks only** | Built-in and general playbooks. | No, but people can still select **Remediation from AI**. This shows and saves the answer, but the platform goes back to built-in and general playbooks the next time guidance is loaded. |
+| **Use built-in playbooks only (nothing is sent to the AI)** (default) | Built-in and general playbooks. | None. **Remediation from AI** is not shown. |
+| **Allow AI remediation (built-in playbooks first)** | A specific built-in playbook. If there isn't one, an approved AI-written playbook. If neither exists, the general playbook. | When someone selects **Remediation from AI**, and automatically after a plan is created. |
+| **Allow AI remediation and prefer approved AI playbooks** | An approved AI-written playbook, even if a specific built-in one exists. If there isn't one, the built-in or general playbook. | The same as the option above. |
 
-!!! warning "Requests can start automatically"
-    If the AI model is ready, either of the first two options can send finding details without anyone selecting an AI button. This can happen when:
+Below the setting, the page shows which AI model is used. If there is no AI model, only built-in and general playbooks are used.
 
-    - a user with `remediation.manage` opens **How to fix** for a finding;
-    - someone creates a plan. AI can then write playbooks in the background for up to 20 types of finding that have never had an AI-written playbook.
+!!! warning "Creating a plan can send requests automatically"
+    With either **Allow AI remediation** option and a ready AI model, creating a plan sends finding details without anyone selecting an AI button. AI then writes playbooks in the background for up to 20 types of finding in the plan that have no built-in or AI-written playbook yet. These requests can cost money.
 
-    These requests can also cost money. If you do not want automatic requests, select **Use built-in playbooks only** **before** you turn on the AI model. To stop new requests from all AI features, turn off the model in [Integrations](integrations.md#ai-model). Requests already in progress may still finish, and saved playbooks can still be used with the first two options.
+    Opening **How to fix** does not send anything by itself. To stop all new AI remediation requests, select **Use built-in playbooks only**. To stop new requests from all AI features, turn off the model in [Integrations](integrations/ai.md). Requests already in progress may still finish.
 
-AI writes one playbook for each **type** of finding, and later findings of that type can use it. The platform does not apply the changes to your systems.
+AI writes one playbook for each **type** of finding. A new playbook starts as **Not reviewed**. The person who selected **Remediation from AI** sees the answer, marked as not reviewed. For other findings, plans, tasks and issues created with **Push to Jira**, it is used **only after someone approves it**. The platform does not apply the changes to your systems.
 
 ### Review AI-written playbooks
 
-**AI-written playbooks** appears at the bottom of the page when there is at least one. Open it, then select a playbook title to see the risk, target, steps and configuration. To see its commands, verification and rollback steps, open **How to fix** for a matching finding when this playbook is in use. Check these parts too before you approve it.
+**AI-written playbooks** appears at the bottom of the page when there is at least one. Open it, then select a playbook title to see the risk, target, steps and configuration. Its commands, verification and rollback steps are shown in **How to fix** to the person who asked for it. Check these parts too before you approve it.
 
 | Action | What happens |
 |---|---|
-| **Approve** | Marks the playbook as reviewed. |
-| **Reject** | The playbook is no longer used. |
-| Delete (bin icon) | Deletes the playbook. AI can write a new one when it is needed. |
+| **Approve** | The playbook can be used for other findings of the same type, if an **Allow AI remediation** option is selected. |
+| **Reject** | The playbook is not used. AI cannot write a new one for this type of finding until the rejected playbook is deleted. |
+| Delete (bin icon) | Deletes the playbook. AI can write a new one the next time it is needed. |
 
-!!! warning "Playbooks can be used before they are reviewed"
-    With the first two options, a playbook marked **Not reviewed** can be used in guidance, new plans, tasks and issues created with **Push to Jira**. Review it before anyone follows it. **Approved** means someone reviewed it, not that it has been tested.
+!!! warning "Review before you approve"
+    **Approved** means someone reviewed the playbook, not that it has been tested. Test the steps and commands before anyone follows them.
 
-    **Reject does not stop new requests.** **Remediation from AI** can write a new version. This can also happen automatically when there is no specific built-in playbook and a user with `remediation.manage` opens **How to fix**. **Ask the AI again** can also replace an approved playbook. Each new version goes back to **Not reviewed**, so check the list regularly.
+    **Ask the AI again** replaces the saved playbook for that type of finding, even an approved one. The new version goes back to **Not reviewed** and is not used for other findings until someone approves it again.
 
 ## Jira
 
-**Push to Jira** creates an issue for the task in the project of your active Jira integration. Set it up first under [Integrations](integrations.md) with the **Jira Instance URL**, **Jira Email**, **API Token**, **Project Key** and **Issue Type**; otherwise you see *No active Jira integration is configured.*
+**Push to Jira** creates an issue for the task in the project of your active Jira integration. Set it up first under [Integrations](integrations/jira.md) with the **Jira Instance URL**, **Jira Email**, **API Token**, **Project Key** and **Issue Type**; otherwise you see *No active Jira integration is configured.*
 
 The issue contains:
 

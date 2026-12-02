@@ -33,7 +33,7 @@ A client asks for a PQC readiness assessment against their national requirements
     - A signed scope and rules of engagement from the client: domains, IP ranges, servers, read-only accounts and, for OT, the approved methods and time windows.
     - Your logo as PNG or JPEG, at most 512 KB.
 
-1. **Brand the reports.** In **Settings → Branding**, enter the **Organisation name**, **Accent colour**, **Footer text** (for example *Confidential – prepared for Example Bank*) and upload the **Logo**. Select **Save branding**.
+1. **Brand the reports.** In **Settings → Branding**, enter the **Organization name**, **Accent color**, **Footer text** (for example *Confidential – prepared for Example Bank*) and upload the **Logo**. Select **Save branding**.
 
     ![Branding](../assets/img/admin-guide/settings--branding.png)
 
@@ -60,7 +60,7 @@ After the assessment, the client wants ongoing support: regular rescans, alerts 
 
 - **Who:** MSSP analyst, service manager
 - **Stage:** Remediate, Monitor
-- **Modules:** [Monitoring](../monitoring.md), [Integrations](../integrations.md), [Remediation](../remediation.md), [Dashboard](../dashboard.md)
+- **Modules:** [Monitoring](../monitoring.md), [Integrations](../integrations/index.md), [Remediation](../remediation.md), [Dashboard](../dashboard.md)
 
 !!! info "Relevant regulations"
     - **USA** — OMB M-26-15 and **UAE** — National Encryption Policy: an inventory that is kept up to date.
@@ -78,7 +78,7 @@ After the assessment, the client wants ongoing support: regular rescans, alerts 
     **Permissions:** `monitoring.manage`, `scan.scan`, `hosts.collect`, `integrations.view`, `integrations.create`, `integrations.update`, `remediation.manage`.
 
 1. In [Monitoring](../monitoring.md), create schedules for the client's networks and servers — see [Keep the inventory current](all_organizations.md#5-keep-the-inventory-current-and-catch-expiring-certificates).
-2. In [Integrations](../integrations.md), connect your SOC tool (SIEM, Splunk or webhook) or the client's ServiceNow, and Slack or email. Then choose the Slack and email alerts in [Notifications](../notifications.md).
+2. In [Integrations](../integrations/index.md), connect your SOC tool (SIEM, Splunk or webhook) or the client's ServiceNow, and Slack or email. Then choose the Slack and email alerts in [Notifications](../notifications.md).
 3. Work the remediation plan with the client's teams; use **Push to Jira**, then **Mark fixed** or **Verify now** after each fix — see [Fix, track and verify](all_organizations.md#4-fix-track-and-verify).
 4. Each month, record the **Dashboard** measures and send the client the **Quantum risk and action plan** report and the plan's progress.
 

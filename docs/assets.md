@@ -191,4 +191,4 @@ Select **Export CSV** to download all assets with their context plus `risk_score
 
 ## Next step
 
-Open the highest-risk asset's findings in [Findings](findings.md), and send risk changes to your SOC tools from [Integrations](integrations.md).
+Open the highest-risk asset's findings in [Findings](findings.md), and send risk changes to your SOC tools from [Integrations](integrations/security_tools.md).

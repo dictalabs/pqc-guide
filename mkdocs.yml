@@ -1,5 +1,5 @@
-site_name: QuantumShield User Guide
-site_description: QuantumShield User Guide. Post-Quantum Cryptography Readiness, by DictaLabs.
+site_name: Quantosys User Guide
+site_description: Quantosys User Guide. Post-Quantum Cryptography Readiness, by DictaLabs.
 site_author: DictaLabs
 site_url: https://dictalabs.github.io/pqc-guide/
 copyright: "&copy; 2026 Dictalabs. All rights reserved."
@@ -7,7 +7,7 @@ copyright: "&copy; 2026 Dictalabs. All rights reserved."
 theme:
   name: material
   language: en
-  logo: assets/favicon.png
+  logo: assets/logo.svg
   favicon: assets/favicon.png
   font:
     text: Inter
@@ -117,7 +117,12 @@ nav:
       - Access Management:
           - Users: access_management/users.md
           - Roles & Permissions: access_management/roles.md
-      - Integrations: integrations.md
+      - Integrations:
+          - Overview: integrations/index.md
+          - Jira: integrations/jira.md
+          - Slack & Email: integrations/slack_email.md
+          - AI Model: integrations/ai.md
+          - SIEM & Other Tools: integrations/security_tools.md
       - Notifications: notifications.md
       - Settings:
           - Protocol & Scoring: settings/scoring_profiles.md
