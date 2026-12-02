@@ -1,0 +1,3643 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quantosys User Guide. Post-Quantum Cryptography Readiness, by DictaLabs.">
+      
+      
+        <meta name="author" content="DictaLabs">
+      
+      
+        <link rel="canonical" href="https://dictalabs.github.io/pqc-guide/hosts/">
+      
+      
+        <link rel="prev" href="../artifacts/">
+      
+      
+        <link rel="next" href="../monitoring/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Hosts - Quantosys User Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hosts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantosys User Guide" class="md-header__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantosys User Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hosts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="cyan" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantosys User Guide" class="md-nav__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    Quantosys User Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/all_organizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every Organization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/government/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Government &amp; Public Sector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/banking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banking, Payments &amp; Insurance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/critical_infrastructure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy, Utilities &amp; Manufacturing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/software_vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software &amp; Technology Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/consultants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultants &amp; Service Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scans
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scans
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanner
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/standard_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/ot_safe_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OT-safe Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/scan_history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan History &amp; Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devops_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pcap_insights/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCAP Insights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosts
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#accessing-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessing Hosts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#system-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prepare-the-target-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare the target host
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-collected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is collected
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What is collected">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and scripts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#private-keys-and-sensitive-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private keys and sensitive files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-connections-are-trusted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How connections are trusted
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How connections are trusted">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-host-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH host keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#winrm-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WinRM certificates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-credentials-are-protected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How credentials are protected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a host
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add a host">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#credential-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credential options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-the-scanner-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the scanner key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install the scanner key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rotate-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotate the key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-a-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run a collection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial-and-failed-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial and failed collections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partial and failed collections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edit-or-delete-a-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edit or delete a host
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-for-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist for production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Results
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cbom_import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CBOM Import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remediation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remediation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports &amp; Exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Scores Are Calculated
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1">
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Management
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access Management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_management/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_management/roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles &amp; Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/jira/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jira
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/slack_email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slack &amp; Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/security_tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM &amp; Other Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4">
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/scoring_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol &amp; Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/compliance_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/api_keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/branding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security &amp; Data Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user_profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#accessing-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessing Hosts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#system-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prepare-the-target-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare the target host
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-collected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is collected
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What is collected">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and scripts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#private-keys-and-sensitive-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private keys and sensitive files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-connections-are-trusted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How connections are trusted
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How connections are trusted">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-host-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH host keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#winrm-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WinRM certificates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-credentials-are-protected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How credentials are protected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a host
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add a host">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#credential-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credential options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-the-scanner-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the scanner key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install the scanner key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rotate-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotate the key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-a-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run a collection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial-and-failed-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial and failed collections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partial and failed collections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#common-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edit-or-delete-a-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edit or delete a host
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-for-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist for production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="hosts">Hosts<a class="headerlink" href="#hosts" title="Permanent link">¶</a></h1>
+<p>Hosts finds the cryptography <em>inside</em> your servers, including certificates, <abbr title="Secure Shell">SSH</abbr> keys, crypto libraries and <abbr title="Transport Layer Security">TLS</abbr>/<abbr title="Secure Shell">SSH</abbr> settings. A network scan sees only what a server offers on the network. A host collection can also find certificates and keys stored on the server, and libraries that are out of support.</p>
+<p>You do not need to install an agent. The platform signs in over <abbr title="Secure Shell">SSH</abbr> (Linux) or WinRM (Windows), runs a fixed set of read-only checks, disconnects and analyzes the data. This is called a <strong>host collection</strong>. Some screens use the name <strong>Host discovery</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Changes to the server</strong></td>
+<td>A collection does not change files or settings. It creates normal sign-in and activity logs. <strong>Install key</strong> and <strong>Rotate key</strong> update <code>~/.ssh/authorized_keys</code>, but only when you choose to use them.</td>
+</tr>
+<tr>
+<td><strong>Administrator access</strong></td>
+<td>Linux collections do not use <code>sudo</code> or need root access. On Windows, start with an account that is not an administrator and <a href="#prepare-the-target-host">test its access</a>.</td>
+</tr>
+<tr>
+<td><strong>Private keys</strong></td>
+<td>They are not needed. See <a href="#private-keys-and-sensitive-files">how key files are handled</a>.</td>
+</tr>
+<tr>
+<td><strong>Server identity</strong></td>
+<td><abbr title="Secure Shell">SSH</abbr> uses a fingerprint or a saved host key. WinRM over HTTPS uses a certificate. See <a href="#how-connections-are-trusted">How connections are trusted</a>.</td>
+</tr>
+<tr>
+<td><strong>Partial results</strong></td>
+<td>A collection can finish even if some files cannot be read. See <a href="#partial-and-failed-collections">Partial and failed collections</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="accessing-hosts">Accessing Hosts<a class="headerlink" href="#accessing-hosts" title="Permanent link">¶</a></h2>
+<p>From the sidebar, under <strong>Scans</strong>, select <strong>Hosts</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hosts.view</code></td>
+<td>View hosts and their results.</td>
+</tr>
+<tr>
+<td><code>hosts.manage</code></td>
+<td>Add, edit and delete hosts and their credentials, and install or rotate scanner keys.</td>
+</tr>
+<tr>
+<td><code>hosts.collect</code></td>
+<td>Run collections.</td>
+</tr>
+</tbody>
+</table>
+<p>To use the page, you need <code>hosts.view</code> as well as the permission for the action.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../assets/img/user-guide/hosts.png" data-desc-position="bottom"><img alt="Hosts" src="../assets/img/user-guide/hosts.png"></a></p>
+<p>The <strong>Hosts (n)</strong> list shows every host:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Host</strong></td>
+<td>The name you gave the host, with <code>user@address:port</code> below it. Select the name to open the host's details.</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td><strong>Linux (<abbr title="Secure Shell">SSH</abbr>)</strong> or <strong>Windows (WinRM)</strong>.</td>
+</tr>
+<tr>
+<td><strong>Last collection</strong></td>
+<td>Status of the latest collection (<strong>Queued</strong>, <strong>Collecting</strong>, <strong>Completed</strong> or <strong>Failed</strong>) and its time, or <em>Never</em>.</td>
+</tr>
+<tr>
+<td><strong>Grade</strong></td>
+<td>Letter grade based on the latest collection's <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score.</td>
+</tr>
+<tr>
+<td><strong>Weaknesses</strong></td>
+<td>Number of weaknesses found by the latest collection.</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td><strong>Collect</strong>, <strong>Edit</strong> and <strong>Delete</strong>, depending on your permissions.</td>
+</tr>
+</tbody>
+</table>
+<p>When no hosts exist you see <em>No hosts yet</em>.</p>
+<h2 id="system-requirements">System requirements<a class="headerlink" href="#system-requirements" title="Permanent link">¶</a></h2>
+<p>Collections depend on the features below, not only on the operating system version. These tables show <strong>technical requirements and expected results</strong>. They are not a list of certified versions. Before you roll this out, confirm your versions with your provider and run a test collection on each type of server.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><abbr title="Secure Shell">SSH</abbr></strong></td>
+<td>An <abbr title="Secure Shell">SSH</abbr> server that lets the account run commands. An SFTP-only account, a forced command or a shell that blocks commands will not work. Very old servers may not have an <abbr title="Secure Shell">SSH</abbr> algorithm that the platform can use.</td>
+</tr>
+<tr>
+<td><strong>Basic commands</strong></td>
+<td><code>sh</code>, <code>find</code>, <code>stat</code>, <code>grep</code>, <code>sed</code>, <code>cat</code>, <code>head</code>, <code>echo</code> and <code>uname</code>. <code>stat</code> must support the <code>-c</code> option, as in GNU coreutils and BusyBox.</td>
+</tr>
+<tr>
+<td><strong>Package inventory</strong></td>
+<td><code>dpkg-query</code>, <code>rpm</code> or <code>apk</code>. Without one of these, files can still be checked, but there is no package inventory.</td>
+</tr>
+<tr>
+<td><strong>Version details</strong></td>
+<td>Optional: <code>openssl</code> and <code>ssh</code>. Without them, some version details are missing.</td>
+</tr>
+</tbody>
+</table>
+<p>Package names are recognized for these Linux families:</p>
+<table>
+<thead>
+<tr>
+<th>Linux family</th>
+<th>Package tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Debian and Ubuntu</strong></td>
+<td><code>dpkg-query</code></td>
+</tr>
+<tr>
+<td><strong>Red Hat Enterprise Linux (RHEL) and SUSE</strong></td>
+<td><code>rpm</code></td>
+</tr>
+<tr>
+<td><strong>Alpine Linux</strong></td>
+<td><code>apk</code></td>
+</tr>
+</tbody>
+</table>
+<p>Other distributions that use the same tools and package names may also work, so test them first. Some crypto packages may not be recognized on any distribution.</p>
+<div class="admonition note">
+<p class="admonition-title">Other Unix systems</p>
+<p>Before you add an AIX, Solaris, BSD or macOS system, confirm with your provider that it is supported.</p>
+</div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WinRM</strong></td>
+<td>Remote command access (WinRS) must be allowed. HTTPS on port <code>5986</code> is recommended.</td>
+</tr>
+<tr>
+<td><strong>Sign-in</strong></td>
+<td>A local or domain account that can use a password with <strong>NTLM</strong>. Kerberos, Basic and certificate sign-in are not used. If your organization blocks NTLM, this collection method will not work.</td>
+</tr>
+<tr>
+<td><strong>PowerShell</strong></td>
+<td>Windows PowerShell <strong>3.0 or later</strong> (<code>powershell.exe</code>). PowerShell 7 does not replace it.</td>
+</tr>
+<tr>
+<td><strong>Security controls</strong></td>
+<td>The script must be allowed to run. Constrained Language Mode, application control and endpoint security can block all or part of it.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Windows Server version</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2016, 2019, 2022 and 2025</strong></td>
+<td>Windows PowerShell is included. Cipher suites are read with <code>Get-TlsCipherSuite</code>.</td>
+</tr>
+<tr>
+<td><strong>2012 and 2012 R2</strong></td>
+<td>Windows PowerShell is included. If <code>Get-TlsCipherSuite</code> is not available, the cipher suite list comes from Group Policy, if it is set.</td>
+</tr>
+<tr>
+<td><strong>2008 R2</strong></td>
+<td>Needs an upgrade to Windows PowerShell 3.0 or later. Confirm it with your provider first.</td>
+</tr>
+<tr>
+<td><strong>Nano Server</strong></td>
+<td>Does not include Windows PowerShell, so it cannot be collected.</td>
+</tr>
+</tbody>
+</table>
+<p>Use a <a href="../scanner/standard_scan/">network scan</a> to check which <abbr title="Transport Layer Security">TLS</abbr> versions each service offers.</p>
+</div>
+</div>
+</div>
+<h2 id="prepare-the-target-host">Prepare the target host<a class="headerlink" href="#prepare-the-target-host" title="Permanent link">¶</a></h2>
+<p>Use a <strong>separate account for collections</strong>. Do not use a person's account, or give it root or administrator access only to get more results.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><strong>Network:</strong> allow the platform to connect to the server's <abbr title="Secure Shell">SSH</abbr> port (<code>22</code> by default).</p>
+<table>
+<thead>
+<tr>
+<th>Access needed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><abbr title="Secure Shell">SSH</abbr> sign-in that can run commands</strong></td>
+<td>To run the <a href="#commands-and-scripts">collection commands</a>.</td>
+</tr>
+<tr>
+<td><strong>Run the basic commands</strong> listed above</td>
+<td>To find, check and read files.</td>
+</tr>
+<tr>
+<td><strong>Read the package database</strong></td>
+<td>To find crypto packages.</td>
+</tr>
+<tr>
+<td><strong>Open folders:</strong> read and execute (<code>r-x</code>) on folders being checked, and execute (<code>x</code>) on their parent folders</td>
+<td>To find files.</td>
+</tr>
+<tr>
+<td><strong>Read files</strong></td>
+<td>To check certificates, settings and <abbr title="Secure Shell">SSH</abbr> public keys.</td>
+</tr>
+<tr>
+<td><strong>Read text private keys</strong> (optional)</td>
+<td>To find their header on the server.</td>
+</tr>
+<tr>
+<td><strong>Write to its own <code>~/.ssh</code></strong></td>
+<td>Only for <strong>Install key</strong> and <strong>Rotate key</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>By default, <code>.jks</code>, <code>.keystore</code>, <code>.jceks</code> and <code>.bks</code> files are listed but not opened. The account needs access to their folders, but does not need to read the files. It needs to read them only if you turn on <strong>Read keystore certificates</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Limit access to private keys</p>
+<p>Give the account access to a private key only if you need to identify it and the owner approves. Do not give it access to files that must not leave the server.</p>
+</div>
+<p><strong>Example: create an account on Debian, Ubuntu or Red Hat-based Linux</strong></p>
+<p>Check this with your Linux administrator first. Some servers block <abbr title="Secure Shell">SSH</abbr> for accounts with a locked password, even when they use a key.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>useradd<span class="w"> </span>--create-home<span class="w"> </span>--shell<span class="w"> </span>/bin/sh<span class="w"> </span>pqc-scan
+</code></pre></div>
+<p>Allow access only to the folders and files you need. Then run this command to find folders the account cannot open:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>pqc-scan<span class="w"> </span>find<span class="w"> </span>/etc/ssl<span class="w"> </span>/etc/pki<span class="w"> </span>/etc/ssh<span class="w"> </span>/etc/nginx<span class="w"> </span>/etc/apache2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/etc/httpd<span class="w"> </span>/opt<span class="w"> </span>/srv<span class="w"> </span>/home<span class="w"> </span>-xdev<span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">6</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>&gt;/dev/null
+</code></pre></div>
+<p><em>Permission denied</em> shows a folder that cannot be checked. <em>No such file or directory</em> means the folder is not on that server. Some access may be blocked on purpose. Add any other <a href="#linux-data">folders you need</a> to the command. It checks folders, not whether the account can read each file. Security rules can also be different over <abbr title="Secure Shell">SSH</abbr>, so run a test collection as well.</p>
+</div>
+<div class="tabbed-block">
+<p><strong>Network:</strong> allow the platform to connect to the WinRM HTTPS port (<code>5986</code> by default). Use a certificate that the platform trusts and that matches the host's address in the platform.</p>
+<table>
+<thead>
+<tr>
+<th>Access needed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WinRM sign-in and remote commands</strong></td>
+<td>To connect and start <code>powershell.exe</code>.</td>
+</tr>
+<tr>
+<td><strong>Read certificate stores</strong> under <code>Cert:\LocalMachine</code></td>
+<td>To read public certificates.</td>
+</tr>
+<tr>
+<td><strong>Read the <a href="#windows-data">registry settings</a></strong></td>
+<td>To check <abbr title="Transport Layer Security">TLS</abbr> and .NET settings, and cipher suite policy when needed.</td>
+</tr>
+<tr>
+<td><strong>Read <code>Win32_OperatingSystem</code></strong> in <code>root\cimv2</code> through CIM/WMI</td>
+<td>To find the Windows name, version and build.</td>
+</tr>
+<tr>
+<td><strong>Use <code>Get-TlsCipherSuite</code></strong>, if available</td>
+<td>To read cipher suites.</td>
+</tr>
+</tbody>
+</table>
+<p>The account does not need permission to use or export private keys. Start with the local <strong>Remote Management Users</strong> group, then test its access. Your Windows policies may also require WinRS permission or <strong>Enable Account</strong> and <strong>Remote Enable</strong> on the <code>root\cimv2</code> WMI namespace. Give access only where needed. The right setup depends on your policies, so do not add the account to <strong>Administrators</strong> only to get more results.</p>
+<p><strong>Example: add a local account to the group</strong> (run on the server as an administrator, after you create the account)</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Add-LocalGroupMember</span> <span class="n">-Group</span> <span class="s2">"Remote Management Users"</span> <span class="n">-Member</span> <span class="s2">"pqc-scan"</span>
+</code></pre></div>
+<p>This command is not available on every Windows version. If it does not work, use your normal tool for managing groups. Then run this test from an approved Windows computer. It asks for the password:</p>
+<div class="highlight"><pre><span></span><code><span class="n">winrs</span> <span class="n">-r</span><span class="p">:</span><span class="n">https</span><span class="p">://</span><span class="n">web01</span><span class="p">.</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">:</span><span class="n">5986</span> <span class="n">-u</span><span class="p">:</span><span class="n">pqc-scan</span> <span class="n">powershell</span> <span class="n">-NoProfile</span> <span class="n">-Command</span> <span class="s2">"(Get-CimInstance Win32_OperatingSystem).BuildNumber"</span>
+</code></pre></div>
+<p>A build number shows that the account can use WinRM and read Windows details. It does not check NTLM from the platform, the certificate stores or the registry. Run a test collection and compare its results with the server.</p>
+<p>Let your security team know before the first collection. The script runs as an <strong>encoded PowerShell command</strong>, which can trigger a security alert. Do not turn off your security controls. Ask the team to review the activity and approve only what is needed.</p>
+</div>
+</div>
+</div>
+<h2 id="what-is-collected">What is collected<a class="headerlink" href="#what-is-collected" title="Permanent link">¶</a></h2>
+<h3 id="linux-data">Linux data<a class="headerlink" href="#linux-data" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System</strong></td>
+<td>Operating system, kernel, CPU type, OpenSSL and <abbr title="Secure Shell">SSH</abbr> client versions, and the system crypto policy, when available.</td>
+</tr>
+<tr>
+<td><strong>Packages</strong></td>
+<td>The <strong>full list of package names and versions</strong> is sent to the platform. Only recognized crypto packages are kept in the results. Some are also checked for support dates and whether the version can support post-quantum cryptography.</td>
+</tr>
+<tr>
+<td><strong>Files</strong></td>
+<td>Path, owner, permissions and size of matching files. Selected files are copied and checked for certificates, <abbr title="Secure Shell">SSH</abbr> public keys and supported crypto settings.</td>
+</tr>
+<tr>
+<td><strong>Private keys</strong></td>
+<td>Path, owner, permissions and whether the key is encrypted, if known, for private keys found by the checks below. The key type and size are not recorded.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Folders checked:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Folders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Certificates and system settings</strong></td>
+<td><code>/etc/ssl</code>, <code>/etc/pki</code>, <code>/etc/letsencrypt/archive</code>, <code>/etc/crypto-policies</code>, <code>/etc/openldap</code></td>
+</tr>
+<tr>
+<td><strong><abbr title="Secure Shell">SSH</abbr></strong></td>
+<td><code>/etc/ssh</code>, <code>/root/.ssh</code>, <code>/home</code></td>
+</tr>
+<tr>
+<td><strong>Web and load balancers</strong></td>
+<td><code>/etc/nginx</code>, <code>/etc/apache2</code>, <code>/etc/httpd</code>, <code>/etc/haproxy</code>, <code>/etc/lighttpd</code></td>
+</tr>
+<tr>
+<td><strong>Mail</strong></td>
+<td><code>/etc/postfix</code>, <code>/etc/dovecot</code></td>
+</tr>
+<tr>
+<td><strong>VPN</strong></td>
+<td><code>/etc/strongswan</code>, <code>/etc/strongswan.d</code>, <code>/etc/ipsec.d</code>, <code>/etc/swanctl</code>, <code>/etc/openvpn</code></td>
+</tr>
+<tr>
+<td><strong>MQTT</strong></td>
+<td><code>/etc/mosquitto</code></td>
+</tr>
+<tr>
+<td><strong>Applications</strong></td>
+<td><code>/usr/local/etc</code>, <code>/opt</code>, <code>/srv</code></td>
+</tr>
+</tbody>
+</table>
+<p>You cannot add or remove folders in the platform. To keep data out of a collection, do not give the account access to it.</p>
+<p><strong>File names checked:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Certificates and keys</strong></td>
+<td><code>*.pem</code>, <code>*.crt</code>, <code>*.cer</code>, <code>*.der</code>, <code>*.p7b</code>, <code>*.key</code>, <code>*.p12</code>, <code>*.pfx</code>, <code>*_key</code></td>
+</tr>
+<tr>
+<td><strong>Keystores</strong></td>
+<td><code>*.jks</code>, <code>*.keystore</code>, <code>*.jceks</code>, <code>*.bks</code>, <code>*.truststore</code></td>
+</tr>
+<tr>
+<td><strong><abbr title="Secure Shell">SSH</abbr></strong></td>
+<td><code>*.pub</code>, <code>authorized_keys</code>, <code>authorized_keys2</code>, <code>id_rsa</code>, <code>id_dsa</code>, <code>id_ecdsa</code>, <code>id_ed25519</code>, <code>sshd_config</code>, <code>ssh_config</code></td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td><code>*.conf</code> and <code>*.cnf</code>, only in the areas below</td>
+</tr>
+</tbody>
+</table>
+<p><code>.conf</code> and <code>.cnf</code> files are included from:</p>
+<ul>
+<li>the <abbr title="Secure Shell">SSH</abbr>, web, mail, VPN and MQTT folders under <code>/etc</code>;</li>
+<li><code>/etc/ssl</code>, <code>/etc/pki/tls</code>, <code>/etc/crypto-policies</code>, <code>/etc/openldap</code> and <code>/usr/local/etc</code>.</li>
+</ul>
+<p>They are not included from <code>/opt</code>, <code>/srv</code>, <code>/home</code> or <code>/root/.ssh</code>. Not every file that is read has settings the platform can understand.</p>
+<p>By default, <code>/etc/ssl/certs</code>, <code>/etc/pki/ca-trust</code> and the system CA bundle files in <code>/etc/pki/tls/certs</code> are left out. To include matching files, including your own certificates in these folders, turn on <strong>Include the operating system's public CA trust store</strong>.</p>
+<p><strong>Limits:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>What happens when it is reached</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6</strong> folder levels below each starting folder, on the same file system</td>
+<td>Deeper files and files on other mounted drives are not included.</td>
+</tr>
+<tr>
+<td>Regular files <strong>smaller than 2 MB</strong></td>
+<td>Larger files and symbolic links are not included. A linked file is included if its real location is checked and it meets the other limits.</td>
+</tr>
+<tr>
+<td>First <strong>2,000</strong> matching files, before some are left out</td>
+<td>Other files are not included.</td>
+</tr>
+<tr>
+<td>Up to <strong>400</strong> selected files copied, <strong>64 MB</strong> in total</td>
+<td>Files over these limits are listed as skipped. Each collection shows up to <strong>200</strong> unread or skipped files.</td>
+</tr>
+<tr>
+<td><strong>120 seconds</strong> for the file search and <strong>60 seconds</strong> for each other command</td>
+<td>The whole collection usually fails if a time limit is reached.</td>
+</tr>
+</tbody>
+</table>
+<p>Up to 6 files are read at the same time. Run the first collection outside busy hours and check its effect on the server.</p>
+<h3 id="windows-data">Windows data<a class="headerlink" href="#windows-data" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System</strong></td>
+<td>Windows name, version and build from <code>Win32_OperatingSystem</code>.</td>
+</tr>
+<tr>
+<td><strong>Certificates</strong></td>
+<td>Public certificates from the <strong>My</strong>, <strong>WebHosting</strong>, <strong>Remote Desktop</strong>, <strong>CA</strong> and <strong>TrustedPublisher</strong> stores in <code>Cert:\LocalMachine</code>. For each certificate, the platform records its store, thumbprint and whether it has a private key.</td>
+</tr>
+<tr>
+<td><strong>Public CA certificates</strong> (optional)</td>
+<td>The <strong>Root</strong> and <strong>AuthRoot</strong> stores, if you turn on <strong>Include the operating system's public CA trust store</strong>.</td>
+</tr>
+<tr>
+<td><strong><abbr title="Transport Layer Security">TLS</abbr> versions</strong></td>
+<td>Server settings for SSL 2.0 to <abbr title="Transport Layer Security">TLS</abbr> 1.3 under <code>HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols</code>.</td>
+</tr>
+<tr>
+<td><strong>Cipher suites</strong></td>
+<td><code>Get-TlsCipherSuite</code>. If it is not available, <code>HKLM:\SOFTWARE\Policies\Microsoft\Cryptography\Configuration\SSL\00010002</code>.</td>
+</tr>
+<tr>
+<td><strong>.NET</strong></td>
+<td><code>SchUseStrongCrypto</code> in <code>HKLM:\SOFTWARE\Microsoft\.NETFramework\v4.0.30319</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Up to <strong>500</strong> certificates are read from each store.</p>
+<p>Windows collections do not check personal certificate stores, files on disk, Java keystores, <abbr title="Secure Shell">SSH</abbr> keys or installed packages. They also do not check every application's own <abbr title="Transport Layer Security">TLS</abbr> settings. Use <a href="../artifacts/">Artifacts</a> for approved files and a <a href="../scanner/standard_scan/">network scan</a> for running services.</p>
+<p>If a <abbr title="Transport Layer Security">TLS</abbr> version has no <code>Enabled</code> value in the registry, the result uses the platform's built-in default for the Windows build. <code>DisabledByDefault</code> is not used, and some applications have their own <abbr title="Transport Layer Security">TLS</abbr> settings. Use a <a href="../scanner/standard_scan/">network scan</a> to check which <abbr title="Transport Layer Security">TLS</abbr> versions a service offers.</p>
+<h2 id="commands-and-scripts">Commands and scripts<a class="headerlink" href="#commands-and-scripts" title="Permanent link">¶</a></h2>
+<p>Collections use the fixed checks below. You cannot add your own commands. File paths found on a Linux server are quoted safely before they are used in a command.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Commands run as the <abbr title="Secure Shell">SSH</abbr> account through <code>sh -c</code>. <code>sudo</code> is not used.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Check that commands can run</strong></td>
+<td><code>echo pqc-probe-ok</code></td>
+</tr>
+<tr>
+<td><strong>Read system details</strong></td>
+<td><code>cat /etc/os-release</code>, <code>uname -srm</code></td>
+</tr>
+<tr>
+<td><strong>List packages</strong> (uses the first tool found)</td>
+<td><code>dpkg-query -W</code>, <code>rpm -qa</code> or <code>apk info -v</code>. <code>command -v</code> checks which tools are available.</td>
+</tr>
+<tr>
+<td><strong>Read versions and crypto policy</strong></td>
+<td><code>openssl version</code>, <code>ssh -V</code>, <code>cat /etc/crypto-policies/state/current</code></td>
+</tr>
+<tr>
+<td><strong>Find files and read their details</strong></td>
+<td><code>find</code> with the folders, file names and limits above, then <code>stat -c '%a %U %s %n'</code></td>
+</tr>
+<tr>
+<td><strong>Check for private keys on the server</strong></td>
+<td><code>grep -lE</code> looks for a text private key header. If it finds one, it looks for the word <code>ENCRYPTED</code>. It returns only file names.</td>
+</tr>
+<tr>
+<td><strong>Copy selected files</strong></td>
+<td><code>cat -- &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Remove private keys from some <code>.pem</code> and <code>.crt</code> files</strong></td>
+<td><code>sed -e</code> removes detected private key blocks <strong>before</strong> the file is sent. It does not change the original file.</td>
+</tr>
+</tbody>
+</table>
+<p>Some commands also use <code>echo</code> or <code>head</code> to organize or limit their output.</p>
+<p><strong>Install key</strong> and <strong>Rotate key</strong> are separate actions:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does on the server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Install key</strong></td>
+<td>Runs <code>echo pqc-probe-ok</code>, then uses <code>id -un</code>, <code>chage -l</code> and <code>grep</code> to check when the password expires. It creates <code>~/.ssh</code> and <code>authorized_keys</code> if needed, then sets their permissions to <code>700</code> and <code>600</code>. It uses <code>grep</code> and <code>printf</code> to add the key if it is not already there. If <code>restorecon</code> is available, it restores the SELinux labels on <code>~/.ssh</code>. It then signs in with the new key to test it.</td>
+</tr>
+<tr>
+<td><strong>Rotate key</strong> when it shows <strong>Installed</strong></td>
+<td>Does the same steps with the new key, using the old key to sign in. It then uses <code>mktemp</code>, <code>grep</code>, <code>cat</code> and <code>rm</code> to remove the old key from <code>authorized_keys</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>The platform sends <strong>one fixed script</strong> through WinRM. <code>powershell.exe</code> runs it as an encoded command. The collector does not save the script as a file on the server. Your security tools and PowerShell logs may record it.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>PowerShell commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read public certificates</strong></td>
+<td><code>Get-ChildItem</code> with <code>Select-Object</code> and <code>ForEach-Object</code>. The public certificate data is converted to Base64 text.</td>
+</tr>
+<tr>
+<td><strong>Read registry settings</strong></td>
+<td><code>Get-ItemProperty</code></td>
+</tr>
+<tr>
+<td><strong>Read cipher suites</strong></td>
+<td><code>Get-Command</code> checks whether <code>Get-TlsCipherSuite</code> is available. The script uses it, or reads the policy setting with <code>Get-ItemProperty</code>.</td>
+</tr>
+<tr>
+<td><strong>Read system details</strong></td>
+<td><code>Get-CimInstance Win32_OperatingSystem</code></td>
+</tr>
+<tr>
+<td><strong>Return the results</strong></td>
+<td><code>ConvertTo-Json</code></td>
+</tr>
+</tbody>
+</table>
+<p>The script has no commands to change settings, write files or export private keys.</p>
+</div>
+</div>
+</div>
+<h2 id="private-keys-and-sensitive-files">Private keys and sensitive files<a class="headerlink" href="#private-keys-and-sensitive-files" title="Permanent link">¶</a></h2>
+<p>Private keys are not needed. This table shows how the main types of key files are handled:</p>
+<table>
+<thead>
+<tr>
+<th>File or source</th>
+<th>What is checked on the server</th>
+<th>What is sent to the platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>.key</code> files</strong></td>
+<td>Readable files are checked for a text private key header.</td>
+<td>File details only. The file is not copied.</td>
+</tr>
+<tr>
+<td><strong><code>.p12</code> and <code>.pfx</code> files</strong></td>
+<td>The files are found but not opened.</td>
+<td>File details only. The files are not copied.</td>
+</tr>
+<tr>
+<td><strong><code>.pem</code> and <code>.crt</code> files with a detected private key</strong></td>
+<td>The detected key blocks are removed from the output.</td>
+<td>The rest of the file.</td>
+</tr>
+<tr>
+<td><strong>Other files with a detected text private key</strong>, such as <code>id_rsa</code></td>
+<td>The private key header is found.</td>
+<td>File details only. The file is not copied.</td>
+</tr>
+<tr>
+<td><strong><code>.jks</code>, <code>.keystore</code>, <code>.jceks</code> and <code>.bks</code></strong> (default)</td>
+<td>The files are found but not opened.</td>
+<td>File details only. The files are not copied.</td>
+</tr>
+<tr>
+<td><strong>The same Java keystores</strong> with <strong>Read keystore certificates</strong> on</td>
+<td>The file is read.</td>
+<td><strong>The whole file, including any private keys.</strong> Certificates can be read from JKS and JCEKS files. BKS is not supported, and password-protected PKCS#12 files are not opened.</td>
+</tr>
+<tr>
+<td><strong>Windows certificate stores</strong></td>
+<td>The script checks whether a private key exists. It does not export or use the key.</td>
+<td>The public certificate, its store and thumbprint, and whether it has a private key.</td>
+</tr>
+</tbody>
+</table>
+<p>The checks for text private keys use recognized key headers. Other selected certificate and settings files can be copied in full for analysis, but only recognized crypto settings are kept from settings files. <strong>If a file must not leave the server, do not let the service account read it.</strong> Review the <a href="#linux-data">folders and file names</a> with the server owner first.</p>
+<p>Copied files are processed in memory. The original files are not kept in the results. Results can still show paths, owners, certificate details, package versions and crypto settings, so protect them as sensitive data.</p>
+<h2 id="how-connections-are-trusted">How connections are trusted<a class="headerlink" href="#how-connections-are-trusted" title="Permanent link">¶</a></h2>
+<h3 id="ssh-host-keys"><abbr title="Secure Shell">SSH</abbr> host keys<a class="headerlink" href="#ssh-host-keys" title="Permanent link">¶</a></h3>
+<p>An <abbr title="Secure Shell">SSH</abbr> host key identifies a server. The platform checks it <strong>before</strong> sending a password or using a private key to sign in:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What the platform does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A key is already pinned</strong></td>
+<td>The server must use the pinned key. If it does not, the connection stops before sign-in.</td>
+</tr>
+<tr>
+<td><strong>No pinned key, but you entered an Expected host key fingerprint</strong></td>
+<td>The server's key must match the fingerprint. If it does not, the connection stops before sign-in.</td>
+</tr>
+<tr>
+<td><strong>No pinned key or expected fingerprint</strong></td>
+<td>The platform trusts the key it receives. This is called trust on first use. For a stronger check, enter the expected fingerprint before the first connection.</td>
+</tr>
+</tbody>
+</table>
+<p>The key is <strong>pinned</strong> (saved for later checks) after the first successful collection or <strong>Install key</strong>. <abbr title="Secure Shell">SSH</abbr> host certificates from a certificate authority are not used.</p>
+<p>For production servers, enter the expected fingerprint before the first collection or <strong>Install key</strong>. <abbr title="Secure Shell">SSH</abbr> encrypts the connection. If you use a password, it is sent to the server over this connection. A private key is used to sign in but is not sent.</p>
+<p><strong>Set up trust before the first connection:</strong></p>
+<ol>
+<li>
+<p>Ask the server administrator to run this command on the server console or through another connection you already trust:</p>
+<div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
+</code></pre></div>
+<p>Use the Ed25519 key if the server offers it. If it does not, ask for the fingerprint of the key type that the server uses for this connection. A fingerprint for a different key will not match. If you need to choose a key type, do not guess. Ask the administrator to confirm it.</p>
+</li>
+<li>
+<p>Get the <code>SHA256:...</code> fingerprint in a secure way. Do not copy it from an unchecked <abbr title="Secure Shell">SSH</abbr> connection or use <code>ssh-keyscan</code> alone to confirm it.</p>
+</li>
+<li>Enter it in <strong>Expected host key fingerprint (optional)</strong> <strong>before</strong> the first collection or <strong>Install key</strong>.</li>
+<li>After the connection succeeds, compare <strong>Pinned host key</strong> with the fingerprint from the administrator.</li>
+</ol>
+<p><strong>If the host key changes:</strong> you see <em>The host key changed since the last collection.</em> Ask the server owner to confirm the change, for example after a planned rebuild. Do not reset the key until it is confirmed. Then:</p>
+<ol>
+<li>Get the new fingerprint from a trusted source.</li>
+<li>Select <strong>Edit</strong>, update <strong>Expected host key fingerprint (optional)</strong> and save.</li>
+<li>Select <strong>Reset host key</strong>.</li>
+<li>Run a collection, then check <strong>Pinned host key</strong> again.</li>
+</ol>
+<p>Update the fingerprint <strong>before</strong> you reset the key, so the next connection uses the new one. While a key is pinned, changing the expected fingerprint does not replace the pinned key.</p>
+<p><strong>If you change a host's address:</strong> the pinned key is cleared. Check the new address, sign-in details and expected fingerprint before the next collection. If the host has a schedule, pause it in <a href="../monitoring/">Monitoring</a> until you finish. Changing only the port does not clear the pinned key.</p>
+<h3 id="winrm-certificates">WinRM certificates<a class="headerlink" href="#winrm-certificates" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTTPS with certificate checking on</strong> (recommended)</td>
+<td>The connection is encrypted. The platform checks that the certificate is trusted and matches the host's address.</td>
+</tr>
+<tr>
+<td><strong>HTTPS with certificate checking off</strong></td>
+<td>The connection is encrypted, but <strong>the server's identity is not checked</strong>.</td>
+</tr>
+<tr>
+<td><strong>HTTP on port <code>5985</code></strong></td>
+<td>No HTTPS certificate is checked, <strong>even if certificate checking is on</strong>. Do not use this for production systems.</td>
+</tr>
+</tbody>
+</table>
+<p>The platform uses HTTP only on port <code>5985</code>. It uses HTTPS on every other port. It does not pin WinRM certificates, so HTTPS depends on certificate checking.</p>
+<p>If the certificate check fails, use a certificate that is trusted and matches the address. Do not turn off the check as a permanent fix.</p>
+<h2 id="how-credentials-are-protected">How credentials are protected<a class="headerlink" href="#how-credentials-are-protected" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Protection</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Saved credentials</strong></td>
+<td>Passwords, private keys and key passphrases are encrypted in the database with Fernet (AES-128 encryption and HMAC-SHA256 integrity protection). The encryption key is kept outside the database.</td>
+</tr>
+<tr>
+<td><strong>When they are used</strong></td>
+<td>The platform decrypts saved credentials in memory when needed, such as for a connection or to check which type is saved. They are not shown in the interface or sent back by the API.</td>
+</tr>
+<tr>
+<td><strong>One-time password for Install key</strong></td>
+<td>Used to install the key and not saved. Make sure your browser connects to the platform over HTTPS before you enter it.</td>
+</tr>
+<tr>
+<td><strong>Private keys for sign-in</strong></td>
+<td><abbr title="Secure Shell">SSH</abbr> private keys are used to sign in but are not sent to the server. <abbr title="Secure Shell">SSH</abbr> agent forwarding is not used.</td>
+</tr>
+<tr>
+<td><strong>Updates</strong></td>
+<td>When you edit a host, leave a secret field empty to keep its saved value. Saved passwords and your own <abbr title="Secure Shell">SSH</abbr> keys do not change automatically. Replace them when your security policy requires it.</td>
+</tr>
+<tr>
+<td><strong>Password vaults</strong></td>
+<td>Hosts cannot get credentials from an external password vault. They use credentials saved in the platform.</td>
+</tr>
+<tr>
+<td><strong>Scanner-managed key</strong></td>
+<td>Each host gets its own key pair. The key turns off <abbr title="Secure Shell">SSH</abbr> port, X11 and agent forwarding, and terminal access. You can also limit the addresses that can use it.</td>
+</tr>
+</tbody>
+</table>
+<p>Encryption protects saved credentials. It cannot protect them if someone controls the running platform and its encryption key. Scanner-managed keys <strong>do not limit which commands the key can run</strong>. The key can do anything the account can do through <abbr title="Secure Shell">SSH</abbr> commands, so keep the account's access as limited as possible.</p>
+<p><strong>Who should have access:</strong> give <code>hosts.manage</code> only to trusted administrators who manage host connections and credentials. Saved passwords are not shown to them. Give <code>hosts.collect</code> only to people who are allowed to start collections.</p>
+<p><strong>When access is no longer needed:</strong> revoke it on the server first. Deleting a host in the platform removes its saved credentials from the current database, but it does not disable the account, change its password or remove the key from <code>authorized_keys</code>. Database backups may still contain the encrypted credentials. If you think credentials have been exposed, revoke or change them on the server immediately.</p>
+<h2 id="add-a-host">Add a host<a class="headerlink" href="#add-a-host" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>Select <strong>Add host</strong>. The <strong>Add host</strong> dialog opens.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../assets/img/user-guide/hosts--add.png" data-desc-position="bottom"><img alt="Add host dialog" src="../assets/img/user-guide/hosts--add.png"></a></p>
+</li>
+<li>
+<p>Fill in the form:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Example / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Yes</td>
+<td><em>web-01 (production)</em>.</td>
+</tr>
+<tr>
+<td><strong>Operating system</strong></td>
+<td>Yes</td>
+<td><strong>Linux / Unix (<abbr title="Secure Shell">SSH</abbr>)</strong> or <strong>Windows (WinRM)</strong>. Cannot be changed later. Check the <a href="#system-requirements">system requirements</a>.</td>
+</tr>
+<tr>
+<td><strong>Address</strong></td>
+<td>Yes</td>
+<td>Host name or IP address, for example <code>192.0.2.10</code> or <code>web01.example.com</code>. For WinRM over HTTPS, it must match the certificate.</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>No</td>
+<td>Leave empty for <code>22</code> (<abbr title="Secure Shell">SSH</abbr>) or <code>5986</code> (WinRM).</td>
+</tr>
+<tr>
+<td><strong>User name</strong></td>
+<td>Yes</td>
+<td>The collection account, for example <code>pqc-scan</code>. For a Windows domain account, use <code>DOMAIN\user</code>.</td>
+</tr>
+<tr>
+<td><strong>Sign in with</strong></td>
+<td>Yes (Linux)</td>
+<td>See <a href="#credential-options">Credential options</a>. Windows hosts always use a password.</td>
+</tr>
+<tr>
+<td><strong>Expected host key fingerprint (optional)</strong></td>
+<td>Recommended (Linux)</td>
+<td>The <code>SHA256:...</code> fingerprint from a trusted source. Enter it before the first connection. See <a href="#ssh-host-keys"><abbr title="Secure Shell">SSH</abbr> host keys</a>.</td>
+</tr>
+<tr>
+<td><strong>Verify the WinRM HTTPS certificate</strong></td>
+<td>Windows</td>
+<td>On by default. Keep it on. See <a href="#winrm-certificates">WinRM certificates</a>.</td>
+</tr>
+<tr>
+<td><strong>Read keystore certificates (Java .jks, .jceks, .bks)</strong></td>
+<td>No (Linux)</td>
+<td>Off by default. Also applies to <code>.keystore</code> files. When on, readable keystore files within the collection limits are copied to the platform, <strong>including any private keys in them</strong>. Not every format can be read. Turn it on only with approval.</td>
+</tr>
+<tr>
+<td><strong>Include the operating system's public CA trust store</strong></td>
+<td>No</td>
+<td>Adds public CA certificates. There can be hundreds, and they are usually not needed. On Linux, also turn it on if your own certificates are in a folder that is <a href="#linux-data">left out by default</a>.</td>
+</tr>
+<tr>
+<td><strong>Notes</strong></td>
+<td>No</td>
+<td><em>Owner: payments team</em>. Do not enter passwords or other secrets.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Add host</strong>. The host is added and its details open. This does not start a collection.</p>
+</li>
+</ol>
+<p>If a field is wrong, the dialog lists the problem, for example <em>Address must be a host name or an IP address.</em>, <em>Port must be between 1 and 65535.</em> or <em>The fingerprint must look like SHA256:... (ssh-keygen -lf).</em></p>
+<h3 id="credential-options">Credential options<a class="headerlink" href="#credential-options" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>How it works</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scanner-managed key (recommended)</strong></td>
+<td>The platform creates a key pair for this host and encrypts the private key. You add the public key to the server. Choose <strong>Ed25519 (recommended)</strong>, or <strong>RSA 4096</strong> if the server does not support Ed25519.</td>
+<td>Most Linux hosts. Each host gets its own key.</td>
+</tr>
+<tr>
+<td><strong>Your own private key</strong></td>
+<td>Paste a <strong>Private key</strong> in PEM or OpenSSH format and its <strong>Key passphrase (if any)</strong>. Add the matching public key to the account's <code>authorized_keys</code> file.</td>
+<td>You already manage keys for service accounts. Use a separate key for each host.</td>
+</tr>
+<tr>
+<td><strong>Stored password</strong></td>
+<td>The account's <strong>Password</strong> is encrypted and saved.</td>
+<td>Windows, or Linux servers that do not allow <abbr title="Secure Shell">SSH</abbr> keys. On Linux, enter the expected fingerprint first.</td>
+</tr>
+</tbody>
+</table>
+<p>For a scanner-managed key, <strong>Allowed scanner address (optional)</strong> limits where the key can be used from. For example, enter <code>198.51.100.20, 198.51.100.0/24</code>. Use the address the <strong>server sees</strong>, which can be different if there is a proxy or NAT.</p>
+<p>If you change this setting after adding the key, the line on the server <strong>does not change automatically</strong>. Save the new address, then use <strong>Rotate key</strong> if the panel shows <strong>Installed</strong>. If it does not, update the line on the server.</p>
+<h2 id="install-the-scanner-key">Install the scanner key<a class="headerlink" href="#install-the-scanner-key" title="Permanent link">¶</a></h2>
+<p>For a scanner-managed key, the <strong>Scanner key</strong> panel shows <em>Not installed on the host yet</em> or <strong>Installed</strong> with a date.</p>
+<p>Before you start, <a href="#ssh-host-keys">check the <abbr title="Secure Shell">SSH</abbr> host key</a>. Then choose one method:</p>
+<ul>
+<li><strong>With a one-time password:</strong> enter the account's password under <strong>Install with a one-time password</strong> and select <strong>Install key</strong>. The platform adds the key and tests it. The password is not saved. When this works, you see <em>Key installed and verified; the password was not stored</em>.</li>
+<li><strong>Manually:</strong> next to <strong>Line for the account's ~/.ssh/authorized_keys</strong>, select <strong>Copy</strong>, then add the line on the server. You can also select <strong>Copy a command that adds it (run as the account on the host)</strong>. Check the command before you run it as the collection account. Run it only once, because it adds the line again each time. The panel shows <strong>Installed</strong> after the first successful collection.</li>
+</ul>
+<p>Some servers do not allow commands after an account's password expires, <strong>even with an <abbr title="Secure Shell">SSH</abbr> key</strong>. If the platform can read the expiry date, it can show a warning after <strong>Install key</strong>. Ask the Linux administrator for an approved way to keep the service account working. Do not ignore the warning or change the password policy without approval.</p>
+<h3 id="rotate-the-key">Rotate the key<a class="headerlink" href="#rotate-the-key" title="Permanent link">¶</a></h3>
+<p><strong>Rotate key</strong> replaces the scanner key:</p>
+<table>
+<thead>
+<tr>
+<th>Panel shows</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Installed</strong></td>
+<td>The platform uses the current key to add a new one, tests the new key, then removes the old key. You do not need a password.</td>
+</tr>
+<tr>
+<td><em>Not installed on the host yet</em></td>
+<td>The platform creates a new key but <strong>does not change the server</strong>. Add the new line. If you added the old line before, remove it yourself.</td>
+</tr>
+</tbody>
+</table>
+<p>If installation or rotation fails, ask the server administrator to check <code>authorized_keys</code> before you try again. Keep the line that matches the key shown in the platform.</p>
+<p>Changing the sign-in method or deleting the host <strong>does not</strong> remove the old line from the server. Remove it yourself when it is no longer needed.</p>
+<h2 id="run-a-collection">Run a collection<a class="headerlink" href="#run-a-collection" title="Permanent link">¶</a></h2>
+<ol>
+<li>In the hosts list, select <strong>Collect</strong>. You see <em>Collection started on &lt;name&gt;</em>.</li>
+<li>The status changes from <strong>Queued</strong> to <strong>Collecting</strong>, and the page updates automatically. Only one collection can run on each host at a time.</li>
+<li>Select the host name to see its <strong>Collections</strong>, then select one to view its results.</li>
+<li><a href="#partial-and-failed-collections">Review the collection status and any skipped files</a>.</li>
+</ol>
+<p>A running collection is normally stopped after about <strong>15 minutes</strong>. If it is still <strong>Queued</strong> or <strong>Collecting</strong> after about <strong>20 minutes</strong>, it is marked <strong>Failed</strong> the next time its status is checked. Failed collections are not retried automatically.</p>
+<p>To collect regularly, create a <strong>Host collection</strong> schedule in <a href="../monitoring/">Monitoring</a>. Check at least one collection yourself before you schedule it.</p>
+<h2 id="partial-and-failed-collections">Partial and failed collections<a class="headerlink" href="#partial-and-failed-collections" title="Permanent link">¶</a></h2>
+<p>A collection can finish even if some files cannot be read:</p>
+<table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>Status</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The platform could not connect, confirm the <abbr title="Secure Shell">SSH</abbr> host key or WinRM certificate, or sign in.</td>
+<td><strong>Failed</strong></td>
+<td>The reason appears under <strong>Collection failed:</strong>. Earlier completed results stay in the history.</td>
+</tr>
+<tr>
+<td>A Linux command or file read timed out, or the <abbr title="Secure Shell">SSH</abbr> connection was lost during collection.</td>
+<td><strong>Failed</strong></td>
+<td>Data from this attempt is not saved. Earlier completed results stay in the history.</td>
+</tr>
+<tr>
+<td>The platform tried to copy a Linux file but could not read it, or the copied-file limit was reached.</td>
+<td><strong>Completed</strong></td>
+<td>Up to 200 skipped files and the reasons appear under <em>file(s) could not be read</em>. Other collected data is still analyzed.</td>
+</tr>
+<tr>
+<td>Some data was outside the account's access or the <a href="#linux-data">collection limits</a>.</td>
+<td><strong>Can be Completed</strong></td>
+<td>The results include only the data that was collected. The skipped-file list does not cover every item outside this scope.</td>
+</tr>
+<tr>
+<td>Some collected data could not be analyzed.</td>
+<td><strong>Completed</strong></td>
+<td>Any analysis notes appear under <strong>Not analyzed</strong>. Other results remain available.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Review each collection:</strong></p>
+<ol>
+<li>In <strong>Host inventory</strong>, check the operating system details and the items collected. On Linux, also check the number of files found and read. Some files are not read on purpose, so these numbers can be different.</li>
+<li>Check <em>file(s) could not be read</em> and <strong>Not analyzed</strong>, if shown.</li>
+<li>Compare the first collection with the server owner's records. Compare later collections with earlier results, and confirm that they cover what you expect before you use them as audit evidence.</li>
+<li>If you expected more data, check the account's access, the system requirements and the collection limits. Make only approved changes, then run the collection again.</li>
+<li>If some data is left out on purpose, record this with your assessment.</li>
+</ol>
+<h3 id="common-errors">Common errors<a class="headerlink" href="#common-errors" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Message or problem</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Authentication failed...</em></td>
+<td>Check the user name and password. On Linux, also check the key, its passphrase and <code>authorized_keys</code>.</td>
+</tr>
+<tr>
+<td><em>The host key does not match the expected fingerprint...</em> or <em>The host key changed...</em></td>
+<td>Confirm the key with the server owner. Follow the steps in <a href="#ssh-host-keys"><abbr title="Secure Shell">SSH</abbr> host keys</a>.</td>
+</tr>
+<tr>
+<td><em>The server accepted the login but does not run commands...</em></td>
+<td>Check the account's shell, forced commands, password expiry and <abbr title="Secure Shell">SSH</abbr> rules.</td>
+</tr>
+<tr>
+<td><em>No answer from ...</em> or <em>Could not connect...</em></td>
+<td>Check the address, port, network and <abbr title="Secure Shell">SSH</abbr> or WinRM service. For WinRM, also check the certificate.</td>
+</tr>
+<tr>
+<td><em>The host did not answer in time...</em></td>
+<td>Check how busy the server is, its storage speed and any slow network drives. Then try again outside busy hours.</td>
+</tr>
+<tr>
+<td><em>WinRM error...</em> or <em>The collection script failed on the host</em></td>
+<td>Check NTLM, WinRM permissions, PowerShell and your security tools' logs.</td>
+</tr>
+<tr>
+<td><em>No password is stored...</em> or <em>No password or private key is stored...</em></td>
+<td>Ask someone with <code>hosts.manage</code> to enter the sign-in details again. If this affects many hosts, contact your administrator.</td>
+</tr>
+<tr>
+<td>Some expected details are not shown</td>
+<td>Check the account's access, the system requirements and the collection limits.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="review-results">Review results<a class="headerlink" href="#review-results" title="Permanent link">¶</a></h2>
+<p>The host details include:</p>
+<ul>
+<li><strong>Host inventory:</strong> shows the operating system. On Linux, it also shows <strong>Crypto files found</strong>, <strong>Private key files</strong> and <strong>Versions</strong>. On Windows, it shows <strong>SCHANNEL protocols</strong>, <strong>Certificate stores</strong> and <strong>Cipher suites</strong>.</li>
+<li><strong>Crypto packages</strong> (Linux): shows each recognized package's <strong>Version</strong> and <strong>Support</strong>, and whether it is <strong>Post-quantum ready</strong>, if known. A version that can support post-quantum cryptography may not be using it. Support dates are for the original software, so also check whether your Linux provider still supplies security updates.</li>
+<li><strong>Analysis:</strong> shows the score, certificates, keys, settings and findings. You can download the <abbr title="Cryptographic Bill of Materials">CBOM</abbr> and view its history. See <a href="../artifacts/#review-the-analysis">Artifacts</a>.</li>
+</ul>
+<p>Examples of problems include out-of-support crypto libraries, private keys or Java keystores that other users can read, weak <abbr title="Secure Shell">SSH</abbr> keys and old <abbr title="Transport Layer Security">TLS</abbr> versions. They also appear in <a href="../findings/">Findings</a> and <a href="../assets/">Assets</a>.</p>
+<h2 id="edit-or-delete-a-host">Edit or delete a host<a class="headerlink" href="#edit-or-delete-a-host" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Edit:</strong> change the connection, credentials or options. You cannot change the operating system. If you change the address, <a href="#ssh-host-keys">check the connection details</a> before the next collection.</li>
+<li><strong>Delete:</strong> deletes the host, its saved credentials, collections, CBOMs and findings after you confirm. This cannot be undone. Before you delete it, revoke its access on the server and export any reports or CBOMs you need. See <a href="#how-credentials-are-protected">How credentials are protected</a>.</li>
+</ul>
+<h2 id="checklist-for-production">Checklist for production<a class="headerlink" href="#checklist-for-production" title="Permanent link">¶</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Confirm the operating system and version with your provider, then test each type of server.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Use a separate account with only the access it needs. Do not use a shared, personal or administrator account.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Review the folders, commands and key file handling with your security team. Block access to files that must not leave the server.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> For <abbr title="Secure Shell">SSH</abbr>, get the fingerprint from a trusted source and enter it <strong>before</strong> the first collection or <strong>Install key</strong>. Use a scanner-managed key and limit its allowed addresses when possible.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> For WinRM, use HTTPS with a trusted certificate, keep certificate checking on, and confirm that NTLM is allowed.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Limit who has <code>hosts.manage</code> and <code>hosts.collect</code>. Agree who will change credentials and remove access.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Run a test outside busy hours. Compare the results with the server and record anything left out on purpose.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Agree who reviews the results before they are used in a report.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Add a schedule only after this review. Check the results again after changes to permissions, security settings or the operating system.</li>
+</ul>
+<h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">¶</a></h2>
+<p>After you have checked the first collection, set up regular collections in <a href="../monitoring/">Monitoring</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../artifacts/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Artifacts">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Artifacts
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../monitoring/" class="md-footer__link md-footer__link--next" aria-label="Next: Monitoring">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Monitoring
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Dictalabs. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.top", "navigation.instant", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/nav-open.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

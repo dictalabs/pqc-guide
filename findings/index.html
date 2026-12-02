@@ -1,0 +1,2732 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quantosys User Guide. Post-Quantum Cryptography Readiness, by DictaLabs.">
+      
+      
+        <meta name="author" content="DictaLabs">
+      
+      
+        <link rel="canonical" href="https://dictalabs.github.io/pqc-guide/findings/">
+      
+      
+        <link rel="prev" href="../cbom_import/">
+      
+      
+        <link rel="next" href="../remediation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Findings - Quantosys User Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#findings" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantosys User Guide" class="md-header__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantosys User Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Findings
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="cyan" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantosys User Guide" class="md-nav__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    Quantosys User Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/all_organizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every Organization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/government/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Government &amp; Public Sector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/banking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banking, Payments &amp; Insurance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/critical_infrastructure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy, Utilities &amp; Manufacturing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/software_vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software &amp; Technology Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/consultants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultants &amp; Service Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scans
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scans
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanner
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/standard_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/ot_safe_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OT-safe Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/scan_history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan History &amp; Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devops_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pcap_insights/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCAP Insights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Results
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cbom_import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CBOM Import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#accessing-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessing Findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-tiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary tiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-a-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choose a view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#by-asset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By asset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#by-weakness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By weakness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#all-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All findings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filter-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filter findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finding details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triage-a-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triage a finding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Triage a finding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#finding-statuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding statuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remediation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remediation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports &amp; Exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Scores Are Calculated
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1">
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Management
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access Management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_management/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_management/roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles &amp; Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/jira/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jira
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/slack_email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slack &amp; Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/security_tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM &amp; Other Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4">
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/scoring_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol &amp; Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/compliance_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/api_keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/branding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security &amp; Data Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user_profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#accessing-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessing Findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-tiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary tiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-a-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choose a view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#by-asset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By asset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#by-weakness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By weakness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#all-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All findings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filter-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filter findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finding details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triage-a-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triage a finding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Triage a finding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#finding-statuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding statuses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="findings">Findings<a class="headerlink" href="#findings" title="Permanent link">¶</a></h1>
+<p>Findings brings every weakness found by the platform into one list: network and <abbr title="Operational Technology">OT</abbr>-safe scans, host collections, <abbr title="Packet capture file">PCAP</abbr> and artifact analyses, repository and pull request scans, and imported CBOMs. The same weakness seen again by a later scan updates the existing finding instead of creating a duplicate, so the list shows <em>what is wrong now</em> across your whole estate. Use it to see which assets are most at risk, to triage findings (in progress, accepted risk, false positive) and to read step-by-step guidance on how to fix each one.</p>
+<h2 id="accessing-findings">Accessing Findings<a class="headerlink" href="#accessing-findings" title="Permanent link">¶</a></h2>
+<p>From the sidebar, under <strong>Results</strong>, select <strong>Findings</strong>.</p>
+<ul>
+<li><strong>Required permissions:</strong> <code>findings.view</code> to see findings, <code>findings.update</code> to change a finding's status and note. The <strong>How to fix</strong> guidance also needs <code>remediation.view</code>. See <a href="../access_management/roles/#permissions-reference">Roles &amp; Permissions</a>.</li>
+<li>Findings appear after at least one scan, capture, Artifact, host collection or repository scan has completed. Until then you see <em>No findings — Run a scan or upload a capture, artifact or repository to see findings here.</em></li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../assets/img/user-guide/findings.png" data-desc-position="bottom"><img alt="Findings" src="../assets/img/user-guide/findings.png"></a></p>
+<p>You can also open Findings already filtered from other pages:</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>Link</th>
+<th>Opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A scan report's <strong>Compliance</strong> section (<a href="../scanner/scan_history/#compliance">Scan History &amp; Reports</a>)</td>
+<td><strong>View findings</strong></td>
+<td>Only the findings reported by that scan, in every status.</td>
+</tr>
+<tr>
+<td><a href="../assets/">Assets</a></td>
+<td><strong>All <em>n</em> open findings</strong></td>
+<td>The findings of that asset.</td>
+</tr>
+<tr>
+<td><a href="../compliance/">Compliance</a></td>
+<td>Asset links</td>
+<td>The findings of that asset.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="summary-tiles">Summary tiles<a class="headerlink" href="#summary-tiles" title="Permanent link">¶</a></h2>
+<p>The tiles at the top count findings that are <strong>Open</strong> or <strong>In progress</strong> across all sources:</p>
+<table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open</strong></td>
+<td>All active findings (open + in progress).</td>
+</tr>
+<tr>
+<td><strong>Critical</strong>, <strong>High</strong>, <strong>Medium</strong>, <strong>Low</strong>, <strong>Info</strong></td>
+<td>Active findings per severity. Select a tile to filter the list to that severity; select it again to clear the filter.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="choose-a-view">Choose a view<a class="headerlink" href="#choose-a-view" title="Permanent link">¶</a></h2>
+<p>Use the view switch above the filters:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Shows</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>By asset</strong> (default)</td>
+<td>One row per asset, riskiest first.</td>
+<td>Decide which system to fix first.</td>
+</tr>
+<tr>
+<td><strong>By weakness</strong></td>
+<td>One row per type of weakness.</td>
+<td>Fix one problem everywhere at once.</td>
+</tr>
+<tr>
+<td><strong>All findings</strong></td>
+<td>Every finding as its own row.</td>
+<td>Triage individual findings.</td>
+</tr>
+</tbody>
+</table>
+<p>Select a row in <strong>By asset</strong> or <strong>By weakness</strong> to open the matching findings in <strong>All findings</strong>. A chip such as <strong>Asset: app.example.com</strong> or <strong>Weakness: tls.cipher-deprecated</strong> shows the drill-down; select <strong>×</strong> on the chip to go back.</p>
+<div class="admonition note">
+<p class="admonition-title">One host, one asset</p>
+<p>For network and <abbr title="Operational Technology">OT</abbr>-safe scans, all <abbr title="Transport Layer Security">TLS</abbr> (every port), <abbr title="Secure Shell">SSH</abbr> and certificate findings of a host are counted together as one asset, so <code>app.example.com</code> appears once even when ports 443 and 8443 both have issues.</p>
+</div>
+<h3 id="by-asset">By asset<a class="headerlink" href="#by-asset" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Asset</strong></td>
+<td>Host, repository and branch, capture, Artifact or host name.</td>
+</tr>
+<tr>
+<td><strong>Risk</strong></td>
+<td>The asset's risk score from 0 to 100 (red 70+, orange 40–69, yellow 15–39, green below 15). An <strong><abbr title="Harvest Now, Decrypt Later">HNDL</abbr></strong> badge means recorded traffic could be decrypted by a future quantum computer (<em>harvest now, decrypt later</em>). See <a href="../assets/">Assets</a>.</td>
+</tr>
+<tr>
+<td><strong>Critical</strong> … <strong>Info</strong></td>
+<td>Number of findings per severity on the asset.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>All findings of the asset that match the filters.</td>
+</tr>
+<tr>
+<td><strong>Sources</strong></td>
+<td>Where the findings came from, for example <em>Network scan, <abbr title="Packet capture file">PCAP</abbr></em>.</td>
+</tr>
+<tr>
+<td><strong>Last seen</strong></td>
+<td>When a scan last reported a finding on this asset.</td>
+</tr>
+</tbody>
+</table>
+<p>Assets are sorted by asset risk score, then by the number of critical, high, medium, low and info findings.</p>
+<h3 id="by-weakness">By weakness<a class="headerlink" href="#by-weakness" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../assets/img/user-guide/findings--by-weakness.png" data-desc-position="bottom"><img alt="Findings by weakness" src="../assets/img/user-guide/findings--by-weakness.png"></a></p>
+<p>The same severity, <strong>Total</strong> and <strong>Last seen</strong> columns, plus the <strong>Weakness</strong> (a readable title with the weakness identifier below it) and <strong>Assets</strong> — how many assets have it, for example <em>12 assets</em>.</p>
+<h3 id="all-findings">All findings<a class="headerlink" href="#all-findings" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Severity</strong></td>
+<td><strong>critical</strong>, <strong>high</strong>, <strong>medium</strong>, <strong>low</strong> or <strong>info</strong>.</td>
+</tr>
+<tr>
+<td><strong>Finding</strong></td>
+<td>The title, with the category and algorithm below it, for example <em><abbr title="Transport Layer Security">TLS</abbr> · TLS_RSA_WITH_3DES_EDE_CBC_SHA</em>. Select the title to open its details.</td>
+</tr>
+<tr>
+<td><strong>Asset</strong></td>
+<td>The affected asset, for example <code>app.example.com:443</code>.</td>
+</tr>
+<tr>
+<td><strong>Source</strong></td>
+<td><strong>Network scan</strong>, <strong><abbr title="Operational Technology">OT</abbr> scan</strong>, <strong><abbr title="Packet capture file">PCAP</abbr></strong>, <strong>Artifact</strong>, <strong>Host discovery</strong>, <strong>Repository</strong>, <strong>Pull request</strong> or <strong>Imported <abbr title="Cryptographic Bill of Materials">CBOM</abbr></strong>. <strong>Host discovery</strong> means a host collection.</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>See <a href="#finding-statuses">Finding statuses</a>.</td>
+</tr>
+<tr>
+<td><strong>Last seen</strong></td>
+<td>When the finding was last reported.</td>
+</tr>
+</tbody>
+</table>
+<p>Lists show 25 rows per page; use <strong>Previous</strong> and <strong>Next</strong> to page through.</p>
+<h2 id="filter-findings">Filter findings<a class="headerlink" href="#filter-findings" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Search</strong></td>
+<td>Free text matched against the asset, title, description, algorithm and weakness identifier — for example <code>SHA-1</code> or <code>vpn.example.com</code>.</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td><strong>All severities</strong> or one severity.</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td><strong>Open + in progress</strong> (default), <strong>All statuses</strong>, or one status.</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td><strong><abbr title="Transport Layer Security">TLS</abbr></strong>, <strong><abbr title="Secure Shell">SSH</abbr></strong>, <strong>IPsec</strong>, <strong>Certificates</strong>, <strong>Keys</strong>, <strong><abbr title="Operational Technology">OT</abbr></strong>, <strong>Configuration</strong>, <strong>Firmware</strong>, <strong>Source code</strong>, <strong>Secrets</strong>, <strong>Vulnerabilities</strong>, <strong>Binaries</strong> or <strong>Imported inventory</strong>.</td>
+</tr>
+<tr>
+<td><strong>Source</strong></td>
+<td><strong>All sources</strong> or one source.</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Reset</strong> to clear all filters and return to open and in-progress findings.</p>
+<div class="admonition tip">
+<p class="admonition-title">Findings of one scan</p>
+<p>When you open Findings with <strong>View findings</strong> from a scan report, a <strong>Scan:</strong> chip shows the scan and the status filter is cleared, so findings that scan no longer reports appear as <strong>Fixed</strong> — a quick way to see what changed. Switching to <strong>By asset</strong> or <strong>By weakness</strong> removes the scan filter.</p>
+</div>
+<h2 id="finding-details">Finding details<a class="headerlink" href="#finding-details" title="Permanent link">¶</a></h2>
+<p>Select a finding's title to open the details panel.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../assets/img/user-guide/findings--detail.png" data-desc-position="bottom"><img alt="Finding details" src="../assets/img/user-guide/findings--detail.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Severity, title and identifier</td>
+<td>The identifier names the type of weakness, for example <code>tls.cipher-deprecated</code>.</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What was found and why it matters.</td>
+</tr>
+<tr>
+<td><strong>Recommendation</strong></td>
+<td>A short fix suggestion from the scan, when available.</td>
+</tr>
+<tr>
+<td><strong>How to fix</strong></td>
+<td>Step-by-step remediation guidance (see below). Not shown for fixed findings.</td>
+</tr>
+<tr>
+<td><strong>Asset</strong>, <strong>Source</strong>, <strong>Category</strong>, <strong>Algorithm</strong>, <strong>Protocol</strong>, <strong>Platform</strong></td>
+<td>Where the finding is and what was detected.</td>
+</tr>
+<tr>
+<td><strong>First seen</strong>, <strong>Last seen</strong>, <strong>Fixed</strong></td>
+<td>When it first appeared, was last reported and was resolved.</td>
+</tr>
+<tr>
+<td><strong>Compliance</strong></td>
+<td>Related compliance references, when available.</td>
+</tr>
+<tr>
+<td><strong>Imported from</strong></td>
+<td>For an imported <abbr title="Cryptographic Bill of Materials">CBOM</abbr>, the available source, tool, supplier and file details.</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Extra details recorded by the scan, such as port or file location.</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>×</strong> (<strong>Close details</strong>) to close the panel.</p>
+<h3 id="how-to-fix">How to fix<a class="headerlink" href="#how-to-fix" title="Permanent link">¶</a></h3>
+<p>Expand <strong>How to fix</strong> to see the remediation playbook for the finding. A label shows where the guidance came from:</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Built-in playbook</strong></td>
+<td>Included with the platform for this kind of finding.</td>
+</tr>
+<tr>
+<td><strong>General playbook</strong></td>
+<td>General guidance. There is no specific playbook for this kind of finding yet. The label also says if an AI-written playbook for it is waiting for review or was rejected.</td>
+</tr>
+<tr>
+<td><strong>AI answer, not reviewed</strong></td>
+<td>Shown after you select <strong>Remediation from AI</strong>. Check it before use. It is used for other findings only after someone approves it.</td>
+</tr>
+<tr>
+<td><strong>AI-written playbook, approved</strong></td>
+<td>Written by AI and approved by a user. Still test it before use.</td>
+</tr>
+</tbody>
+</table>
+<p>If an <strong>Allow AI remediation</strong> option is selected in <a href="../remediation/#choose-how-ai-is-used">Remediation</a> and an AI model is ready, users with <code>remediation.manage</code> can select <strong>Remediation from AI</strong> or <strong>Ask the AI again</strong>. This sends finding details to the model and replaces any saved AI-written playbook for that type of finding. The button is not shown if the AI-written playbook for that type was rejected.</p>
+<p>Opening <strong>How to fix</strong> does not send anything to the AI by itself. AI is not used for <abbr title="Operational Technology">OT</abbr> findings.</p>
+<p>The guidance includes:</p>
+<ul>
+<li><strong>Wave</strong>, label and <strong>effort</strong> — where the fix sits in a <a href="../remediation/#how-plans-are-built">remediation plan</a>, for example <em>Wave 1 · Configuration changes · effort low</em>.</li>
+<li><strong>Platform</strong> — the guidance is tailored to the detected server or language, marked <em>(detected)</em>, for example <em>nginx (detected)</em>. Choose another platform such as <strong>Apache httpd</strong>, <strong>Microsoft IIS / SCHANNEL</strong>, <strong>OpenSSH</strong> or <strong>Any platform</strong> if the detection is wrong.</li>
+<li><strong>Risk</strong> and <strong>Target</strong> — why it matters and what a good configuration looks like.</li>
+<li><strong>Steps</strong>, <strong>Configuration</strong> and <strong>Commands</strong> — what to change; use the copy button to copy a configuration or command block.</li>
+<li><strong>Verify</strong> — how to confirm the fix; <strong>Rollback</strong> — how to undo it.</li>
+<li><strong>References</strong> — related standards, for example <em><abbr title="U.S. National Institute of Standards and Technology">NIST</abbr> SP 800-52r2</em>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Review before applying</p>
+<p>Guidance is generic for the selected platform, and AI-written guidance can be wrong. Test configuration changes in a non-production environment and follow your change-management process.</p>
+</div>
+<h2 id="triage-a-finding">Triage a finding<a class="headerlink" href="#triage-a-finding" title="Permanent link">¶</a></h2>
+<ol>
+<li>Open the finding's details.</li>
+<li>Under <strong>Triage</strong>, choose a <strong>Status</strong>.</li>
+<li>Optional — enter a <strong>Note</strong>, for example <em>Accepted until the legacy client is retired in Q3 — owner: network team</em>.</li>
+<li>Select <strong>Save</strong>. The message <em>Finding updated</em> confirms the change.</li>
+</ol>
+<p>Without <code>findings.update</code>, the status and note are read-only.</p>
+<h3 id="finding-statuses">Finding statuses<a class="headerlink" href="#finding-statuses" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Set by</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open</strong></td>
+<td>Platform</td>
+<td>A scan reported the weakness.</td>
+</tr>
+<tr>
+<td><strong>In progress</strong></td>
+<td>You</td>
+<td>Someone is working on it. Still counts as active.</td>
+</tr>
+<tr>
+<td><strong>Fixed</strong></td>
+<td>Platform only</td>
+<td>A rescan of the same target no longer reports it. If the weakness comes back, the finding reopens as <strong>Open</strong> automatically.</td>
+</tr>
+<tr>
+<td><strong>Accepted risk</strong></td>
+<td>You</td>
+<td>The risk is known and accepted. The status is kept on later scans.</td>
+</tr>
+<tr>
+<td><strong>False positive</strong></td>
+<td>You</td>
+<td>The finding does not apply. The status is kept on later scans.</td>
+</tr>
+</tbody>
+</table>
+<p>Findings with <strong>Accepted risk</strong> or <strong>False positive</strong> no longer count toward the asset's risk score. You cannot set a <strong>Fixed</strong> finding back to <strong>Open</strong> or <strong>In progress</strong> — it reopens by itself if a scan reports it again.</p>
+<div class="admonition note">
+<p class="admonition-title">When findings close automatically</p>
+<p>Rescanning the same network target, <abbr title="Operational Technology">OT</abbr>-safe target, repository branch or host marks findings it no longer reports as <strong>Fixed</strong>. The same happens when you upload the same Artifact again, or import a new <abbr title="Cryptographic Bill of Materials">CBOM</abbr> with the same <strong>System</strong> name. <abbr title="Packet capture file">PCAP</abbr> captures and pull-request scans never close findings, because a capture only shows the traffic it happened to record. If part of a network scan returned no data (for example <abbr title="Secure Shell">SSH</abbr> was unreachable), findings of that part are not closed.</p>
+</div>
+<h2 id="good-practice">Good practice<a class="headerlink" href="#good-practice" title="Permanent link">¶</a></h2>
+<ul>
+<li>Start with <strong>By asset</strong>: fix the top assets first, because the asset risk score already weighs severity and business context.</li>
+<li>Use <strong>By weakness</strong> to fix one misconfiguration across all assets in a single change.</li>
+<li>Always add a <strong>Note</strong> with the reason and owner when you set <strong>Accepted risk</strong> or <strong>False positive</strong>, so auditors can follow the decision.</li>
+<li>Rescan after a fix instead of closing findings by hand — a finding becomes <strong>Fixed</strong> only when the platform confirms it.</li>
+</ul>
+<h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">¶</a></h2>
+<ul>
+<li>Turn open findings into an ordered plan in <a href="../remediation/">Remediation</a>.</li>
+<li>Review asset risk and business context in <a href="../assets/">Assets</a>.</li>
+<li>Review compliance pack results in <a href="../compliance/">Compliance</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../cbom_import/" class="md-footer__link md-footer__link--prev" aria-label="Previous: CBOM Import">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                CBOM Import
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../remediation/" class="md-footer__link md-footer__link--next" aria-label="Next: Remediation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Remediation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Dictalabs. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.top", "navigation.instant", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/nav-open.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

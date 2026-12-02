@@ -1,0 +1,2476 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quantosys User Guide. Post-Quantum Cryptography Readiness, by DictaLabs.">
+      
+      
+        <meta name="author" content="DictaLabs">
+      
+      
+        <link rel="canonical" href="https://dictalabs.github.io/pqc-guide/use_cases/critical_infrastructure/">
+      
+      
+        <link rel="prev" href="../banking/">
+      
+      
+        <link rel="next" href="../software_vendors/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Energy, Utilities &amp; Manufacturing - Quantosys User Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#energy-utilities-manufacturing-ot" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantosys User Guide" class="md-header__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantosys User Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Energy, Utilities &amp; Manufacturing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="cyan" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantosys User Guide" class="md-nav__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Quantosys User Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all_organizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every Organization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../government/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Government &amp; Public Sector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../banking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banking, Payments &amp; Insurance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy, Utilities &amp; Manufacturing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy, Utilities &amp; Manufacturing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-discover-ot-cryptography-passively-from-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Discover OT cryptography passively from traffic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Discover OT cryptography passively from traffic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-audit-device-pki-configurations-and-firmware-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Audit device PKI, configurations and firmware offline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Audit device PKI, configurations and firmware offline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-assess-industrial-devices-without-disrupting-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Assess industrial devices without disrupting production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Assess industrial devices without disrupting production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-track-ot-findings-to-the-right-owners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Track OT findings to the right owners
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Track OT findings to the right owners">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../software_vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software &amp; Technology Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../consultants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultants &amp; Service Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scans
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scans
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanner
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scanner/standard_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scanner/ot_safe_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OT-safe Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scanner/scan_history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan History &amp; Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pcap_insights/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCAP Insights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Results
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cbom_import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CBOM Import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../remediation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remediation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports &amp; Exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Scores Are Calculated
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1">
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Management
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access Management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_management/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_management/roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles &amp; Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/jira/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jira
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/slack_email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slack &amp; Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/security_tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM &amp; Other Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4">
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/scoring_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol &amp; Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/compliance_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/api_keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/branding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security &amp; Data Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-discover-ot-cryptography-passively-from-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Discover OT cryptography passively from traffic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Discover OT cryptography passively from traffic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-audit-device-pki-configurations-and-firmware-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Audit device PKI, configurations and firmware offline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Audit device PKI, configurations and firmware offline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-assess-industrial-devices-without-disrupting-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Assess industrial devices without disrupting production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Assess industrial devices without disrupting production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-track-ot-findings-to-the-right-owners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Track OT findings to the right owners
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Track OT findings to the right owners">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="energy-utilities-manufacturing-ot">Energy, Utilities &amp; Manufacturing (<abbr title="Operational Technology">OT</abbr>)<a class="headerlink" href="#energy-utilities-manufacturing-ot" title="Permanent link">¶</a></h1>
+<p>Power, water, oil and gas, transport and manufacturing run industrial control systems that stay in service for 15 to 30 years. Devices cannot be scanned like IT servers, many protocols carry no encryption at all, and firmware updates depend on the vendor. Quantum-vulnerable certificates and firmware signatures deployed today may still be in use when quantum computers arrive. Start with the <a href="../all_organizations/">use cases for every organization</a>, then continue here.</p>
+<div class="admonition warning">
+<p class="admonition-title">Agree every <abbr title="Operational Technology">OT</abbr> activity with the plant operator</p>
+<p>Follow your site's change management for any activity on an <abbr title="Operational Technology">OT</abbr> network. The methods below are ordered from no contact with devices (traffic captures and offline files) to minimal, read-only contact (<abbr title="Operational Technology">OT</abbr>-safe scan). See <a href="../../scanner/ot_safe_scan/#choosing-the-right-ot-method">Choosing the right <abbr title="Operational Technology">OT</abbr> method</a>.</p>
+</div>
+<h2 id="1-discover-ot-cryptography-passively-from-traffic">1. Discover <abbr title="Operational Technology">OT</abbr> cryptography passively from traffic<a class="headerlink" href="#1-discover-ot-cryptography-passively-from-traffic" title="Permanent link">¶</a></h2>
+<p><strong>The challenge</strong></p>
+<p>The plant cannot accept any new traffic on the control network, but the security team needs to know which devices talk in plaintext, which OPC UA security policies are really used and which certificates the devices present.</p>
+<ul>
+<li><strong>Who:</strong> <abbr title="Operational Technology">OT</abbr> security engineer, control system engineer, SOC</li>
+<li><strong>Stage:</strong> Discover</li>
+<li><strong>Modules:</strong> <a href="../../pcap_insights/"><abbr title="Packet capture file">PCAP</abbr> Insights</a>, <a href="../../dashboard/">Dashboard</a></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Relevant regulations</p>
+<ul>
+<li><strong>Industrial (global)</strong> — IEC 62443 (SR 4.3 / CR 4.3): use of recognized, strong cryptography in industrial systems and components.</li>
+<li><strong>EU</strong> — <abbr title="Post-Quantum Cryptography">PQC</abbr> roadmap: high-risk use cases, including critical infrastructure, first (2030).</li>
+<li><strong>Singapore</strong> — CSA Quantum-Safe Handbook for critical information infrastructure owners; MAS proposal: critical information infrastructure by end-2029.</li>
+<li><strong>UAE</strong> — Category 1 requirements for government and critical infrastructure.</li>
+</ul>
+</div>
+<p><strong>What you get</strong></p>
+<ul>
+<li>The <abbr title="Operational Technology">OT</abbr> devices observed on the network, with protocol, address, security (plaintext or encrypted), certificate and quantum risk.</li>
+<li>The share of <abbr title="Operational Technology">OT</abbr> traffic in plaintext and the devices that accept plaintext.</li>
+<li>The OPC UA security policies <strong>Used</strong> in real sessions compared with those <strong>Offered</strong> by servers.</li>
+</ul>
+<h3 id="step-by-step">Step by step<a class="headerlink" href="#step-by-step" title="Permanent link">¶</a></h3>
+<div class="admonition abstract">
+<p class="admonition-title">Before you start</p>
+<ul>
+<li><strong>Permissions:</strong> <code>pcap.upload</code>, <code>pcap.view</code>.</li>
+<li>A SPAN / mirror port or network TAP on the control network, approved by the plant operator.</li>
+</ul>
+</div>
+<ol>
+<li>Start the capture before clients connect, so the handshakes are included — ideally across a controller restart or reconnect cycle. For example: <code>tcpdump -i eth0 -w plant.pcap port 4840 or port 502 or port 1883 or port 8883</code>. Keep files under 25 MB.</li>
+<li>In <a href="../../pcap_insights/"><abbr title="Packet capture file">PCAP</abbr> Insights</a>, drag the file onto <strong>Upload <abbr title="Packet capture file">PCAP</abbr> Files</strong> and wait for <strong>Completed</strong>.</li>
+<li>
+<p>Open the capture and read <strong>Industrial (<abbr title="Operational Technology">OT</abbr>) Protocols</strong>: <strong><abbr title="Operational Technology">OT</abbr> devices</strong>, <strong>Plaintext traffic</strong>, <strong>Need <abbr title="Post-Quantum Cryptography">PQC</abbr> migration</strong> and <strong>OPC UA security policies</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/img/user-guide/pcap--ot.png" data-desc-position="bottom"><img alt="Industrial (OT) protocols" src="../../assets/img/user-guide/pcap--ot.png"></a></p>
+</li>
+<li>
+<p>In the device table, note every device with <strong>Security</strong> = <em>Plaintext</em> and every device whose <strong>Quantum risk</strong> is <em>Migrate (RSA/ECC)</em>.</p>
+</li>
+<li>If OPC UA <code>None</code> or <code>Basic128Rsa15</code> appears under <strong>Used</strong>, real sessions are unprotected — raise this with the control system owner first.</li>
+</ol>
+<p><strong>Check your result:</strong> the <strong>Industrial (<abbr title="Operational Technology">OT</abbr>) Devices</strong> panel on the <a href="../../dashboard/">Dashboard</a> shows the <abbr title="Operational Technology">OT</abbr> devices found, devices accepting plaintext, the share of plaintext <abbr title="Operational Technology">OT</abbr> traffic and the devices that need RSA/ECC migration.</p>
+<h2 id="2-audit-device-pki-configurations-and-firmware-offline">2. Audit device <abbr title="Public Key Infrastructure">PKI</abbr>, configurations and firmware offline<a class="headerlink" href="#2-audit-device-pki-configurations-and-firmware-offline" title="Permanent link">¶</a></h2>
+<p><strong>The challenge</strong></p>
+<p>Device certificates, trust lists, broker configurations and firmware images decide how secure an <abbr title="Operational Technology">OT</abbr> system is, and how hard it will be to migrate. Engineers can export them, but nobody reviews them.</p>
+<ul>
+<li><strong>Who:</strong> <abbr title="Operational Technology">OT</abbr> security engineer, device vendor manager</li>
+<li><strong>Stage:</strong> Discover</li>
+<li><strong>Modules:</strong> <a href="../../artifacts/">Artifacts</a></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Relevant regulations</p>
+<ul>
+<li><strong>USA</strong> — CNSA 2.0: LMS/XMSS for software and firmware signing; <abbr title="U.S. National Institute of Standards and Technology">NIST</abbr> IR 8547: RSA and ECC signatures deprecated after 2030.</li>
+<li><strong>Industrial (global)</strong> — IEC 62443-4-2: component requirements for cryptography and software integrity.</li>
+</ul>
+</div>
+<p><strong>What you get</strong></p>
+<ul>
+<li>Every certificate in the device <abbr title="Public Key Infrastructure">PKI</abbr> (own, trusted, rejected and issuers), with key type and size, signature algorithm and validity.</li>
+<li>Configured protocols, ciphers and plaintext listeners from files such as <code>mosquitto.conf</code>, <code>sshd_config</code> or <code>ipsec.conf</code>.</li>
+<li>For each firmware image: <strong>classical signatures only</strong> or <strong>post-quantum signature referenced</strong>.</li>
+</ul>
+<h3 id="step-by-step_1">Step by step<a class="headerlink" href="#step-by-step_1" title="Permanent link">¶</a></h3>
+<div class="admonition abstract">
+<p class="admonition-title">Before you start</p>
+<ul>
+<li><strong>Permissions:</strong> <code>artefact.upload</code>, <code>artefact.view</code>.</li>
+<li>The files exported by the engineer: for an OPC UA server, ZIP the whole <code>pki/</code> folder; also configuration files and firmware images.</li>
+</ul>
+</div>
+<ol>
+<li>In <a href="../../artifacts/">Artifacts</a>, under <strong>Upload an artifact</strong>, select <strong>Choose File</strong> and pick the ZIP of the <code>pki/</code> folder.</li>
+<li>
+<p>Wait for <strong>Completed</strong> and open the artifact. Review <strong>Certificates</strong>: RSA 2048 or ECC certificates are quantum-vulnerable; expired or SHA-1 certificates need attention now.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/img/user-guide/ot-artifacts--details.png" data-desc-position="bottom"><img alt="Artifact analysis" src="../../assets/img/user-guide/ot-artifacts--details.png"></a></p>
+</li>
+<li>
+<p>Upload the configuration files and review <strong>Configurations</strong> for plaintext listeners and weak ciphers.</p>
+</li>
+<li>Upload the firmware images and review <strong>Firmware images</strong> for the signature scheme.</li>
+<li>Download the <strong><abbr title="Cryptographic Bill of Materials">CBOM</abbr></strong> of each artifact. Use <strong><abbr title="Cryptographic Bill of Materials">CBOM</abbr> history</strong> later to prove what changed after the vendor's update.</li>
+</ol>
+<p><strong>Check your result:</strong> the device's weaknesses appear in <a href="../../findings/">Findings</a> and the device has a recorded cryptographic profile, without connecting to it.</p>
+<h2 id="3-assess-industrial-devices-without-disrupting-production">3. Assess industrial devices without disrupting production<a class="headerlink" href="#3-assess-industrial-devices-without-disrupting-production" title="Permanent link">¶</a></h2>
+<p><strong>The challenge</strong></p>
+<p>Traffic captures show only what devices actually use. To confirm what a device <strong>offers</strong> — for example whether an OPC UA server still accepts policy <code>None</code> — the team must ask the device directly. Normal IT scanners send thousands of probes and can crash fragile controllers.</p>
+<ul>
+<li><strong>Who:</strong> <abbr title="Operational Technology">OT</abbr> security engineer, with the plant operator</li>
+<li><strong>Stage:</strong> Discover, Monitor</li>
+<li><strong>Modules:</strong> <a href="../../scanner/ot_safe_scan/"><abbr title="Operational Technology">OT</abbr>-safe Scan</a>, <a href="../../monitoring/">Monitoring</a></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Relevant regulations</p>
+<ul>
+<li><strong>Industrial (global)</strong> — IEC 62443: security assessments that do not affect the safety and availability of the process.</li>
+<li><strong>Saudi Arabia</strong> — NCA Operational Technology Cybersecurity Controls (OTCC-1:2022), together with the National Cryptographic Standards.</li>
+<li><strong>UAE</strong> — Category 1 requirements for critical infrastructure.</li>
+</ul>
+</div>
+<p><strong>What you get</strong></p>
+<ul>
+<li>The OPC UA security policies and message security modes offered by each device, its server certificate, <abbr title="Transport Layer Security">TLS</abbr> on <abbr title="Operational Technology">OT</abbr> ports and plaintext protocol exposure.</li>
+<li>Optional read-only device identity: vendor, product and firmware version.</li>
+<li>A scheduled, low-impact rescan inside an agreed change window.</li>
+</ul>
+<h3 id="step-by-step_2">Step by step<a class="headerlink" href="#step-by-step_2" title="Permanent link">¶</a></h3>
+<div class="admonition abstract">
+<p class="admonition-title">Before you start</p>
+<ul>
+<li><strong>Permissions:</strong> <code>scan.scan</code>, <code>scan.view</code>; <code>monitoring.manage</code> for schedules.</li>
+<li>Approval from the plant operator, the device addresses, the ports to test and an agreed time window.</li>
+</ul>
+</div>
+<ol>
+<li>In <a href="../../scanner/standard_scan/">Scanner</a>, select <strong><abbr title="Operational Technology">OT</abbr>-safe</strong> under <strong>Scan mode</strong>.</li>
+<li>Enter the device address, for example <code>172.31.250.10</code>, and list only the ports to test in <strong><abbr title="Operational Technology">OT</abbr> ports</strong>, for example <code>4840, 502</code>.</li>
+<li>Turn on <strong>Read device identity</strong> only if the operator agreed. It sends one read-only request per device.</li>
+<li>
+<p>Select <strong>I confirm these <abbr title="Operational Technology">OT</abbr> devices may be probed</strong>, then <strong>Start <abbr title="Operational Technology">OT</abbr>-safe Scan</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/img/user-guide/scanner--ot-safe.png" data-desc-position="bottom"><img alt="OT-safe scan" src="../../assets/img/user-guide/scanner--ot-safe.png"></a></p>
+</li>
+<li>
+<p>Open the result from <a href="../../scanner/scan_history/">Scan History &amp; Reports</a> (type <strong>ipOT</strong>). Check the OPC UA policies, the certificate and the plaintext exposure.</p>
+</li>
+<li>To repeat it, create an <strong><abbr title="Operational Technology">OT</abbr>-safe scan</strong> schedule in <a href="../../monitoring/">Monitoring</a>. <abbr title="Operational Technology">OT</abbr> schedules require a change window, run at most once a day, test only the listed ports and never send identity requests.</li>
+</ol>
+<p><strong>Check your result:</strong> the device's offered policies and certificate are recorded, and only the listed ports were touched, one connection at a time.</p>
+<h2 id="4-track-ot-findings-to-the-right-owners">4. Track <abbr title="Operational Technology">OT</abbr> findings to the right owners<a class="headerlink" href="#4-track-ot-findings-to-the-right-owners" title="Permanent link">¶</a></h2>
+<p><strong>The challenge</strong></p>
+<p><abbr title="Operational Technology">OT</abbr> fixes are slow: they depend on maintenance windows, device vendors and safety approvals. Mixed with IT findings, they block IT progress or are forgotten. Each zone and cell has a different owner.</p>
+<ul>
+<li><strong>Who:</strong> <abbr title="Operational Technology">OT</abbr> security lead, plant engineering, vendor management</li>
+<li><strong>Stage:</strong> Prioritize, Remediate</li>
+<li><strong>Modules:</strong> <a href="../../assets/">Assets</a>, <a href="../../remediation/">Remediation</a></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Relevant regulations</p>
+<ul>
+<li><strong>Industrial (global)</strong> — IEC 62443-2-1 and 62443-3-2: a security program for the asset owner, with the system divided into zones.</li>
+<li><strong>EU</strong> — <abbr title="Post-Quantum Cryptography">PQC</abbr> roadmap: critical infrastructure in the 2030 high-risk group.</li>
+</ul>
+</div>
+<p><strong>What you get</strong></p>
+<ul>
+<li><abbr title="Operational Technology">OT</abbr> assets with their zone, owner and criticality.</li>
+<li><abbr title="Operational Technology">OT</abbr> and vendor-dependent changes in their own wave of the remediation plan, separate from quick IT fixes.</li>
+<li>Confirmation before verification starts an <abbr title="Operational Technology">OT</abbr>-safe scan. Findings from uploaded files or <abbr title="Packet capture file">PCAP</abbr> files need a new upload or manual review.</li>
+</ul>
+<h3 id="step-by-step_3">Step by step<a class="headerlink" href="#step-by-step_3" title="Permanent link">¶</a></h3>
+<div class="admonition abstract">
+<p class="admonition-title">Before you start</p>
+<p><strong>Permissions:</strong> <code>assets.manage</code>, <code>remediation.manage</code>, <code>scan.scan</code>.</p>
+</div>
+<ol>
+<li>In <a href="../../assets/">Assets</a>, open each <abbr title="Operational Technology">OT</abbr> asset and select <strong>Edit context</strong>. Set <strong><abbr title="Operational Technology">OT</abbr> zone</strong> (for example <em>Level 1 cell A</em>), <strong>Owner</strong> and <strong>Business criticality</strong>. Use <strong>Import CSV</strong> for a whole site.</li>
+<li>In <a href="../../remediation/">Remediation</a>, select the site's assets under <strong>Assets (optional, all when empty)</strong> before you create the plan. Check the selection, because leaving it empty includes <strong>all</strong> assets.</li>
+<li>
+<p>Wave 5, <strong><abbr title="Operational Technology">OT</abbr> and vendor-dependent changes</strong>, holds actions such as <em>require signed and encrypted OPC UA</em>, <em>protect plaintext industrial protocols</em> and <em>move firmware signing to quantum-safe signatures</em>. Assign them to the owners with due dates that match the maintenance windows.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/img/user-guide/remediation--task.png" data-desc-position="bottom"><img alt="Remediation task" src="../../assets/img/user-guide/remediation--task.png"></a></p>
+</li>
+<li>
+<p>After the change, use <strong>Verify now</strong> at the time agreed with the operator. For findings from an <abbr title="Operational Technology">OT</abbr>-safe scan, tick the confirmation when it appears, then select <strong>Verify now</strong> again. Do not use <strong>Mark fixed</strong> with the default batched setting unless the approved time also covers a delayed scan. If a finding came from an uploaded file, upload it again. Findings from <abbr title="Packet capture file">PCAP</abbr> files need manual review. See <a href="../../remediation/#verify-a-fix">Verify a fix</a>.</p>
+</li>
+</ol>
+<p><strong>Check your result:</strong> the plan includes only the assets you selected. Each finding from an <abbr title="Operational Technology">OT</abbr>-safe scan is <strong>Fixed</strong> after a new scan no longer finds it. This plan does not control who can see other sites' plans.</p>
+<h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">¶</a></h2>
+<p>See <a href="../../scanner/ot_safe_scan/#interpreting-common-findings"><abbr title="Operational Technology">OT</abbr>-safe Scan</a> for how to interpret common <abbr title="Operational Technology">OT</abbr> findings.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../banking/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Banking, Payments &amp; Insurance">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Banking, Payments &amp; Insurance
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../software_vendors/" class="md-footer__link md-footer__link--next" aria-label="Next: Software &amp; Technology Vendors">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Software &amp; Technology Vendors
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Dictalabs. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.top", "navigation.instant", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/nav-open.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

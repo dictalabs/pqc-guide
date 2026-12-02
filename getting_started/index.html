@@ -1,0 +1,2862 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quantosys User Guide. Post-Quantum Cryptography Readiness, by DictaLabs.">
+      
+      
+        <meta name="author" content="DictaLabs">
+      
+      
+        <link rel="canonical" href="https://dictalabs.github.io/pqc-guide/getting_started/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../use_cases/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Getting Started - Quantosys User Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#getting-started" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantosys User Guide" class="md-header__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantosys User Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Getting Started
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="cyan" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="cyan" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantosys User Guide" class="md-nav__button md-logo" aria-label="Quantosys User Guide" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    Quantosys User Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key terms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key terms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pqc-readiness-and-asset-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PQC readiness and asset risk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scan-collection-analysis-and-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scan, collection, analysis and import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compliance-packs-and-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance packs and profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-pqc-readiness-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why PQC readiness matters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why PQC readiness matters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-new-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The new standards
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pqc-readiness-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PQC Readiness Score
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PQC Readiness Score">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#readiness-bands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness bands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#letter-grades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Letter grades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-scores-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why scores change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-assets-and-remediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings, assets and remediation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cryptographic-bill-of-materials-cbom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cryptographic Bill of Materials (CBOM)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-first-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your first scan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-setup-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended setup order
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recommended setup order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/all_organizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every Organization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/government/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Government &amp; Public Sector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/banking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banking, Payments &amp; Insurance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/critical_infrastructure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Energy, Utilities &amp; Manufacturing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/software_vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software &amp; Technology Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use_cases/consultants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultants &amp; Service Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scans
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scans
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanner
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/standard_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/ot_safe_scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OT-safe Scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanner/scan_history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan History &amp; Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devops_analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pcap_insights/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCAP Insights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Results
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cbom_import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CBOM Import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remediation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remediation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports &amp; Exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Scores Are Calculated
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1">
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Management
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access Management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_management/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_management/roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles &amp; Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/jira/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jira
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/slack_email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slack &amp; Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/security_tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIEM &amp; Other Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4">
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/scoring_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol &amp; Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/compliance_profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/api_keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/branding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security &amp; Data Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user_profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#key-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key terms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key terms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pqc-readiness-and-asset-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PQC readiness and asset risk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scan-collection-analysis-and-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scan, collection, analysis and import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compliance-packs-and-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance packs and profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-pqc-readiness-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why PQC readiness matters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why PQC readiness matters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-new-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The new standards
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pqc-readiness-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PQC Readiness Score
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PQC Readiness Score">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#readiness-bands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness bands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#letter-grades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Letter grades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-scores-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why scores change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-assets-and-remediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings, assets and remediation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cryptographic-bill-of-materials-cbom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cryptographic Bill of Materials (CBOM)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-first-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your first scan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-setup-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended setup order
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recommended setup order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permanent link">¶</a></h1>
+<p>This page explains the key concepts behind Quantosys and walks you from a fresh login to your first scan report.</p>
+<h2 id="key-terms">Key terms<a class="headerlink" href="#key-terms" title="Permanent link">¶</a></h2>
+<p>These terms have the same meaning throughout this guide. Some labels in the platform are different, and those are explained below.</p>
+<h3 id="pqc-readiness-and-asset-risk"><abbr title="Post-Quantum Cryptography">PQC</abbr> readiness and asset risk<a class="headerlink" href="#pqc-readiness-and-asset-risk" title="Permanent link">¶</a></h3>
+<p><strong><abbr title="Post-Quantum Cryptography">PQC</abbr> readiness</strong> means how prepared your organization is to move to post-quantum cryptography (<abbr title="Post-Quantum Cryptography">PQC</abbr>). It includes knowing what cryptography you use, having a plan, making the changes and checking them. <strong>No single score can show all of this.</strong></p>
+<p>The <strong><abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score</strong> and <strong>asset risk score</strong> measure different things:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score</th>
+<th>Asset risk score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Question</strong></td>
+<td>How does the cryptography we found rate against our scoring profile?</td>
+<td>Which asset should we fix first?</td>
+</tr>
+<tr>
+<td><strong>Applies to</strong></td>
+<td>One scan, host collection, or <abbr title="Packet capture file">PCAP</abbr> or artifact analysis. The Dashboard shows an average for network and <abbr title="Operational Technology">OT</abbr> scans.</td>
+<td>One asset</td>
+</tr>
+<tr>
+<td><strong>Based on</strong></td>
+<td>The rules in the default scoring profile</td>
+<td>Open and in-progress findings, business importance, internet exposure and <abbr title="Harvest Now, Decrypt Later">HNDL</abbr> risk</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>0–10, or 0–8 for <abbr title="Packet capture file">PCAP</abbr>. <strong>Higher is better.</strong></td>
+<td>0–100. <strong>Lower is better.</strong></td>
+</tr>
+<tr>
+<td><strong>Use it to</strong></td>
+<td>Review and compare cryptography ratings</td>
+<td>Decide what to fix first</td>
+</tr>
+</tbody>
+</table>
+<p>The two scores are calculated separately, so <strong>one cannot be converted into the other</strong>. An asset's latest result can have a high <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score while the asset still has a high asset risk score. This can happen when an important, internet-facing system has a serious finding. See <a href="../scores/">How scores are calculated</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Label in the platform</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quantum-Ready</strong>, <strong>Transition-Ready</strong>, <strong>Critical Risk</strong></td>
+<td><a href="#readiness-bands">Readiness bands</a> for <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Scores on the Dashboard. <strong>Critical Risk</strong> is not an asset risk score.</td>
+</tr>
+<tr>
+<td><strong>Critical</strong> finding</td>
+<td>The severity of one finding.</td>
+</tr>
+<tr>
+<td><strong>Critical</strong> business criticality</td>
+<td>How important an asset is to your organization.</td>
+</tr>
+<tr>
+<td><strong><abbr title="Post-Quantum Cryptography">PQC</abbr> Code Readiness</strong></td>
+<td>The <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score for a repository.</td>
+</tr>
+<tr>
+<td><strong>Post-quantum ready</strong> in Hosts</td>
+<td>Whether a package version can support post-quantum cryptography. It does not show that the feature is in use.</td>
+</tr>
+<tr>
+<td><strong>Is <abbr title="Post-Quantum Cryptography">PQC</abbr> Safe</strong> in a network scan report</td>
+<td>Whether a post-quantum or hybrid key exchange was detected. It does not mean that the whole system is ready or has no weaknesses.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scan-collection-analysis-and-import">Scan, collection, analysis and import<a class="headerlink" href="#scan-collection-analysis-and-import" title="Permanent link">¶</a></h3>
+<p>Choose the term based on <strong>how the platform gets its data</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What happens</th>
+<th>Where it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scan</strong></td>
+<td>The platform checks a network target, a repository or a pull request. A network or <abbr title="Operational Technology">OT</abbr>-safe scan connects to the target. A repository or pull request scan checks source code.</td>
+<td><strong>Scanner</strong> and <strong>DevOps Analysis</strong></td>
+</tr>
+<tr>
+<td><strong>Host collection</strong></td>
+<td>The platform signs in to a server, reads the data it needs and analyzes it.</td>
+<td><strong>Hosts</strong></td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>The platform examines a file you upload. It does not connect to the system the file came from.</td>
+<td><strong><abbr title="Packet capture file">PCAP</abbr> Insights</strong> and <strong>Artifacts</strong></td>
+</tr>
+<tr>
+<td><strong><abbr title="Cryptographic Bill of Materials">CBOM</abbr> import</strong></td>
+<td>The platform adds and checks a <abbr title="Cryptographic Bill of Materials">CBOM</abbr> from another tool or supplier.</td>
+<td><strong><abbr title="Cryptographic Bill of Materials">CBOM</abbr> Import</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Each of these gives you a <strong>result</strong>. Scans and collections also analyze data, but in this guide, <strong>an analysis</strong> on its own means a <abbr title="Packet capture file">PCAP</abbr> or artifact analysis.</li>
+<li>To check something again, run another <strong>scan</strong> (called a <strong>rescan</strong>) or <strong>host collection</strong>. For an analysis, <strong>upload</strong> a new file. For a <abbr title="Cryptographic Bill of Materials">CBOM</abbr>, <strong>import</strong> an updated file.</li>
+<li>An <strong>assessment</strong> is a wider review. It can use several results, along with information about your business and compliance.</li>
+</ul>
+<p>Some platform labels group these together. The <strong>Scans</strong> menu also includes collections, analyses and Monitoring. <strong>DevOps Analysis</strong> is where you scan repositories and pull requests. <strong>Host discovery</strong> means results from host collections. Schedules, reports and notifications may also use <strong>scan</strong> as a general word.</p>
+<h3 id="compliance-packs-and-profiles">Compliance packs and profiles<a class="headerlink" href="#compliance-packs-and-profiles" title="Permanent link">¶</a></h3>
+<p>Compliance <strong>packs</strong> and <strong>profiles</strong> are separate ways to check compliance. <strong>A profile does not contain a pack, and a pack does not contain a profile.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Compliance pack</th>
+<th>Compliance profile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Check a regulation or standard clause by clause</td>
+<td>Check your own simpler rules</td>
+</tr>
+<tr>
+<td><strong>What it contains</strong></td>
+<td>A set of clauses, each with its own rule</td>
+<td>Required items, a minimum <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score, or both. If there are several required items, finding <strong>one</strong> is enough for that check.</td>
+</tr>
+<tr>
+<td><strong>Where it comes from</strong></td>
+<td>Included with the platform, imported, or created from a document</td>
+<td>Created in <strong>Settings → Compliance Profiles</strong></td>
+</tr>
+<tr>
+<td><strong>How to change it</strong></td>
+<td>You cannot edit a built-in pack. For other packs, import or publish a newer version with the same key.</td>
+<td>Select <strong>Edit</strong> in <strong>Settings</strong></td>
+</tr>
+<tr>
+<td><strong>Main results</strong></td>
+<td>The <strong>Compliance</strong> page and Dashboard use the latest network or <abbr title="Operational Technology">OT</abbr> scan of each target.</td>
+<td>The Dashboard uses completed network, repository and pull request scans, and <abbr title="Packet capture file">PCAP</abbr> analyses.</td>
+</tr>
+</tbody>
+</table>
+<p>Reports can show results for both packs and profiles. Some checks may not apply to every type of result.</p>
+<p>The <strong>Compliance Profiles</strong> tab lists both. Report totals such as <em>⅔ passed</em> also use <strong>profiles</strong> to mean both. Neither one is a <strong>scoring profile</strong>, which sets the ratings used for <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Scores. See <a href="../compliance/">Compliance</a> and <a href="../settings/compliance_profiles/#compliance-packs-and-profiles">Compliance Profiles</a>.</p>
+<h2 id="why-pqc-readiness-matters">Why <abbr title="Post-Quantum Cryptography">PQC</abbr> readiness matters<a class="headerlink" href="#why-pqc-readiness-matters" title="Permanent link">¶</a></h2>
+<p>A large enough quantum computer will break the public-key cryptography that protects almost all digital communication today.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Examples</th>
+<th>Quantum impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public-key key exchange</strong></td>
+<td>RSA key transport, Diffie-Hellman, ECDH (X25519, P-256)</td>
+<td><strong>Broken</strong> by Shor's algorithm</td>
+</tr>
+<tr>
+<td><strong>Digital signatures</strong></td>
+<td>RSA, ECDSA, EdDSA</td>
+<td><strong>Broken</strong> by Shor's algorithm</td>
+</tr>
+<tr>
+<td><strong>Symmetric encryption</strong></td>
+<td>AES-128, AES-256, ChaCha20</td>
+<td>Weakened (Grover); AES-256 remains safe</td>
+</tr>
+<tr>
+<td><strong>Hash functions</strong></td>
+<td>SHA-256, SHA-384, SHA-3</td>
+<td>Weakened; larger outputs remain safe</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Harvest now, decrypt later.</strong> Attackers can record encrypted traffic today and decrypt it once quantum computers are available. Any data that must stay confidential for years — government, health, financial, industrial designs — is already exposed if it travels over quantum-vulnerable key exchange.</p>
+<h3 id="the-new-standards">The new standards<a class="headerlink" href="#the-new-standards" title="Permanent link">¶</a></h3>
+<p>In 2024 <abbr title="U.S. National Institute of Standards and Technology">NIST</abbr> published the first post-quantum standards:</p>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Algorithm</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FIPS 203</strong></td>
+<td>ML-<abbr title="Key Encapsulation Mechanism">KEM</abbr> (Kyber)</td>
+<td>Key encapsulation (replaces RSA / ECDH key exchange)</td>
+</tr>
+<tr>
+<td><strong>FIPS 204</strong></td>
+<td>ML-DSA (Dilithium)</td>
+<td>Digital signatures</td>
+</tr>
+<tr>
+<td><strong>FIPS 205</strong></td>
+<td>SLH-DSA (SPHINCS+)</td>
+<td>Hash-based digital signatures</td>
+</tr>
+</tbody>
+</table>
+<p>During the transition, <strong>hybrid</strong> key exchange (for example X25519 + ML-<abbr title="Key Encapsulation Mechanism">KEM</abbr>-768 in <abbr title="Transport Layer Security">TLS</abbr> 1.3) combines a classical and a post-quantum algorithm so that a connection is safe if either one holds.</p>
+<h2 id="pqc-readiness-score"><abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score<a class="headerlink" href="#pqc-readiness-score" title="Permanent link">¶</a></h2>
+<p>The <strong><abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score</strong> rates the cryptography found by scans, host collections, and <abbr title="Packet capture file">PCAP</abbr> and artifact analyses. Items that match a rule in the default <a href="../settings/scoring_profiles/">scoring profile</a> are scored, and the results are averaged. See <a href="../scores/">How scores are calculated</a> for the rules and examples.</p>
+<ul>
+<li>Higher-rated items raise the average, and lower-rated items reduce it.</li>
+<li>Strong classical cryptography can also score highly, so a high score does not prove that a system uses post-quantum cryptography.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network and <abbr title="Operational Technology">OT</abbr> scans, repositories, artifacts, hosts, Dashboard</td>
+<td>0 – 10</td>
+</tr>
+<tr>
+<td><abbr title="Packet capture file">PCAP</abbr> captures</td>
+<td>0 – 8</td>
+</tr>
+</tbody>
+</table>
+<p>A score of <strong>N/A</strong> means nothing found could be scored. It does not mean the system is safe, so check the findings, including any unencrypted services.</p>
+<h3 id="readiness-bands">Readiness bands<a class="headerlink" href="#readiness-bands" title="Permanent link">¶</a></h3>
+<p>The Dashboard uses these bands to group the <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Scores of network and <abbr title="Operational Technology">OT</abbr> scans. They do not measure your organization's overall readiness or asset risk.</p>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Score</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quantum-Ready</strong></td>
+<td>8.0 – 10</td>
+<td>Check which algorithms are in use, fix any findings and monitor for changes.</td>
+</tr>
+<tr>
+<td><strong>Transition-Ready</strong></td>
+<td>5.0 to below 8.0</td>
+<td>Review the findings and plan the move to hybrid or <abbr title="Post-Quantum Cryptography">PQC</abbr> algorithms.</td>
+</tr>
+<tr>
+<td><strong>Critical Risk</strong></td>
+<td>below 5.0</td>
+<td>Review first and fix the most serious findings.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="letter-grades">Letter grades<a class="headerlink" href="#letter-grades" title="Permanent link">¶</a></h3>
+<p>Reports also show letter grades (<strong>A+</strong> to <strong>F</strong>) for the overall result and per protocol (<abbr title="Transport Layer Security">TLS</abbr>, <abbr title="Secure Shell">SSH</abbr>). A grade summarises the same information as the score in a familiar format for management reports.</p>
+<h3 id="why-scores-change">Why scores change<a class="headerlink" href="#why-scores-change" title="Permanent link">¶</a></h3>
+<ul>
+<li>There is a new result for the same target.</li>
+<li>An administrator changed the <a href="../settings/scoring_profiles/">scoring profile</a> or <a href="../settings/algorithm/">algorithm standards</a>.</li>
+<li>The Dashboard time range includes a different set of scans.</li>
+</ul>
+<h2 id="compliance">Compliance<a class="headerlink" href="#compliance" title="Permanent link">¶</a></h2>
+<p>Compliance turns regulatory requirements into measurable targets. Four <strong>compliance packs</strong> are built in, and the Compliance page checks each one against the latest network or <abbr title="Operational Technology">OT</abbr> scan of every target:</p>
+<table>
+<thead>
+<tr>
+<th>Pack</th>
+<th>Regulator</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UAE Category 1</strong> (Government &amp; Critical Infrastructure)</td>
+<td>UAE</td>
+<td>85%</td>
+</tr>
+<tr>
+<td><strong>UAE Category 2</strong> (General / Commercial Entities)</td>
+<td>UAE</td>
+<td>75%</td>
+</tr>
+<tr>
+<td><strong>KSA NCS Moderate (128-bit)</strong></td>
+<td>NCA (Saudi Arabia)</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>KSA NCS Advanced (256-bit)</strong></td>
+<td>NCA (Saudi Arabia)</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Administrators can also create their own <strong>compliance profiles</strong> — simpler checks such as "contains ML-<abbr title="Key Encapsulation Mechanism">KEM</abbr> and scores at least 8". The Dashboard tracks progress against every pack and profile, and each scan report explains which ones the scan passes or fails, and why. See <a href="../compliance/">Compliance</a> and <a href="../settings/compliance_profiles/">Compliance Profiles</a>.</p>
+<h2 id="findings-assets-and-remediation">Findings, assets and remediation<a class="headerlink" href="#findings-assets-and-remediation" title="Permanent link">¶</a></h2>
+<p>A weakness found by a scan, host collection, analysis or <abbr title="Cryptographic Bill of Materials">CBOM</abbr> import becomes a <strong>finding</strong>. Findings are linked to the <strong>asset</strong> they were found on, so you see one list per server or application instead of one per scan.</p>
+<ul>
+<li><a href="../assets/">Assets</a> ranks assets by their asset risk score. Add business context (criticality, internet exposure, data lifetime) so the most important systems rise to the top. An asset is <strong><abbr title="Harvest Now, Decrypt Later">HNDL</abbr> at risk</strong> (<em>harvest now, decrypt later</em>) when its data must stay secret longer than quantum-vulnerable encryption is expected to last.</li>
+<li><a href="../findings/">Findings</a> is where you triage: mark findings in progress, accepted risk or false positive.</li>
+<li><a href="../remediation/">Remediation</a> turns open findings into an ordered plan with step-by-step fix guidance. A task closes automatically when a verification rescan no longer reports its findings.</li>
+</ul>
+<h2 id="cryptographic-bill-of-materials-cbom">Cryptographic Bill of Materials (<abbr title="Cryptographic Bill of Materials">CBOM</abbr>)<a class="headerlink" href="#cryptographic-bill-of-materials-cbom" title="Permanent link">¶</a></h2>
+<p>A <abbr title="Cryptographic Bill of Materials">CBOM</abbr> is a machine-readable inventory of the cryptographic assets a system uses — algorithms, keys, certificates and protocols — and how they relate to each other.</p>
+<ul>
+<li><strong>Inventory</strong> — regulators and <abbr title="Post-Quantum Cryptography">PQC</abbr> migration programmes start by asking “where do we use RSA and ECC?”. A <abbr title="Cryptographic Bill of Materials">CBOM</abbr> answers that.</li>
+<li><strong>Change tracking</strong> — compare CBOMs over time to prove that weak algorithms were removed.</li>
+<li><strong>Interoperability</strong> — the platform exports CBOMs in the <strong>CycloneDX</strong> format, which security, asset-management and GRC tools can import.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algorithms</td>
+<td><code>ECDHE (P-384)</code>, <code>AES-256-GCM</code>, <code>sha256WithRSAEncryption</code></td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td>Subject, issuer, key type and size, validity</td>
+</tr>
+<tr>
+<td>Keys</td>
+<td>Type and size (never key material)</td>
+</tr>
+<tr>
+<td>Protocols</td>
+<td><abbr title="Transport Layer Security">TLS</abbr> 1.3 with its cipher suites, <abbr title="Secure Shell">SSH</abbr>, OPC UA policies</td>
+</tr>
+<tr>
+<td>Quantum risk</td>
+<td>Whether each asset needs <abbr title="Post-Quantum Cryptography">PQC</abbr> migration</td>
+</tr>
+</tbody>
+</table>
+<h2 id="your-first-scan">Your first scan<a class="headerlink" href="#your-first-scan" title="Permanent link">¶</a></h2>
+<p>Scan a public domain, read its <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Score and download a report — in about ten minutes.</p>
+<div class="admonition note">
+<p class="admonition-title">Before you begin</p>
+<ul>
+<li>Your role includes the <code>scan.scan</code> and <code>scan.view</code> permissions.</li>
+<li>You are authorised to scan the target. Only scan systems you own or have written permission to test.</li>
+</ul>
+</div>
+<p><strong>Step 1 — Start a scan</strong></p>
+<ol>
+<li>In the sidebar, select <strong>Scanner</strong>.</li>
+<li>Under <strong>Scan mode</strong>, keep <strong>Standard</strong> selected.</li>
+<li>In <strong>Target URL or IP Address</strong>, enter a domain you own — for example <code>www.example.com</code>.</li>
+<li>Leave the port fields empty to use the defaults (<abbr title="Transport Layer Security">TLS</abbr> 443, <abbr title="Secure Shell">SSH</abbr> 22).</li>
+<li>Select <strong>Start Scan</strong>.</li>
+</ol>
+<p>The scan appears under <strong>Active Scans</strong> with a progress bar. Most domain scans finish in under a minute; a target that offers many legacy ciphers can take longer.</p>
+<p><strong>Step 2 — Open the result</strong></p>
+<ol>
+<li>When the status changes to <strong>Completed</strong>, find the row in <strong>Recent Scan History</strong>.</li>
+<li>Select <strong>View</strong>.</li>
+</ol>
+<p>The <strong>Scan Report Details</strong> dialog shows the overall <strong>Score</strong> (0–10), a letter <strong>Grade</strong>, the number of <strong>Total Weaknesses</strong> and a detailed breakdown per protocol.</p>
+<p><strong>Step 3 — Export the report</strong></p>
+<ol>
+<li>In the report dialog, select <strong>Export Report</strong>.</li>
+<li>Choose <strong>PDF</strong> for a shareable report, <strong>CSV</strong> / <strong>JSON</strong> for further analysis, or <strong><abbr title="Cryptographic Bill of Materials">CBOM</abbr></strong> for a machine-readable crypto inventory.</li>
+</ol>
+<h2 id="recommended-setup-order">Recommended setup order<a class="headerlink" href="#recommended-setup-order" title="Permanent link">¶</a></h2>
+<p>If you're setting up Quantosys for the first time, this order gets you from a fresh login to useful results about your <abbr title="Post-Quantum Cryptography">PQC</abbr> readiness:</p>
+<ol>
+<li><strong><a href="../user_profile/">User Profile</a></strong> — change the default administrator password.</li>
+<li><strong><a href="../settings/scoring_profiles/">Protocol &amp; Scoring</a></strong> — review the default scoring profile and adjust it to your policy.</li>
+<li><strong><a href="../compliance/">Compliance</a></strong> — check which built-in packs apply to your organisation; add your own <a href="../settings/compliance_profiles/">compliance profiles</a> if needed.</li>
+<li><strong><a href="../access_management/roles/">Roles &amp; Permissions</a></strong> — create roles for analysts, auditors and other administrators.</li>
+<li><strong><a href="../access_management/users/">Users</a></strong> — create user accounts and assign them roles.</li>
+<li><strong><a href="../scanner/standard_scan/">Standard Scan</a></strong>, <strong><a href="../devops_analysis/">DevOps Analysis</a></strong>, <strong><a href="../pcap_insights/"><abbr title="Packet capture file">PCAP</abbr> Insights</a></strong>, <strong><a href="../artifacts/">Artifacts</a></strong>, <strong><a href="../hosts/">Hosts</a></strong>, <strong><a href="../cbom_import/"><abbr title="Cryptographic Bill of Materials">CBOM</abbr> Import</a></strong> — collect evidence.</li>
+<li><strong><a href="../assets/">Assets</a></strong> — add business context so the risk ranking reflects what matters most.</li>
+<li><strong><a href="../dashboard/">Dashboard</a></strong>, <strong><a href="../findings/">Findings</a></strong> and <strong><a href="../compliance/">Compliance</a></strong> — review <abbr title="Post-Quantum Cryptography">PQC</abbr> Readiness Scores, triage findings and check compliance.</li>
+<li><strong><a href="../remediation/">Remediation</a></strong> — create a plan and assign tasks.</li>
+<li><strong><a href="../monitoring/">Monitoring</a></strong> — schedule rescans so the picture stays current.</li>
+</ol>
+<h3 id="optional">Optional<a class="headerlink" href="#optional" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong><a href="../settings/api_keys/">API Keys</a></strong> — only if other systems need programmatic access to the platform.</li>
+<li><strong><a href="../integrations/">Integrations</a></strong> — connect Jira, Slack, Email, your SIEM, Splunk, ServiceNow, a webhook or an AI model.</li>
+<li><strong><a href="../notifications/">Notifications</a></strong> — choose which events go to each Slack and email channel.</li>
+<li><strong><a href="../settings/branding/">Branding</a></strong> — put your organization's name and logo on reports.</li>
+<li><strong><a href="../scanner/ot_safe_scan/"><abbr title="Operational Technology">OT</abbr>-safe Scan</a></strong> — only if you assess industrial devices.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../use_cases/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Dictalabs. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.top", "navigation.instant", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/nav-open.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
